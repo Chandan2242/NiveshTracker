@@ -487,9 +487,36 @@ export default function ServiceDetail() {
               Send an Enquiry <ArrowRight size={18} />
             </Link>
 
+            {/* NiveshTrack App Promotion */}
+            <div className="mt-6 border-t border-emerald-200 pt-6">
+              <h3 className="text-base font-bold text-slate-900">
+                Get the NiveshTrack App
+              </h3>
+
+              <p className="mt-2 text-sm leading-6 text-slate-600">
+                Explore NiveshTrack on your mobile and stay connected
+                with your financial journey.
+              </p>
+
+              <a
+                href="https://play.google.com/store/apps/details?id=com.niveshtrack.niveshtrack&hl=en_IN"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Download NiveshTrack on Google Play"
+                className="mt-4 flex w-full justify-center rounded-lg transition-transform duration-200 hover:scale-[1.03] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007A55] focus-visible:ring-offset-4"
+              >
+                <img
+                  src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
+                  alt="Get it on Google Play"
+                  className="h-auto w-[180px] max-w-full object-contain"
+                  loading="lazy"
+                />
+              </a>
+            </div>
+
             <Link
               to="/services"
-              className="mt-4 flex items-center justify-center gap-2 text-sm font-semibold text-slate-600 hover:text-[#007A55]"
+              className="mt-5 flex items-center justify-center gap-2 text-sm font-semibold text-slate-600 hover:text-[#007A55]"
             >
               View All Services <ArrowRight size={16} />
             </Link>

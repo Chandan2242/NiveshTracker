@@ -84,6 +84,8 @@ const services = [
   { name: "GIFT City Investing", path: "/gift-city-investing" },
 ];
 
+const FOOTER_APP_TARGET = "niveshtrack-footer-app-target";
+
 function getAuthUser() {
   const token =
     localStorage.getItem("token") ||
@@ -151,7 +153,7 @@ export default function Navbar() {
     setLanguage(lang);
   };
 
-  // Navigate to Home App section instead of opening Play Store
+  // THE APP: Existing behavior remains unchanged
   const goToSection = (id) => {
     closeMenu();
 
@@ -161,35 +163,29 @@ export default function Navbar() {
         block: "start",
       });
     } else {
-      navigate("/", { state: { scrollTo: id } });
+      navigate("/", {
+        state: { scrollTo: id },
+      });
     }
   };
 
-  // THE APP and GET THE APP buttons
-  const openPlayStore = () => {
+  const openAppSection = () => {
     goToSection("app");
   };
 
-  // Handle scrolling after navigation from another page
-  useEffect(() => {
-    const target = location.state?.scrollTo;
+  // GET THE APP: Scroll to the footer of the CURRENT page
+  const openFooterAppSection = () => {
+    closeMenu();
 
-    if (location.pathname === "/" && target) {
-      const timer = setTimeout(() => {
-        document.getElementById(target)?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
+    const footerTarget = document.getElementById(FOOTER_APP_TARGET);
 
-        navigate("/", {
-          replace: true,
-          state: {},
-        });
-      }, 400);
-
-      return () => clearTimeout(timer);
+    if (footerTarget) {
+      footerTarget.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
     }
-  }, [location.pathname, location.state, navigate]);
+  };
 
   const handleLogout = () => {
     localStorage.removeItem("token");
@@ -277,8 +273,6 @@ export default function Navbar() {
 
         {/* DESKTOP NAVIGATION */}
         <div className="hidden min-w-0 flex-1 items-center justify-center gap-5 xl:flex 2xl:gap-6">
-
-          {/* OTHER SERVICES */}
           <div
             className="relative shrink-0"
             onMouseEnter={() => setServicesOpen(true)}
@@ -323,17 +317,13 @@ export default function Navbar() {
           {/* THE APP */}
           <button
             type="button"
-            onClick={openPlayStore}
+            onClick={openAppSection}
             className="shrink-0 whitespace-nowrap text-sm font-bold text-slate-800 transition hover:text-emerald-700"
           >
             {t.theApp}
           </button>
 
-          {/* CALCULATORS */}
-          <NavLink
-            to="/financial-calculator"
-            className={linkClass}
-          >
+          <NavLink to="/financial-calculator" className={linkClass}>
             {t.calculators}
           </NavLink>
 
@@ -446,8 +436,8 @@ export default function Navbar() {
           {/* GET THE APP */}
           <button
             type="button"
-            onClick={openPlayStore}
-            className="flex min-h-[64px] w-[112px] shrink-0 items-center justify-center rounded-full bg-[#5FA88D] px-4 text-center text-sm font-bold leading-5 text-white transition hover:bg-emerald-700"
+            onClick={openFooterAppSection}
+            className="flex min-h-[64px] w-[112px] shrink-0 items-center justify-center rounded-full bg-emerald-600 px-4 text-center text-sm font-bold leading-5 text-white transition hover:bg-emerald-700"
           >
             {t.getApp}
           </button>
@@ -474,8 +464,6 @@ export default function Navbar() {
       {menuOpen && (
         <div className="border-t border-slate-100 bg-white px-4 pb-5 pt-3 shadow-lg xl:hidden">
           <div className="mx-auto flex max-w-[1500px] flex-col gap-1">
-
-            {/* OTHER SERVICES */}
             <button
               type="button"
               onClick={() => setServicesOpen((prev) => !prev)}
@@ -506,13 +494,12 @@ export default function Navbar() {
             {/* THE APP */}
             <button
               type="button"
-              onClick={openPlayStore}
+              onClick={openAppSection}
               className={`${dropdownLinkClass} text-left`}
             >
               {t.theApp}
             </button>
 
-            {/* CALCULATORS */}
             <NavLink
               to="/financial-calculator"
               onClick={closeMenu}
@@ -606,12 +593,11 @@ export default function Navbar() {
             {/* GET THE APP */}
             <button
               type="button"
-              onClick={openPlayStore}
-              className="mt-3 rounded-full bg-[#5FA88D] px-4 py-3 text-center text-sm font-bold text-white"
+              onClick={openFooterAppSection}
+              className="mt-3 rounded-full bg-emerald-600 px-4 py-3 text-center text-sm font-bold text-white transition hover:bg-emerald-700"
             >
               {t.getApp}
             </button>
-
           </div>
         </div>
       )}

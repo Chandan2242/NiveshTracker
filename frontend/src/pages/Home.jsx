@@ -265,8 +265,6 @@ function Home() {
         submitButton.innerText = "Submitting...";
       }
 
-      // URLSearchParams sends data as form fields.
-      // Apps Script can read these through e.parameter.
       await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
         mode: "no-cors",
@@ -568,7 +566,7 @@ function Home() {
       </section>
 
       {/* APP FEATURES */}
-      <section id="app" className="scroll-mt-24 px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+      <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="Start here — the Nivesh Track app"
@@ -596,7 +594,10 @@ function Home() {
           </div>
 
           {/* APP STORE DOWNLOAD BUTTONS */}
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
+          <div
+            id="app"
+            className="mt-10 flex scroll-mt-28 flex-wrap justify-center gap-4"
+          >
             <a
               href={APPLE_STORE_URL}
               target="_blank"

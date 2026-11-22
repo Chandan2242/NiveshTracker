@@ -1,6 +1,12 @@
-
 const mysql = require("mysql2/promise");
 require("dotenv").config();
+
+console.log("DATABASE CONFIG CHECK:", {
+  host: process.env.DB_HOST,
+  port: process.env.DB_PORT,
+  user: process.env.DB_USER,
+  database: process.env.DB_NAME,
+});
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST,
@@ -18,5 +24,6 @@ const pool = mysql.createPool({
   connectionLimit: 10,
   queueLimit: 0,
 });
+
 
 module.exports = pool;
