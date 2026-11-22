@@ -6,6 +6,8 @@ console.log("DATABASE CONFIG CHECK:", {
   port: process.env.DB_PORT,
   user: process.env.DB_USER,
   database: process.env.DB_NAME,
+  passwordExists: Boolean(process.env.DB_PASSWORD),
+  passwordLength: process.env.DB_PASSWORD?.length,
 });
 
 const pool = mysql.createPool({
