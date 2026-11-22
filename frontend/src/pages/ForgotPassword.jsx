@@ -1,8 +1,7 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-
-const API_URL = "http://localhost:5000/api/auth";
+import api from "../services/api";
 
 export default function ForgotPassword() {
   const navigate = useNavigate();
@@ -28,26 +27,19 @@ export default function ForgotPassword() {
     try {
       setLoading(true);
 
-      const response = await fetch(`${API_URL}/forgot-password`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email: email.trim(),
-        }),
+      const { data } = await api.post("/auth/forgot-password", {
+        email: email.trim(),
       });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Unable to send OTP.");
-      }
 
       setMessage(data.message || "OTP sent successfully.");
       setStep(2);
+
     } catch (err) {
-      setError(err.message || "Something went wrong.");
+      setError(
+        err.response?.data?.message ||
+        err.message ||
+        "Something went wrong."
+      );
     } finally {
       setLoading(false);
     }
@@ -62,22 +54,10 @@ export default function ForgotPassword() {
     try {
       setLoading(true);
 
-      const response = await fetch(`${API_URL}/verify-reset-otp`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email: email.trim(),
-          otp: otp.trim(),
-        }),
+      const { data } = await api.post("/auth/verify-reset-otp", {
+        email: email.trim(),
+        otp: otp.trim(),
       });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Invalid OTP.");
-      }
 
       if (!data.resetToken) {
         throw new Error("Reset token was not received.");
@@ -86,8 +66,13 @@ export default function ForgotPassword() {
       setResetToken(data.resetToken);
       setMessage("OTP verified successfully.");
       setStep(3);
+
     } catch (err) {
-      setError(err.message || "OTP verification failed.");
+      setError(
+        err.response?.data?.message ||
+        err.message ||
+        "OTP verification failed."
+      );
     } finally {
       setLoading(false);
     }
@@ -112,23 +97,11 @@ export default function ForgotPassword() {
     try {
       setLoading(true);
 
-      const response = await fetch(`${API_URL}/reset-password`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email: email.trim(),
-          resetToken,
-          password,
-        }),
+      const { data } = await api.post("/auth/reset-password", {
+        email: email.trim(),
+        resetToken,
+        password,
       });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Unable to reset password.");
-      }
 
       setMessage(data.message || "Password reset successfully.");
 
@@ -140,8 +113,13 @@ export default function ForgotPassword() {
           },
         });
       }, 1200);
+
     } catch (err) {
-      setError(err.message || "Password reset failed.");
+      setError(
+        err.response?.data?.message ||
+        err.message ||
+        "Password reset failed."
+      );
     } finally {
       setLoading(false);
     }

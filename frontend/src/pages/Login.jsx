@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
+import api from "../services/api";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -24,27 +25,10 @@ export default function Login() {
     try {
       setLoading(true);
 
-      const response = await fetch(
-        "http://localhost:5000/api/auth/login",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            email: form.email.trim(),
-            password: form.password,
-          }),
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          data.message || "Invalid email or password."
-        );
-      }
+      const { data } = await api.post("/auth/login", {
+        email: form.email.trim(),
+        password: form.password,
+      });
 
       // Validate login response
       if (!data.token || !data.user || !data.user.role) {
@@ -87,7 +71,9 @@ export default function Login() {
 
     } catch (err) {
       setError(
-        err.message || "Unable to login. Please try again."
+        err.response?.data?.message ||
+        err.message ||
+        "Unable to login. Please try again."
       );
     } finally {
       setLoading(false);
