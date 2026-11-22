@@ -449,7 +449,7 @@ const forgotPassword = async (req, res) => {
 
     return res.status(200).json({
       success: true,
-      message: "OTP generated. Check backend terminal in development mode."
+      message: "OTP request processed successfully. Please check your registered email."
     });
 
   } catch (error) {
@@ -457,7 +457,7 @@ const forgotPassword = async (req, res) => {
 
     return res.status(500).json({
       success: false,
-      message: "Unable to generate OTP."
+      message: "Unable to generate OTP. Please try again."
     });
   }
 };
