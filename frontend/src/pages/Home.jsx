@@ -386,28 +386,28 @@ function Home() {
   const displayedServices =
     services.length > 0
       ? services.map((service, index) => {
-          const meta = serviceMeta[service.service_name] || {};
+        const meta = serviceMeta[service.service_name] || {};
 
-          return {
-            id: service.id,
-            name: service.service_name,
-            description:
-              service.description ||
-              meta.tag ||
-              "Connect with our relationship manager for details.",
-            path: meta.path || "/contact",
-            number: meta.number || String(index + 1).padStart(2, "0"),
-            icon: meta.icon || BriefcaseBusiness,
-          };
-        })
+        return {
+          id: service.id,
+          name: service.service_name,
+          description:
+            service.description ||
+            meta.tag ||
+            "Connect with our relationship manager for details.",
+          path: meta.path || "/contact",
+          number: meta.number || String(index + 1).padStart(2, "0"),
+          icon: meta.icon || BriefcaseBusiness,
+        };
+      })
       : Object.entries(serviceMeta).map(([name, meta]) => ({
-          id: name,
-          name,
-          description: serviceDescriptions[name],
-          path: meta.path,
-          number: meta.number,
-          icon: meta.icon,
-        }));
+        id: name,
+        name,
+        description: serviceDescriptions[name],
+        path: meta.path,
+        number: meta.number,
+        icon: meta.icon,
+      }));
 
   return (
     <div className="nt-home overflow-hidden bg-white text-slate-900">
@@ -829,11 +829,18 @@ function Home() {
           </div>
 
           <div className="hero-image-wrap">
-            <img
-              src={nivesh5}
-              alt="Nivesh Track financial planning"
-              className="block h-auto w-full object-cover"
-            />
+            <a
+              href="https://play.google.com/store/apps/details?id=com.niveshtrack.niveshtrack&hl=en_IN"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Download Nivesh Track App"
+            >
+              <img
+                src={nivesh5}
+                alt="Download Nivesh Track App"
+                className="block h-auto w-full object-cover cursor-pointer"
+              />
+            </a>
           </div>
         </div>
       </section>
@@ -1037,7 +1044,7 @@ function Home() {
           </div>
         </div>
       </section>
-            {/* OTHER SERVICES */}
+      {/* OTHER SERVICES */}
       <section
         id="other-services"
         className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-10"
@@ -1303,11 +1310,10 @@ function Home() {
                   {item.options.map(([label, score]) => (
                     <label
                       key={label}
-                      className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm transition ${
-                        riskAnswers[index]?.label === label
+                      className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm transition ${riskAnswers[index]?.label === label
                           ? "border-[#3D7A89] bg-[#3D7A89]/5"
                           : "border-slate-200 hover:border-[#3D7A89]/50"
-                      }`}
+                        }`}
                     >
                       <input
                         type="radio"
@@ -1568,9 +1574,8 @@ function Home() {
 
                   <ChevronDown
                     size={20}
-                    className={`shrink-0 text-[#3D7A89] transition-transform ${
-                      openFaq === index ? "rotate-180" : ""
-                    }`}
+                    className={`shrink-0 text-[#3D7A89] transition-transform ${openFaq === index ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
 
@@ -1693,8 +1698,8 @@ function CalculatorSection() {
     monthlyRate === 0
       ? invested
       : monthlyInvestment *
-        ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) *
-        (1 + monthlyRate);
+      ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) *
+      (1 + monthlyRate);
 
   const formatRupees = (value) =>
     new Intl.NumberFormat("en-IN", {
@@ -1873,14 +1878,13 @@ function CalculatorSection() {
                 <div
                   className="bg-[#3D7A89]"
                   style={{
-                    width: `${
-                      estimatedValue > 0
+                    width: `${estimatedValue > 0
                         ? Math.min(
-                            100,
-                            (invested / estimatedValue) * 100
-                          )
+                          100,
+                          (invested / estimatedValue) * 100
+                        )
                         : 100
-                    }%`,
+                      }%`,
                   }}
                 />
 
