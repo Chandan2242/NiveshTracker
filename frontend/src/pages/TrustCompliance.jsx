@@ -49,22 +49,22 @@ export default function TrustCompliance() {
       {/* Background Gradients */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-20 -z-10 h-80 w-80 rounded-full bg-emerald-200/40 blur-3xl"
+        className="pointer-events-none absolute -right-24 -top-20 -z-10 h-80 w-80 rounded-full bg-[#3D7A89]/10 blur-3xl"
       />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 left-0 -z-10 h-72 w-72 rounded-full bg-emerald-100/70 blur-3xl"
+        className="pointer-events-none absolute -bottom-24 left-0 -z-10 h-72 w-72 rounded-full bg-[#3D7A89]/15 blur-3xl"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl">
 
         {/* TRUST & COMPLIANCE HERO */}
-        <section className="grid items-center gap-12 rounded-3xl border border-emerald-100/80 bg-white/75 px-6 py-12 shadow-sm backdrop-blur-sm sm:px-10 lg:grid-cols-[0.8fr_1.5fr] lg:gap-16 lg:px-16 lg:py-16">
+        <section className="grid items-center gap-12 rounded-3xl border border-[#3D7A89]/15 bg-white/75 px-6 py-12 shadow-sm backdrop-blur-sm sm:px-10 lg:grid-cols-[0.8fr_1.5fr] lg:gap-16 lg:px-16 lg:py-16">
 
           {/* Left - Nivesh Track Badge */}
           <div className="flex justify-center">
-            <div className="flex h-48 w-48 flex-col items-center justify-center rounded-full border border-dashed border-[#007A55] bg-gradient-to-br from-[#E8F4EF] to-white text-center shadow-sm sm:h-52 sm:w-52">
+            <div className="flex h-48 w-48 flex-col items-center justify-center rounded-full border border-dashed border-[#3D7A89] bg-gradient-to-br from-[#3D7A89]/10 to-white text-center shadow-sm sm:h-52 sm:w-52">
 
               <h2 className="font-serif text-xl font-bold text-slate-900">
                 Nivesh Track
@@ -83,15 +83,15 @@ export default function TrustCompliance() {
           <div>
 
             <div className="mb-5 flex items-center gap-3">
-              <span className="h-px w-12 bg-[#007A55]" />
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#007A55]">
+              <span className="h-px w-12 bg-[#3D7A89]" />
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#3D7A89]">
                 Trust & Compliance
               </p>
             </div>
 
             <h1 className="text-3xl font-bold leading-tight tracking-tight text-slate-950 sm:text-4xl lg:text-5xl">
               Nivesh Track distributes.
-              <span className="block text-[#007A55]">
+              <span className="block text-[#3D7A89]">
                 It does not advise.
               </span>
             </h1>
@@ -111,10 +111,10 @@ export default function TrustCompliance() {
             </p>
 
             {/* Mutual Fund Disclaimer */}
-            <div className="mt-7 rounded-2xl border border-[#007A55]/15 bg-[#E8F4EF]/70 p-5">
+            <div className="mt-7 rounded-2xl border border-[#3D7A89]/15 bg-[#3D7A89]/5 p-5">
 
               <div className="mb-3 flex items-center gap-2">
-                <div className="rounded-lg bg-white p-2 text-[#007A55]">
+                <div className="rounded-lg bg-gradient-to-br from-[#3D7A89]/10 to-[#3D7A89]/20 p-2 text-[#3D7A89]">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="20"
@@ -155,7 +155,7 @@ export default function TrustCompliance() {
         <section className="mt-16 sm:mt-20">
 
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#007A55]">
+            <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#3D7A89]">
               Regulatory Framework
             </p>
 
@@ -169,13 +169,13 @@ export default function TrustCompliance() {
             </p>
           </div>
 
-          <div className="mt-10 overflow-hidden rounded-2xl border border-emerald-100 bg-white/85 shadow-sm backdrop-blur-sm">
+          <div className="mt-10 overflow-hidden rounded-2xl border border-[#3D7A89]/15 bg-white/85 shadow-sm backdrop-blur-sm">
 
             <div className="overflow-x-auto">
               <table className="w-full min-w-[680px] text-left">
 
                 <thead>
-                  <tr className="bg-[#007A55] text-white">
+                  <tr className="bg-[#3D7A89] text-white">
                     <th className="px-6 py-5 text-xs font-bold uppercase tracking-wider">
                       Service / Partner
                     </th>
@@ -194,7 +194,7 @@ export default function TrustCompliance() {
                   {partnerDetails.map((item, index) => (
                     <tr
                       key={item.service}
-                      className={`border-b border-emerald-100/80 transition-colors hover:bg-emerald-50 ${
+                      className={`border-b border-[#3D7A89]/10 transition-colors hover:bg-[#3D7A89]/5 ${
                         index % 2 === 0 ? "bg-white" : "bg-[#f3faf6]"
                       }`}
                     >
@@ -202,7 +202,7 @@ export default function TrustCompliance() {
                         {item.service}
                       </td>
 
-                      <td className="px-6 py-5 text-sm font-medium text-[#007A55]">
+                      <td className="px-6 py-5 text-sm font-medium text-[#3D7A89]">
                         {item.regulator}
                       </td>
 

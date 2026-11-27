@@ -8,7 +8,6 @@ import {
   House,
   Plane,
   Users,
-  Wallet,
   FileCheck,
   Umbrella,
   Clock,
@@ -17,7 +16,6 @@ import {
   BadgeCheck,
   Shield,
   PiggyBank,
-  BriefcaseBusiness,
 } from "lucide-react";
 
 const insuranceTypes = [
@@ -145,18 +143,18 @@ export default function Insurance() {
       {/* HERO SECTION */}
       <section className="relative isolate bg-[#102D38]">
         <div className="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-[#3D7A89]/30 blur-3xl" />
-        <div className="absolute -bottom-28 left-1/4 -z-10 h-72 w-72 rounded-full bg-emerald-700/20 blur-3xl" />
+        <div className="absolute -bottom-28 left-1/4 -z-10 h-72 w-72 rounded-full bg-[#3D7A89]/20 blur-3xl" />
 
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:px-10 lg:py-24">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm text-teal-100">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm text-[#B9D5DA]">
               <ShieldCheck size={17} />
               Protection for Every Milestone
             </div>
 
             <h1 className="mt-6 max-w-2xl text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
               Insurance Plans for{" "}
-              <span className="text-[#8CD0D5]">Every Stage of Life</span>
+              <span className="text-[#9CC4CC]">Every Stage of Life</span>
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
@@ -168,7 +166,7 @@ export default function Insurance() {
             <div className="mt-8 flex flex-wrap gap-4">
               <a
                 href="#insurance-types"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-3.5 font-semibold text-white transition hover:bg-[#326674]"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-3.5 font-semibold text-white transition hover:bg-[#315F6A]"
               >
                 Explore Insurance <ArrowRight size={18} />
               </a>
@@ -208,7 +206,7 @@ export default function Insurance() {
                     Cover What Matters
                   </h2>
                 </div>
-                <div className="rounded-2xl bg-[#3D7A89]/30 p-3 text-[#A6E4E5]">
+                <div className="rounded-2xl bg-[#3D7A89]/30 p-3 text-[#B9D5DA]">
                   <Shield size={28} />
                 </div>
               </div>
@@ -243,7 +241,7 @@ export default function Insurance() {
                       key={item.title}
                       className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4"
                     >
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#3D7A89]/25 text-[#A6E4E5]">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#3D7A89]/25 text-[#B9D5DA]">
                         <Icon size={23} />
                       </div>
                       <div>
@@ -256,7 +254,7 @@ export default function Insurance() {
                       </div>
                       <CheckCircle2
                         size={20}
-                        className="ml-auto shrink-0 text-[#8CD0D5]"
+                        className="ml-auto shrink-0 text-[#9CC4CC]"
                       />
                     </div>
                   );
@@ -298,7 +296,7 @@ export default function Insurance() {
             </p>
             <Link
               to="/contact"
-              className="mt-7 inline-flex items-center gap-2 font-semibold text-[#3D7A89] hover:text-[#285b67]"
+              className="mt-7 inline-flex items-center gap-2 font-semibold text-[#3D7A89] hover:text-[#315F6A]"
             >
               Discuss Your Insurance Needs <ArrowRight size={18} />
             </Link>
@@ -336,7 +334,7 @@ export default function Insurance() {
             </div>
 
             <div className="mt-8 rounded-3xl bg-[#102D38] p-6 text-white sm:p-8">
-              <BadgeCheck size={30} className="text-[#8CD0D5]" />
+              <BadgeCheck size={30} className="text-[#9CC4CC]" />
               <h3 className="mt-5 text-lg font-bold">
                 Informed Decisions
               </h3>
@@ -387,7 +385,7 @@ export default function Insurance() {
 
                   <Link
                     to="/contact"
-                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#3D7A89] transition hover:gap-3"
+                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#3D7A89] transition hover:gap-3 hover:text-[#315F6A]"
                   >
                     Know More <ArrowRight size={16} />
                   </Link>
@@ -414,7 +412,7 @@ export default function Insurance() {
               covered risks and support your broader financial plan.
             </p>
             <div className="mt-7 rounded-2xl bg-[#102D38] p-6 text-white">
-              <ShieldCheck size={30} className="text-[#8CD0D5]" />
+              <ShieldCheck size={30} className="text-[#9CC4CC]" />
               <h3 className="mt-4 text-xl font-bold">
                 Protection with Purpose
               </h3>
@@ -429,7 +427,7 @@ export default function Insurance() {
             {reasons.map((item, index) => (
               <div
                 key={item.title}
-                className="flex gap-4 rounded-2xl border border-slate-200 p-5 sm:p-6"
+                className="flex gap-4 rounded-2xl border border-slate-200 p-5 transition hover:border-[#3D7A89]/30 sm:p-6"
               >
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EDF6F5] font-bold text-[#3D7A89]">
                   {String(index + 1).padStart(2, "0")}
@@ -462,7 +460,7 @@ export default function Insurance() {
               return (
                 <div
                   key={item.title}
-                  className="rounded-2xl border border-slate-200 bg-white p-6 transition hover:shadow-lg"
+                  className="rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-[#3D7A89]/25 hover:shadow-lg"
                 >
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EDF6F5] text-[#3D7A89]">
                     <Icon size={24} />
@@ -483,11 +481,11 @@ export default function Insurance() {
       {/* FINAL CTA */}
       <section className="px-5 py-16 sm:px-8 lg:px-10 lg:py-20">
         <div className="mx-auto max-w-7xl rounded-3xl bg-[#102D38] px-6 py-12 text-center sm:px-12 sm:py-16">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-[#8CD0D5]">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-[#9CC4CC]">
             <Umbrella size={29} />
           </div>
 
-          <p className="mt-6 text-sm font-bold uppercase tracking-[0.18em] text-[#8CD0D5]">
+          <p className="mt-6 text-sm font-bold uppercase tracking-[0.18em] text-[#9CC4CC]">
             Your Protection Journey Starts Here
           </p>
           <h2 className="mx-auto mt-3 max-w-3xl text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
@@ -501,7 +499,7 @@ export default function Insurance() {
 
           <Link
             to="/contact"
-            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-7 py-3.5 font-semibold text-white transition hover:bg-[#326674]"
+            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-7 py-3.5 font-semibold text-white transition hover:bg-[#315F6A]"
           >
             Contact Our Team <ArrowRight size={18} />
           </Link>

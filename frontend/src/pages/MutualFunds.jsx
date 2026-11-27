@@ -138,7 +138,7 @@ export default function MutualFunds() {
             <div className="mt-8 flex flex-wrap gap-4">
               <a
                 href="#fund-types"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-3.5 font-semibold text-white transition hover:bg-[#2d626e]"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-3.5 font-semibold text-white transition hover:bg-[#315F6A]"
               >
                 Explore Mutual Funds <ArrowRight size={18} />
               </a>
@@ -191,7 +191,7 @@ export default function MutualFunds() {
               </div>
 
               <div className="flex items-center gap-3 text-sm text-white/75">
-                <ShieldCheck size={20} className="shrink-0 text-teal-300" />
+                <ShieldCheck size={20} className="shrink-0 text-[#9CC4CC]" />
                 <p>Understand your goals, risk tolerance and time horizon.</p>
               </div>
             </div>
@@ -313,7 +313,7 @@ export default function MutualFunds() {
       {/* Final CTA */}
       <section className="px-5 pb-20 sm:px-8 lg:pb-24">
         <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#173e47] px-6 py-14 text-center text-white sm:px-12 sm:py-20">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-teal-200">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-[#B9D5DA]">
             <Wallet size={17} /> Mutual Fund Planning
           </span>
 
@@ -328,7 +328,7 @@ export default function MutualFunds() {
 
           <Link
             to="/contact"
-            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-7 py-4 font-bold text-[#173e47] transition hover:bg-teal-50"
+            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-7 py-4 font-bold text-[#173e47] transition hover:bg-[#EAF3F3]"
           >
             Let's Start Investing <ArrowRight size={19} />
           </Link>

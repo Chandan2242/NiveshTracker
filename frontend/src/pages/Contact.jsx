@@ -109,17 +109,17 @@ export default function Contact() {
     <main className="min-h-screen bg-white text-slate-800">
 
       {/* Contact Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-teal-50">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#3D7A89]/10 via-white to-[#3D7A89]/5">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 md:py-20">
 
           <div className="relative z-10">
-            <span className="inline-flex rounded-full border border-emerald-200 bg-white px-4 py-2 text-sm font-semibold text-emerald-800">
+            <span className="inline-flex rounded-full border border-[#3D7A89]/20 bg-white px-4 py-2 text-sm font-semibold text-[#3D7A89]">
               We'd love to hear from you
             </span>
 
             <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
               Let's Talk About Your{" "}
-              <span className="text-emerald-700">
+              <span className="text-[#3D7A89]">
                 Financial Future.
               </span>
             </h1>
@@ -133,21 +133,21 @@ export default function Contact() {
             <div className="mt-8 flex flex-wrap gap-4">
               <a
                 href="#contact-form"
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-6 py-3.5 font-semibold text-white shadow-lg shadow-emerald-700/20 transition hover:-translate-y-0.5 hover:bg-emerald-800"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-3.5 font-semibold text-white shadow-lg shadow-[#3D7A89]/20 transition hover:-translate-y-0.5 hover:bg-[#315F6A]"
               >
                 Send Us a Message <span>→</span>
               </a>
 
               <a
                 href="#our-location"
-                className="inline-flex items-center rounded-xl border border-slate-200 bg-white px-6 py-3.5 font-semibold text-slate-700 transition hover:border-emerald-600 hover:text-emerald-700"
+                className="inline-flex items-center rounded-xl border border-slate-200 bg-white px-6 py-3.5 font-semibold text-slate-700 transition hover:border-[#3D7A89] hover:text-[#3D7A89]"
               >
                 Find Our Location
               </a>
             </div>
 
             <div className="mt-9 flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-100 text-xl">
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#3D7A89]/10 text-xl">
                 💬
               </div>
 
@@ -163,7 +163,7 @@ export default function Contact() {
           </div>
 
           <div className="relative">
-            <div className="absolute -inset-4 rounded-[2rem] bg-emerald-100/60 blur-2xl" />
+            <div className="absolute -inset-4 rounded-[2rem] bg-[#3D7A89]/10 blur-2xl" />
 
             <img
               src="https://nivesh.lentislegalis.com/wp-content/uploads/2026/05/efa5abb5-79a0-4efd-a7e4-a89db2916ef0-857x1024.png"
@@ -181,7 +181,7 @@ export default function Contact() {
           id="contact-form"
           className="rounded-3xl border border-slate-100 bg-white p-6 shadow-[0_15px_60px_rgba(15,23,42,0.07)] sm:p-9"
         >
-          <span className="text-sm font-bold uppercase tracking-widest text-emerald-700">
+          <span className="text-sm font-bold uppercase tracking-widest text-[#3D7A89]">
             Contact Us
           </span>
 
@@ -215,7 +215,7 @@ export default function Contact() {
                   value={formData.firstName}
                   onChange={handleChange}
                   required
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 outline-none transition placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:ring-4 focus:ring-emerald-50"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 outline-none transition placeholder:text-slate-400 focus:border-[#3D7A89] focus:bg-white focus:ring-4 focus:ring-[#3D7A89]/10"
                 />
               </div>
 
@@ -236,7 +236,7 @@ export default function Contact() {
                   value={formData.lastName}
                   onChange={handleChange}
                   required
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 outline-none transition placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:ring-4 focus:ring-emerald-50"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 outline-none transition placeholder:text-slate-400 focus:border-[#3D7A89] focus:bg-white focus:ring-4 focus:ring-[#3D7A89]/10"
                 />
               </div>
 
@@ -259,7 +259,7 @@ export default function Contact() {
                 value={formData.email}
                 onChange={handleChange}
                 required
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 outline-none transition placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:ring-4 focus:ring-emerald-50"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 outline-none transition placeholder:text-slate-400 focus:border-[#3D7A89] focus:bg-white focus:ring-4 focus:ring-[#3D7A89]/10"
               />
             </div>
 
@@ -282,7 +282,7 @@ export default function Contact() {
                 required
                 pattern="[0-9]{10}"
                 title="Please enter a valid 10-digit mobile number"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 outline-none transition placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:ring-4 focus:ring-emerald-50"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 outline-none transition placeholder:text-slate-400 focus:border-[#3D7A89] focus:bg-white focus:ring-4 focus:ring-[#3D7A89]/10"
               />
             </div>
 
@@ -300,7 +300,7 @@ export default function Contact() {
                 value={formData.service}
                 onChange={handleChange}
                 required
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 outline-none transition focus:border-emerald-600 focus:bg-white focus:ring-4 focus:ring-emerald-50"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 outline-none transition focus:border-[#3D7A89] focus:bg-white focus:ring-4 focus:ring-[#3D7A89]/10"
               >
                 <option value="">Select a service</option>
                 <option value="sip">Mutual Fund SIP</option>
@@ -329,7 +329,7 @@ export default function Contact() {
                 placeholder="Example: 5000"
                 value={formData.monthlyAmount}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 outline-none transition focus:border-emerald-600 focus:bg-white focus:ring-4 focus:ring-emerald-50"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 outline-none transition focus:border-[#3D7A89] focus:bg-white focus:ring-4 focus:ring-[#3D7A89]/10"
               />
             </div>
 
@@ -349,14 +349,14 @@ export default function Contact() {
                 value={formData.message}
                 onChange={handleChange}
                 required
-                className="w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 outline-none transition placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:ring-4 focus:ring-emerald-50"
+                className="w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 outline-none transition placeholder:text-slate-400 focus:border-[#3D7A89] focus:bg-white focus:ring-4 focus:ring-[#3D7A89]/10"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-6 py-4 font-bold text-white shadow-lg shadow-emerald-700/20 transition hover:-translate-y-0.5 hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-44"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-4 font-bold text-white shadow-lg shadow-[#3D7A89]/20 transition hover:-translate-y-0.5 hover:bg-[#315F6A] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-44"
             >
               {loading ? "Submitting..." : "Submit Enquiry"}
               {!loading && <span>→</span>}
@@ -367,7 +367,7 @@ export default function Contact() {
                 aria-live="polite"
                 className={`rounded-lg p-3 text-sm leading-6 ${
                   statusType === "success"
-                    ? "bg-emerald-50 text-emerald-800"
+                    ? "bg-[#3D7A89]/10 text-[#315F6A]"
                     : "bg-red-50 text-red-700"
                 }`}
               >
@@ -381,9 +381,9 @@ export default function Contact() {
 
       {/* Get in Touch */}
       <section className="mx-auto max-w-7xl px-5 pb-10 sm:px-8">
-        <div className="rounded-3xl bg-emerald-950 p-7 text-white sm:p-10">
+        <div className="rounded-3xl bg-[#244F59] p-7 text-white sm:p-10">
 
-          <span className="text-sm font-semibold uppercase tracking-widest text-emerald-300">
+          <span className="text-sm font-semibold uppercase tracking-widest text-[#B9D5DA]">
             Get in Touch
           </span>
 
@@ -391,7 +391,7 @@ export default function Contact() {
             Let's Connect
           </h2>
 
-          <p className="mt-3 max-w-2xl text-base leading-8 text-emerald-100">
+          <p className="mt-3 max-w-2xl text-base leading-8 text-[#D6E7EA]">
             We're here to help you with your investment and financial planning
             questions.
           </p>
@@ -406,7 +406,7 @@ export default function Contact() {
               <div>
                 <h3 className="text-lg font-bold">Our Office</h3>
 
-                <p className="mt-2 text-base leading-8 text-emerald-100">
+                <p className="mt-2 text-base leading-8 text-[#D6E7EA]">
                   Wealth Bees, Janki Vallabh Complex, Veer Vinay Chowk, near
                   Union Bank, Mohalla Chikni, Alijanpurva, Balrampur, Uttar
                   Pradesh 271201, India
@@ -424,7 +424,7 @@ export default function Contact() {
                   Contact Information
                 </h3>
 
-                <p className="mt-3 text-base leading-7 text-emerald-100">
+                <p className="mt-3 text-base leading-7 text-[#D6E7EA]">
                   <span className="font-semibold text-white">Phone: </span>
 
                   <a
@@ -435,7 +435,7 @@ export default function Contact() {
                   </a>
                 </p>
 
-                <p className="mt-2 text-base leading-7 text-emerald-100">
+                <p className="mt-2 text-base leading-7 text-[#D6E7EA]">
                   <span className="font-semibold text-white">Website: </span>
 
                   <a
@@ -452,7 +452,7 @@ export default function Contact() {
                   href="https://www.google.com/maps/dir/?api=1&destination=Wealth+Bees%2C+Janki+Vallabh+Complex%2C+Balrampur%2C+Uttar+Pradesh+271201"
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-4 inline-flex rounded-xl bg-emerald-500 px-5 py-3 font-bold text-white transition hover:bg-emerald-400"
+                  className="mt-4 inline-flex rounded-xl bg-[#3D7A89] px-5 py-3 font-bold text-white transition hover:bg-[#5A929F]"
                 >
                   Get Directions →
                 </a>
@@ -473,7 +473,7 @@ export default function Contact() {
           <div className="flex flex-wrap items-center justify-between gap-4 p-6 sm:p-8">
 
             <div>
-              <p className="text-sm font-bold uppercase tracking-widest text-emerald-700">
+              <p className="text-sm font-bold uppercase tracking-widest text-[#3D7A89]">
                 Find Us
               </p>
 
@@ -490,7 +490,7 @@ export default function Contact() {
               href="https://www.google.com/maps/dir/?api=1&destination=Wealth+Bees%2C+Janki+Vallabh+Complex%2C+Balrampur%2C+Uttar+Pradesh+271201"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex rounded-xl border border-emerald-700 px-5 py-3 font-semibold text-emerald-800 transition hover:bg-emerald-700 hover:text-white"
+              className="inline-flex rounded-xl border border-[#3D7A89] px-5 py-3 font-semibold text-[#3D7A89] transition hover:bg-[#3D7A89] hover:text-white"
             >
               Open in Google Maps ↗
             </a>
@@ -512,23 +512,23 @@ export default function Contact() {
       </section>
 
       {/* Investment CTA */}
-      <section className="overflow-hidden bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-800 px-5 py-14 text-white sm:px-8 sm:py-16">
+      <section className="overflow-hidden bg-gradient-to-r from-[#244F59] via-[#315F6A] to-[#3D7A89] px-5 py-14 text-white sm:px-8 sm:py-16">
 
         <div className="mx-auto grid max-w-7xl items-center gap-8 md:grid-cols-[1fr_auto]">
 
           <div>
-            <p className="text-sm font-bold uppercase tracking-widest text-emerald-300">
+            <p className="text-sm font-bold uppercase tracking-widest text-[#C4DFE3]">
               Your financial journey starts here
             </p>
 
             <h2 className="mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">
               Let's Start{" "}
-              <span className="text-emerald-400">
+              <span className="text-[#C4DFE3]">
                 Investing Now
               </span>
             </h2>
 
-            <p className="mt-4 max-w-2xl leading-7 text-emerald-100">
+            <p className="mt-4 max-w-2xl leading-7 text-[#E0EFF1]">
               Learn more about investing, explore financial opportunities and
               take informed steps toward your future.
             </p>
@@ -536,7 +536,7 @@ export default function Contact() {
 
           <a
             href="/services"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-7 py-4 font-bold text-white transition hover:bg-emerald-400"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#3D7A89] px-7 py-4 font-bold text-white transition hover:bg-[#5A929F]"
           >
             Explore Services →
           </a>

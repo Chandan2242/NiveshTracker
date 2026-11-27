@@ -170,7 +170,7 @@ function SectionHeading({ eyebrow, title, description, light = false }) {
     <div className="mx-auto mb-12 max-w-2xl text-center">
       <p
         className={`mb-3 text-sm font-bold uppercase tracking-[0.2em] ${
-          light ? "text-teal-300" : "text-[#3D7A89]"
+          light ? "text-[#9CC4CC]" : "text-[#3D7A89]"
         }`}
       >
         {eyebrow}
@@ -201,18 +201,18 @@ export default function Loans() {
       {/* Hero */}
       <section className="relative bg-[#102D38]">
         <div className="absolute -right-20 -top-24 h-80 w-80 rounded-full bg-[#3D7A89]/20 blur-3xl" />
-        <div className="absolute -bottom-28 left-1/3 h-72 w-72 rounded-full bg-teal-500/10 blur-3xl" />
+        <div className="absolute -bottom-28 left-1/3 h-72 w-72 rounded-full bg-[#3D7A89]/10 blur-3xl" />
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:px-12 lg:py-28">
           <div>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-teal-200">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-[#B9D5DA]">
               <ShieldCheck size={17} />
               Financial Solutions for Your Goals
             </div>
 
             <h1 className="max-w-2xl text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
               Turn Your Plans into{" "}
-              <span className="text-teal-300">Reality</span>
+              <span className="text-[#9CC4CC]">Reality</span>
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
@@ -224,7 +224,7 @@ export default function Loans() {
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-3.5 font-semibold text-white transition hover:bg-[#326775]"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-3.5 font-semibold text-white transition hover:bg-[#315F6A]"
               >
                 Explore Loan Options <ArrowRight size={18} />
               </Link>
@@ -238,11 +238,11 @@ export default function Loans() {
 
             <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-300">
               <span className="flex items-center gap-2">
-                <CheckCircle2 size={17} className="text-teal-300" />
+                <CheckCircle2 size={17} className="text-[#9CC4CC]" />
                 Personalised guidance
               </span>
               <span className="flex items-center gap-2">
-                <CheckCircle2 size={17} className="text-teal-300" />
+                <CheckCircle2 size={17} className="text-[#9CC4CC]" />
                 Clear loan information
               </span>
             </div>
@@ -258,7 +258,7 @@ export default function Loans() {
                     Your Financial Goals
                   </h3>
                 </div>
-                <div className="rounded-2xl bg-teal-300/15 p-3 text-teal-200">
+                <div className="rounded-2xl bg-[#3D7A89]/15 p-3 text-[#B9D5DA]">
                   <HandCoins size={30} />
                 </div>
               </div>
@@ -287,7 +287,7 @@ export default function Loans() {
                       key={item.title}
                       className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4"
                     >
-                      <div className="rounded-xl bg-teal-300/10 p-3 text-teal-200">
+                      <div className="rounded-xl bg-[#3D7A89]/10 p-3 text-[#B9D5DA]">
                         <Icon size={23} />
                       </div>
                       <div>
@@ -299,7 +299,7 @@ export default function Loans() {
                         </p>
                       </div>
                       <ArrowRight
-                        className="ml-auto shrink-0 text-teal-200"
+                        className="ml-auto shrink-0 text-[#B9D5DA]"
                         size={18}
                       />
                     </div>
@@ -308,13 +308,13 @@ export default function Loans() {
               </div>
 
               <div className="mt-6 rounded-2xl bg-[#3D7A89]/25 p-5">
-                <p className="text-sm text-teal-100">Your next step</p>
+                <p className="text-sm text-[#D6E7EA]">Your next step</p>
                 <p className="mt-1 text-lg font-semibold text-white">
                   Find a loan that fits your needs.
                 </p>
                 <Link
                   to="/contact"
-                  className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-teal-200 hover:text-white"
+                  className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#B9D5DA] transition hover:text-white"
                 >
                   Talk to our team <ArrowRight size={16} />
                 </Link>
@@ -341,7 +341,7 @@ export default function Loans() {
                   key={loan.title}
                   className="group flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#3D7A89]/50 hover:shadow-xl"
                 >
-                  <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#3D7A89]/10 text-[#3D7A89] transition group-hover:bg-[#3D7A89] group-hover:text-white">
+                  <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EDF6F5] text-[#3D7A89] transition group-hover:bg-[#3D7A89] group-hover:text-white">
                     <Icon size={27} />
                   </div>
 
@@ -373,7 +373,7 @@ export default function Loans() {
 
                   <Link
                     to="/contact"
-                    className="mt-auto inline-flex items-center gap-2 pt-7 text-sm font-bold text-[#3D7A89] hover:gap-3"
+                    className="mt-auto inline-flex items-center gap-2 pt-7 text-sm font-bold text-[#3D7A89] transition hover:gap-3 hover:text-[#315F6A]"
                   >
                     Enquire Now <ArrowRight size={16} />
                   </Link>
@@ -401,7 +401,7 @@ export default function Loans() {
                   key={strategy.title}
                   className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-[#3D7A89]/40 hover:shadow-lg"
                 >
-                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[#3D7A89]/10 text-[#3D7A89]">
+                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-[#EDF6F5] text-[#3D7A89]">
                     <Icon size={22} />
                   </div>
                   <h3 className="font-bold text-[#102D38]">
@@ -430,7 +430,7 @@ export default function Loans() {
       <section className="px-5 py-20 sm:px-8 lg:px-12">
         <div className="mx-auto grid max-w-7xl items-center gap-10 rounded-[2rem] bg-[#102D38] p-7 sm:p-10 lg:grid-cols-2 lg:p-14">
           <div>
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-teal-300">
+            <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-[#9CC4CC]">
               Equity Investments
             </p>
             <h2 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl">
@@ -444,7 +444,7 @@ export default function Loans() {
             </p>
             <Link
               to="/contact"
-              className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-3.5 font-semibold text-white transition hover:bg-[#326775]"
+              className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-3.5 font-semibold text-white transition hover:bg-[#315F6A]"
             >
               Learn More <ArrowRight size={18} />
             </Link>
@@ -479,7 +479,7 @@ export default function Loans() {
                   key={item.title}
                   className="rounded-2xl border border-white/10 bg-white/5 p-5"
                 >
-                  <Icon size={27} className="text-teal-300" />
+                  <Icon size={27} className="text-[#9CC4CC]" />
                   <h3 className="mt-4 font-bold text-white">{item.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-300">
                     {item.subtitle}
@@ -506,9 +506,9 @@ export default function Loans() {
               return (
                 <article
                   key={benefit.title}
-                  className="rounded-2xl border border-slate-200 bg-white p-6 transition hover:shadow-lg"
+                  className="rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-[#3D7A89]/25 hover:shadow-lg"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#3D7A89]/10 text-[#3D7A89]">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EDF6F5] text-[#3D7A89]">
                     <Icon size={24} />
                   </div>
                   <h3 className="mt-5 text-lg font-bold text-[#102D38]">
@@ -546,7 +546,7 @@ export default function Loans() {
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-7 py-3.5 font-semibold text-white transition hover:bg-[#326775]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-7 py-3.5 font-semibold text-white transition hover:bg-[#315F6A]"
             >
               Talk to Our Team <ArrowRight size={18} />
             </Link>

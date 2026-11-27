@@ -19,6 +19,8 @@ import {
   Menu,
 } from "lucide-react";
 
+const BRAND = "#3D7A89";
+
 const calculatorGroups = [
   {
     title: "Financial Calculators",
@@ -860,7 +862,7 @@ function CalculatorModal({ tool, onClose }) {
       >
         <div className="mb-6 flex items-start justify-between gap-4">
           <div>
-            <span className="mb-3 inline-flex rounded-xl bg-emerald-50 p-3 text-emerald-700">
+            <span className="mb-3 inline-flex rounded-xl bg-gradient-to-br from-[#3D7A89]/10 to-[#3D7A89]/20 p-3 text-[#3D7A89]">
               <Calculator size={24} />
             </span>
             <h2 className="text-2xl font-bold text-slate-900">{tool.name}</h2>
@@ -900,7 +902,7 @@ function CalculatorModal({ tool, onClose }) {
                     ? "Enter scheme code"
                     : "Enter value"
                 }
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-slate-900 outline-none focus:border-[#3D7A89] focus:ring-2 focus:ring-[#3D7A89]/15"
               />
             </div>
           ))}
@@ -910,7 +912,7 @@ function CalculatorModal({ tool, onClose }) {
           type="button"
           onClick={submit}
           disabled={loading}
-          className="mt-6 w-full rounded-xl bg-emerald-700 px-5 py-3.5 font-semibold text-white transition hover:bg-emerald-800 disabled:cursor-wait disabled:opacity-60"
+          className="mt-6 w-full rounded-xl bg-gradient-to-r from-[#3D7A89] to-[#315F6A] px-5 py-3.5 font-semibold text-white transition hover:from-[#356C79] hover:to-[#294F59] disabled:cursor-wait disabled:opacity-60"
         >
           {loading
             ? "Fetching NAV data..."
@@ -926,8 +928,8 @@ function CalculatorModal({ tool, onClose }) {
         )}
 
         {result && (
-          <div className="mt-6 rounded-2xl bg-gradient-to-br from-emerald-800 to-teal-700 p-5 text-white">
-            <p className="text-sm text-emerald-100">{result.title}</p>
+          <div className="mt-6 rounded-2xl bg-gradient-to-br from-[#3D7A89] to-[#315F6A] p-5 text-white">
+            <p className="text-sm text-white/85">{result.title}</p>
 
             <p className="mt-2 break-words text-3xl font-bold">
               {result.suffix
@@ -938,22 +940,22 @@ function CalculatorModal({ tool, onClose }) {
             {result.invested !== undefined && (
               <div className="mt-4 grid grid-cols-2 gap-3 border-t border-white/20 pt-4">
                 <div>
-                  <p className="text-xs text-emerald-100">Invested / Principal</p>
+                  <p className="text-xs text-white/80">Invested / Principal</p>
                   <p className="mt-1 font-semibold">{inr(result.invested)}</p>
                 </div>
 
                 <div>
-                  <p className="text-xs text-emerald-100">Gain / Loss</p>
+                  <p className="text-xs text-white/80">Gain / Loss</p>
                   <p className="mt-1 font-semibold">{inr(result.gain)}</p>
                 </div>
               </div>
             )}
 
             {result.extra && (
-              <p className="mt-3 text-sm text-emerald-100">{result.extra}</p>
+              <p className="mt-3 text-sm text-white/85">{result.extra}</p>
             )}
 
-            <p className="mt-4 border-t border-white/20 pt-3 text-xs leading-5 text-emerald-50">
+            <p className="mt-4 border-t border-white/20 pt-3 text-xs leading-5 text-white/80">
               {result.details}
             </p>
           </div>
@@ -983,7 +985,7 @@ export default function FinancialCalculator() {
 
   return (
     <main className="min-h-screen overflow-hidden bg-white text-slate-800">
-      {/* HERO */}
+      {/* HERO - ORIGINAL DESIGN AND BACKGROUND UNCHANGED */}
       <section className="relative bg-gradient-to-br from-[#062e2a] via-[#075c4e] to-[#087e68] text-white">
         <div className="absolute -right-20 -top-24 h-80 w-80 rounded-full bg-emerald-300/10 blur-3xl" />
         <div className="absolute -bottom-20 left-1/3 h-64 w-64 rounded-full bg-teal-200/10 blur-3xl" />
@@ -1111,7 +1113,7 @@ export default function FinancialCalculator() {
                 onClick={() => setSelectedTool(selected)}
                 className="flex items-center gap-3 rounded-2xl bg-white p-4 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-md"
               >
-                <span className="rounded-xl bg-emerald-50 p-3 text-emerald-700">
+                <span className="rounded-xl bg-gradient-to-br from-[#3D7A89]/10 to-[#3D7A89]/20 p-3 text-[#3D7A89]">
                   <Icon size={22} />
                 </span>
 
@@ -1131,7 +1133,7 @@ export default function FinancialCalculator() {
         className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10"
       >
         <div className="mx-auto max-w-3xl text-center">
-          <span className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-700">
+          <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#3D7A89]">
             Plan • Calculate • Grow
           </span>
 
@@ -1145,7 +1147,7 @@ export default function FinancialCalculator() {
         </div>
 
         <div className="mx-auto mt-9 max-w-xl">
-          <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-100">
+          <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm focus-within:border-[#3D7A89] focus-within:ring-2 focus-within:ring-[#3D7A89]/15">
             <Menu size={19} className="text-slate-400" />
 
             <input
@@ -1190,7 +1192,7 @@ export default function FinancialCalculator() {
                   <p className="mt-2 text-sm text-slate-500">{group.description}</p>
                 </div>
 
-                <span className="w-fit rounded-full bg-emerald-50 px-4 py-2 text-xs font-semibold text-emerald-800">
+                <span className="w-fit rounded-full bg-gradient-to-r from-[#3D7A89]/10 to-[#3D7A89]/15 px-4 py-2 text-xs font-semibold text-[#3D7A89]">
                   {group.tools.length} Tools
                 </span>
               </div>
@@ -1211,7 +1213,7 @@ export default function FinancialCalculator() {
 
       {/* CTA */}
       <section className="px-5 pb-16 sm:px-8 sm:pb-20 lg:px-10">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-gradient-to-r from-[#063d34] to-emerald-700 px-6 py-12 text-center text-white sm:px-12 sm:py-16">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-gradient-to-r from-[#3D7A89] to-[#315F6A] px-6 py-12 text-center text-white sm:px-12 sm:py-16">
           <div className="absolute -right-10 -top-16 h-56 w-56 rounded-full border-[35px] border-white/5" />
           <div className="absolute -bottom-20 -left-10 h-56 w-56 rounded-full border-[35px] border-white/5" />
 
@@ -1224,14 +1226,14 @@ export default function FinancialCalculator() {
               Let’s Start Investing Now
             </h2>
 
-            <p className="mx-auto mt-4 max-w-2xl leading-7 text-emerald-50">
+            <p className="mx-auto mt-4 max-w-2xl leading-7 text-white/85">
               Take the first step towards your financial goals. Explore your options
               and build a plan that suits your needs.
             </p>
 
             <Link
               to="/contact"
-              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 font-semibold text-emerald-900 transition hover:-translate-y-0.5 hover:bg-emerald-50"
+              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 font-semibold text-[#315F6A] transition hover:-translate-y-0.5 hover:bg-slate-50"
             >
               Talk To An Advisor <ArrowRight size={18} />
             </Link>
@@ -1263,16 +1265,16 @@ function CalculatorCard({ tool, onSelect }) {
     <button
       type="button"
       onClick={() => onSelect(tool)}
-      className="group flex h-full w-full flex-col rounded-2xl border border-slate-200 bg-white p-5 text-left transition duration-300 hover:-translate-y-1.5 hover:border-emerald-200 hover:shadow-xl hover:shadow-emerald-900/5"
+      className="group flex h-full w-full flex-col rounded-2xl border border-slate-200 bg-white p-5 text-left transition duration-300 hover:-translate-y-1.5 hover:border-[#3D7A89]/35 hover:shadow-xl hover:shadow-[#3D7A89]/10"
     >
       <div className="flex w-full items-start justify-between gap-3">
-        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 transition group-hover:bg-emerald-700 group-hover:text-white">
+        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[#3D7A89]/10 to-[#3D7A89]/20 text-[#3D7A89] transition group-hover:bg-[#3D7A89] group-hover:text-white">
           <Icon size={23} />
         </span>
 
         <ArrowRight
           size={18}
-          className="mt-1 text-slate-300 transition group-hover:translate-x-1 group-hover:text-emerald-700"
+          className="mt-1 text-slate-300 transition group-hover:translate-x-1 group-hover:text-[#3D7A89]"
         />
       </div>
 
@@ -1280,7 +1282,7 @@ function CalculatorCard({ tool, onSelect }) {
 
       <p className="mt-2 flex-1 text-sm leading-6 text-slate-500">{tool.desc}</p>
 
-      <span className="mt-5 text-sm font-semibold text-emerald-700">
+      <span className="mt-5 text-sm font-semibold text-[#3D7A89]">
         Calculate Now
       </span>
     </button>

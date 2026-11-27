@@ -211,7 +211,7 @@ function SectionHeading({ eyebrow, title, description, light = false }) {
     <div className="mx-auto mb-12 max-w-3xl text-center">
       <p
         className={`mb-3 text-sm font-bold uppercase tracking-[0.2em] ${
-          light ? "text-teal-300" : "text-[#3D7A89]"
+          light ? "text-[#9CC4CC]" : "text-[#3D7A89]"
         }`}
       >
         {eyebrow}
@@ -242,18 +242,18 @@ export default function FDBonds() {
       {/* Hero */}
       <section className="relative bg-[#102D38]">
         <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#3D7A89]/25 blur-3xl" />
-        <div className="absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-teal-400/10 blur-3xl" />
+        <div className="absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-[#3D7A89]/15 blur-3xl" />
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:px-12 lg:py-28">
           <div>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-teal-200">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-[#B9D5DA]">
               <ShieldCheck size={17} />
               Reliable Fixed-Income Solutions
             </div>
 
             <h1 className="max-w-2xl text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
               Secure Your Wealth with{" "}
-              <span className="text-teal-300">FD & Bonds</span>
+              <span className="text-[#9CC4CC]">FD & Bonds</span>
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
@@ -265,7 +265,7 @@ export default function FDBonds() {
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-3.5 font-semibold text-white transition hover:bg-[#326775]"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-3.5 font-semibold text-white transition hover:bg-[#315F6A]"
               >
                 Explore Investments <ArrowRight size={18} />
               </Link>
@@ -279,11 +279,11 @@ export default function FDBonds() {
 
             <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-300">
               <span className="flex items-center gap-2">
-                <CheckCircle2 size={17} className="text-teal-300" />
+                <CheckCircle2 size={17} className="text-[#9CC4CC]" />
                 Goal-based planning
               </span>
               <span className="flex items-center gap-2">
-                <CheckCircle2 size={17} className="text-teal-300" />
+                <CheckCircle2 size={17} className="text-[#9CC4CC]" />
                 Understand investment risks
               </span>
             </div>
@@ -303,7 +303,7 @@ export default function FDBonds() {
                     Fixed-Income Options
                   </h2>
                 </div>
-                <div className="rounded-2xl bg-teal-300/15 p-3 text-teal-200">
+                <div className="rounded-2xl bg-[#3D7A89]/20 p-3 text-[#B9D5DA]">
                   <Landmark size={30} />
                 </div>
               </div>
@@ -332,7 +332,7 @@ export default function FDBonds() {
                       key={item.title}
                       className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4"
                     >
-                      <div className="rounded-xl bg-teal-300/10 p-3 text-teal-200">
+                      <div className="rounded-xl bg-[#3D7A89]/15 p-3 text-[#B9D5DA]">
                         <Icon size={23} />
                       </div>
                       <div>
@@ -344,7 +344,7 @@ export default function FDBonds() {
                         </p>
                       </div>
                       <ArrowRight
-                        className="ml-auto shrink-0 text-teal-200"
+                        className="ml-auto shrink-0 text-[#B9D5DA]"
                         size={18}
                       />
                     </div>
@@ -353,13 +353,13 @@ export default function FDBonds() {
               </div>
 
               <div className="mt-6 rounded-2xl bg-[#3D7A89]/25 p-5">
-                <p className="text-sm text-teal-100">Your next step</p>
+                <p className="text-sm text-[#D6E7EA]">Your next step</p>
                 <p className="mt-1 text-lg font-semibold text-white">
                   Find investments that fit your goals.
                 </p>
                 <Link
                   to="/contact"
-                  className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-teal-200 hover:text-white"
+                  className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#B9D5DA] hover:text-white"
                 >
                   Connect with an advisor <ArrowRight size={16} />
                 </Link>
@@ -558,7 +558,7 @@ export default function FDBonds() {
                   key={resource.title}
                   className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.06] p-6 transition hover:bg-white/10"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-300/10 text-teal-200">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#3D7A89]/20 text-[#B9D5DA]">
                     <Icon size={24} />
                   </div>
 
@@ -572,7 +572,7 @@ export default function FDBonds() {
 
                   <Link
                     to="/contact"
-                    className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-teal-200 hover:text-white"
+                    className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-[#B9D5DA] hover:text-white"
                   >
                     Learn More <ArrowRight size={16} />
                   </Link>
@@ -604,7 +604,7 @@ export default function FDBonds() {
 
             <Link
               to="/contact"
-              className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-3.5 font-semibold text-white transition hover:bg-[#326775]"
+              className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-3.5 font-semibold text-white transition hover:bg-[#315F6A]"
             >
               Connect with Us <ArrowRight size={18} />
             </Link>
@@ -657,11 +657,11 @@ export default function FDBonds() {
       {/* Final CTA */}
       <section className="px-5 pb-20 sm:px-8 lg:px-12 lg:pb-24">
         <div className="mx-auto max-w-5xl rounded-[2rem] bg-[#102D38] px-6 py-12 text-center sm:px-12 sm:py-16">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-teal-200">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-[#B9D5DA]">
             <Coins size={32} />
           </div>
 
-          <p className="mt-6 text-sm font-bold uppercase tracking-[0.2em] text-teal-300">
+          <p className="mt-6 text-sm font-bold uppercase tracking-[0.2em] text-[#9CC4CC]">
             Fixed Deposits & Bonds
           </p>
 
@@ -678,7 +678,7 @@ export default function FDBonds() {
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-7 py-3.5 font-semibold text-white transition hover:bg-[#326775]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-7 py-3.5 font-semibold text-white transition hover:bg-[#315F6A]"
             >
               Get in Touch <ArrowRight size={18} />
             </Link>

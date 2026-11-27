@@ -74,14 +74,16 @@ export default function Signup() {
   };
 
   const inputClass =
-    "w-full rounded-xl border border-slate-200 px-4 py-3 outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100";
+    "w-full rounded-xl border border-slate-200 px-4 py-3 outline-none transition focus:border-[#3D7A89] focus:ring-2 focus:ring-[#3D7A89]/15";
 
   return (
-    <div className="min-h-screen bg-slate-50 px-4 py-10">
+    <div className="min-h-screen bg-[#f3faf6] px-4 py-10">
       <div className="mx-auto grid w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-xl md:grid-cols-5">
-        <div className="bg-emerald-950 p-7 text-white sm:p-10 md:col-span-2 md:flex md:flex-col md:justify-between">
+
+        {/* Left Panel */}
+        <div className="bg-[#244F59] p-7 text-white sm:p-10 md:col-span-2 md:flex md:flex-col md:justify-between">
           <Link to="/" className="text-2xl font-bold">
-            NiveshTrack<span className="text-emerald-400">.</span>
+            NiveshTrack<span className="text-[#9CC4CC]">.</span>
           </Link>
 
           <div className="mt-8">
@@ -93,25 +95,26 @@ export default function Signup() {
               Take control of your financial journey.
             </h1>
 
-            <p className="mt-5 leading-7 text-emerald-100">
+            <p className="mt-5 leading-7 text-[#D6E7EA]">
               Create your account to organise your financial goals
               and work towards a better financial future.
             </p>
 
-            <div className="mt-8 space-y-4 text-sm text-emerald-50">
+            <div className="mt-8 space-y-4 text-sm text-[#D6E7EA]">
               <p>✓ Personal financial dashboard</p>
               <p>✓ Track goals and investments</p>
               <p>✓ Connect with your advisor</p>
             </div>
           </div>
 
-          <p className="mt-8 hidden text-sm text-emerald-200 md:block">
+          <p className="mt-8 hidden text-sm text-[#B9D5DA] md:block">
             Your goals. Your plan. Your future.
           </p>
         </div>
 
+        {/* Signup Form */}
         <div className="p-6 sm:p-10 md:col-span-3 md:p-12">
-          <p className="text-sm font-semibold uppercase tracking-widest text-emerald-700">
+          <p className="text-sm font-semibold uppercase tracking-widest text-[#3D7A89]">
             Get started
           </p>
 
@@ -183,7 +186,7 @@ export default function Signup() {
                 Password
               </label>
 
-              <div className="flex rounded-xl border border-slate-200 focus-within:border-emerald-600 focus-within:ring-2 focus-within:ring-emerald-100">
+              <div className="flex rounded-xl border border-slate-200 transition focus-within:border-[#3D7A89] focus-within:ring-2 focus-within:ring-[#3D7A89]/15">
                 <input
                   type={showPassword ? "text" : "password"}
                   name="password"
@@ -199,7 +202,7 @@ export default function Signup() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="px-4 text-sm font-medium text-emerald-700"
+                  className="px-4 text-sm font-medium text-[#3D7A89] transition hover:text-[#315F6A]"
                 >
                   {showPassword ? "Hide" : "Show"}
                 </button>
@@ -235,21 +238,21 @@ export default function Signup() {
                 name="terms"
                 checked={form.terms}
                 onChange={updateField}
-                className="mt-1 accent-emerald-700"
+                className="mt-1 accent-[#3D7A89]"
               />
 
               <span>
                 I agree to the{" "}
                 <Link
                   to="/terms"
-                  className="font-semibold text-emerald-700 hover:underline"
+                  className="font-semibold text-[#3D7A89] transition hover:text-[#315F6A] hover:underline"
                 >
                   Terms and Conditions
                 </Link>{" "}
                 and{" "}
                 <Link
                   to="/privacy-policy"
-                  className="font-semibold text-emerald-700 hover:underline"
+                  className="font-semibold text-[#3D7A89] transition hover:text-[#315F6A] hover:underline"
                 >
                   Privacy Policy
                 </Link>.
@@ -259,7 +262,7 @@ export default function Signup() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-emerald-700 py-3.5 font-semibold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60"
+              className="w-full rounded-xl bg-[#3D7A89] py-3.5 font-semibold text-white transition hover:bg-[#315F6A] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? "Creating Account..." : "Create Account"}
             </button>
@@ -269,7 +272,7 @@ export default function Signup() {
             Already have an account?{" "}
             <Link
               to="/login"
-              className="font-semibold text-emerald-700 hover:underline"
+              className="font-semibold text-[#3D7A89] transition hover:text-[#315F6A] hover:underline"
             >
               Sign in
             </Link>

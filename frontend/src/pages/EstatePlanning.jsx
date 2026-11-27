@@ -196,7 +196,7 @@ function SectionHeading({ eyebrow, title, description, light = false }) {
     <div className="mx-auto mb-12 max-w-3xl text-center">
       <p
         className={`mb-3 text-sm font-bold uppercase tracking-[0.2em] ${
-          light ? "text-teal-300" : "text-[#3D7A89]"
+          light ? "text-[#9CC4CC]" : "text-[#3D7A89]"
         }`}
       >
         {eyebrow}
@@ -229,18 +229,18 @@ export default function EstatePlanning() {
       {/* Hero */}
       <section className="relative bg-[#102D38]">
         <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-[#3D7A89]/25 blur-3xl" />
-        <div className="absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-teal-400/10 blur-3xl" />
+        <div className="absolute -bottom-24 left-1/4 h-72 w-72 rounded-full bg-[#3D7A89]/15 blur-3xl" />
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:px-12 lg:py-28">
           <div>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-teal-200">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-[#B9D5DA]">
               <ShieldCheck size={17} />
               Plan Today. Protect Tomorrow.
             </div>
 
             <h1 className="max-w-2xl text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
               Protect, Preserve &{" "}
-              <span className="text-teal-300">Pass On</span> Your Wealth
+              <span className="text-[#9CC4CC]">Pass On</span> Your Wealth
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
@@ -252,7 +252,7 @@ export default function EstatePlanning() {
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-3.5 font-semibold text-white transition hover:bg-[#326775]"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-3.5 font-semibold text-white transition hover:bg-[#315F6A]"
               >
                 Start Planning <ArrowRight size={18} />
               </Link>
@@ -267,11 +267,11 @@ export default function EstatePlanning() {
 
             <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-300">
               <span className="flex items-center gap-2">
-                <CheckCircle2 size={17} className="text-teal-300" />
+                <CheckCircle2 size={17} className="text-[#9CC4CC]" />
                 Family-focused planning
               </span>
               <span className="flex items-center gap-2">
-                <CheckCircle2 size={17} className="text-teal-300" />
+                <CheckCircle2 size={17} className="text-[#9CC4CC]" />
                 Organised wealth transfer
               </span>
             </div>
@@ -292,7 +292,7 @@ export default function EstatePlanning() {
                   </h2>
                 </div>
 
-                <div className="rounded-2xl bg-teal-300/15 p-3 text-teal-200">
+                <div className="rounded-2xl bg-[#3D7A89]/20 p-3 text-[#B9D5DA]">
                   <HeartHandshake size={30} />
                 </div>
               </div>
@@ -327,7 +327,7 @@ export default function EstatePlanning() {
                       key={item.title}
                       className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-4"
                     >
-                      <div className="rounded-xl bg-teal-300/10 p-3 text-teal-200">
+                      <div className="rounded-xl bg-[#3D7A89]/15 p-3 text-[#B9D5DA]">
                         <Icon size={23} />
                       </div>
 
@@ -341,7 +341,7 @@ export default function EstatePlanning() {
                       </div>
 
                       <ArrowRight
-                        className="ml-auto shrink-0 text-teal-200"
+                        className="ml-auto shrink-0 text-[#B9D5DA]"
                         size={18}
                       />
                     </div>
@@ -399,7 +399,7 @@ export default function EstatePlanning() {
 
             <Link
               to="/contact"
-              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-3.5 font-semibold text-white transition hover:bg-[#326775]"
+              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-3.5 font-semibold text-white transition hover:bg-[#315F6A]"
             >
               Talk to Our Team <ArrowRight size={18} />
             </Link>
@@ -410,7 +410,7 @@ export default function EstatePlanning() {
 
             <div className="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-[#EAF3F3] p-7 sm:p-10">
               <div className="mx-auto flex max-w-sm flex-col items-center text-center">
-                <div className="flex h-24 w-24 items-center justify-center rounded-[2rem] bg-[#102D38] text-teal-200 shadow-lg">
+                <div className="flex h-24 w-24 items-center justify-center rounded-[2rem] bg-[#102D38] text-[#B9D5DA] shadow-lg">
                   <ShieldCheck size={48} />
                 </div>
 
@@ -563,7 +563,7 @@ export default function EstatePlanning() {
                 key={step.number}
                 className="rounded-2xl border border-white/10 bg-white/[0.06] p-6 transition hover:bg-white/10"
               >
-                <span className="text-3xl font-extrabold text-teal-300">
+                <span className="text-3xl font-extrabold text-[#9CC4CC]">
                   {step.number}
                 </span>
 
@@ -668,7 +668,7 @@ export default function EstatePlanning() {
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-7 py-3.5 font-semibold text-white transition hover:bg-[#326775]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-7 py-3.5 font-semibold text-white transition hover:bg-[#315F6A]"
             >
               Start Your Plan <ArrowRight size={18} />
             </Link>

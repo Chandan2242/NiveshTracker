@@ -81,13 +81,13 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center px-4 py-10">
+    <div className="min-h-screen flex items-center justify-center bg-[#f3faf6] px-4 py-10">
       <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-xl md:grid-cols-2">
 
         {/* LEFT SIDE */}
-        <div className="hidden flex-col justify-between bg-emerald-950 p-10 text-white md:flex">
+        <div className="hidden flex-col justify-between bg-[#244F59] p-10 text-white md:flex">
           <Link to="/" className="text-2xl font-bold">
-            NiveshTrack<span className="text-emerald-400">.</span>
+            NiveshTrack<span className="text-[#9CC4CC]">.</span>
           </Link>
 
           <div>
@@ -99,13 +99,13 @@ export default function Login() {
               Your financial future starts here.
             </h2>
 
-            <p className="mt-5 leading-7 text-emerald-100">
+            <p className="mt-5 leading-7 text-[#D6E7EA]">
               Access your financial dashboard, track your investments
               and stay connected with your financial advisor.
             </p>
           </div>
 
-          <p className="text-sm text-emerald-200">
+          <p className="text-sm text-[#B9D5DA]">
             Plan smarter. Grow confidently.
           </p>
         </div>
@@ -115,12 +115,12 @@ export default function Login() {
 
           <Link
             to="/"
-            className="text-xl font-bold text-emerald-800 md:hidden"
+            className="text-xl font-bold text-[#3D7A89] md:hidden"
           >
             NiveshTrack.
           </Link>
 
-          <p className="mt-8 text-sm font-semibold uppercase tracking-widest text-emerald-700">
+          <p className="mt-8 text-sm font-semibold uppercase tracking-widest text-[#3D7A89]">
             Welcome back
           </p>
 
@@ -149,7 +149,7 @@ export default function Login() {
                   setForm({ ...form, email: e.target.value })
                 }
                 placeholder="you@example.com"
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+                className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none transition focus:border-[#3D7A89] focus:ring-2 focus:ring-[#3D7A89]/15"
               />
             </div>
 
@@ -159,7 +159,7 @@ export default function Login() {
                 Password
               </label>
 
-              <div className="flex rounded-xl border border-slate-200 focus-within:border-emerald-600 focus-within:ring-2 focus-within:ring-emerald-100">
+              <div className="flex rounded-xl border border-slate-200 transition focus-within:border-[#3D7A89] focus-within:ring-2 focus-within:ring-[#3D7A89]/15">
 
                 <input
                   type={showPassword ? "text" : "password"}
@@ -176,7 +176,7 @@ export default function Login() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="px-4 text-sm font-medium text-emerald-700"
+                  className="px-4 text-sm font-medium text-[#3D7A89] transition hover:text-[#315F6A]"
                 >
                   {showPassword ? "Hide" : "Show"}
                 </button>
@@ -194,14 +194,14 @@ export default function Login() {
                   onChange={(e) =>
                     setForm({ ...form, remember: e.target.checked })
                   }
-                  className="accent-emerald-700"
+                  className="accent-[#3D7A89]"
                 />
                 Remember me
               </label>
 
               <Link
                 to="/forgot-password"
-                className="font-semibold text-emerald-700 hover:underline"
+                className="font-semibold text-[#3D7A89] transition hover:text-[#315F6A] hover:underline"
               >
                 Forgot password?
               </Link>
@@ -222,7 +222,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-emerald-700 py-3.5 font-semibold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60"
+              className="w-full rounded-xl bg-[#3D7A89] py-3.5 font-semibold text-white transition hover:bg-[#315F6A] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? "Signing In..." : "Sign In"}
             </button>
@@ -233,7 +233,7 @@ export default function Login() {
             Don't have an account?{" "}
             <Link
               to="/signup"
-              className="font-semibold text-emerald-700 hover:underline"
+              className="font-semibold text-[#3D7A89] transition hover:text-[#315F6A] hover:underline"
             >
               Create account
             </Link>

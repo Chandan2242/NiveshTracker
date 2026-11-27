@@ -72,7 +72,8 @@ export default function NRIServices() {
 
   return (
     <main className="min-h-screen bg-white text-slate-800">
-      <section className="bg-emerald-950 px-6 py-16 text-white md:px-12 md:py-20">
+      {/* Hero */}
+      <section className="bg-[#102D38] px-6 py-16 text-white md:px-12 md:py-20">
         <div className="mx-auto max-w-7xl">
           <h1 className="text-3xl font-bold md:text-5xl">
             Requirements for investing in Mutual Funds in India by
@@ -83,7 +84,7 @@ export default function NRIServices() {
             If you are a resident of USA or Canada, please note:
           </p>
 
-          <ul className="mt-5 space-y-4 leading-7 text-emerald-50">
+          <ul className="mt-5 space-y-4 leading-7 text-[#D6E7EA]">
             <li>
               ✓ Make sure that you upload a duly filled and signed
               USA/Canada declaration in the format as required by the
@@ -99,20 +100,23 @@ export default function NRIServices() {
         </div>
       </section>
 
+      {/* Mutual Fund Table */}
       <section className="mx-auto max-w-7xl px-4 py-12 md:px-8">
-        <h2 className="mb-6 text-2xl font-bold">Mutual Fund</h2>
+        <h2 className="mb-6 text-2xl font-bold text-slate-900">
+          Mutual Fund
+        </h2>
 
         <input
           type="search"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search Mutual Fund"
-          className="mb-6 w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-emerald-700"
+          className="mb-6 w-full rounded-lg border border-slate-300 px-4 py-3 outline-none transition focus:border-[#3D7A89] focus:ring-2 focus:ring-[#3D7A89]/15"
         />
 
         <div className="overflow-x-auto rounded-lg border border-slate-200">
           <table className="w-full min-w-[900px] text-left text-sm">
-            <thead className="bg-emerald-950 text-white">
+            <thead className="bg-[#3D7A89] text-white">
               <tr>
                 {[
                   "S No.",
@@ -131,7 +135,10 @@ export default function NRIServices() {
 
             <tbody>
               {filteredFunds.map((fund) => (
-                <tr key={fund[0]} className="border-t hover:bg-emerald-50">
+                <tr
+                  key={fund[0]}
+                  className="border-t border-slate-200 transition-colors hover:bg-[#3D7A89]/5"
+                >
                   {fund.map((value, index) => (
                     <td key={index} className="px-4 py-4">
                       {value}
@@ -142,7 +149,10 @@ export default function NRIServices() {
 
               {filteredFunds.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="px-4 py-6 text-center">
+                  <td
+                    colSpan={6}
+                    className="px-4 py-6 text-center text-slate-500"
+                  >
                     No Mutual Fund found.
                   </td>
                 </tr>
@@ -152,33 +162,38 @@ export default function NRIServices() {
         </div>
       </section>
 
+      {/* Notes */}
       <section className="mx-auto max-w-7xl px-4 py-8 md:px-8">
-        <h2 className="mb-6 text-2xl font-bold">Notes</h2>
+        <h2 className="mb-6 text-2xl font-bold text-slate-900">
+          Notes
+        </h2>
 
-        <ol className="list-decimal space-y-4 pl-6 leading-7 text-slate-700">
+        <ol className="list-decimal space-y-4 pl-6 leading-7 text-slate-700 marker:font-semibold marker:text-[#3D7A89]">
           {footnotes.map((note, index) => (
             <li key={index}>{note}</li>
           ))}
         </ol>
       </section>
 
-      <section className="bg-emerald-950 px-6 py-14 text-center text-white">
+      {/* Final CTA */}
+      <section className="bg-[#102D38] px-6 py-14 text-center text-white">
         <h2 className="text-3xl font-bold">
           Let's Start Investing Now
         </h2>
 
-        <p className="mx-auto mt-4 max-w-2xl text-emerald-100">
+        <p className="mx-auto mt-4 max-w-2xl text-[#D6E7EA]">
           Lorem ipsum dolor sit amet consectetur adipiscing.
         </p>
       </section>
 
+      {/* Footer */}
       <footer className="border-t border-slate-200 bg-white px-6 py-8">
         <div className="mx-auto flex max-w-7xl flex-wrap gap-6 text-sm font-medium text-slate-600">
-          <a href="/">HOME</a>
-          <a href="/contact">CONTACT</a>
-          <a href="/careers">CAREERS</a>
-          <a href="/faq">FAQ</a>
-          <a href="/documents">DOCUMENTS</a>
+          <a href="/" className="transition hover:text-[#3D7A89]">HOME</a>
+          <a href="/contact" className="transition hover:text-[#3D7A89]">CONTACT</a>
+          <a href="/careers" className="transition hover:text-[#3D7A89]">CAREERS</a>
+          <a href="/faq" className="transition hover:text-[#3D7A89]">FAQ</a>
+          <a href="/documents" className="transition hover:text-[#3D7A89]">DOCUMENTS</a>
         </div>
       </footer>
     </main>

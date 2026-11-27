@@ -33,7 +33,6 @@ export default function ForgotPassword() {
 
       setMessage(data.message || "OTP sent successfully.");
       setStep(2);
-
     } catch (err) {
       setError(
         err.response?.data?.message ||
@@ -66,7 +65,6 @@ export default function ForgotPassword() {
       setResetToken(data.resetToken);
       setMessage("OTP verified successfully.");
       setStep(3);
-
     } catch (err) {
       setError(
         err.response?.data?.message ||
@@ -113,7 +111,6 @@ export default function ForgotPassword() {
           },
         });
       }, 1200);
-
     } catch (err) {
       setError(
         err.response?.data?.message ||
@@ -126,15 +123,15 @@ export default function ForgotPassword() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center px-4 py-10">
-      <div className="w-full max-w-lg rounded-3xl bg-white p-6 shadow-xl sm:p-10">
+    <div className="flex min-h-screen items-center justify-center bg-[#f3faf6] px-4 py-10">
+      <div className="w-full max-w-lg rounded-3xl border border-[#3D7A89]/10 bg-white p-6 shadow-xl sm:p-10">
 
-        <Link to="/" className="text-2xl font-bold text-emerald-800">
-          NiveshTrack<span className="text-emerald-500">.</span>
+        <Link to="/" className="text-2xl font-bold text-[#315F6A]">
+          NiveshTrack<span className="text-[#3D7A89]">.</span>
         </Link>
 
         <div className="mt-8">
-          <p className="text-sm font-semibold uppercase tracking-widest text-emerald-700">
+          <p className="text-sm font-semibold uppercase tracking-widest text-[#3D7A89]">
             Account Recovery
           </p>
 
@@ -160,7 +157,7 @@ export default function ForgotPassword() {
             <div
               key={item}
               className={`h-1.5 flex-1 rounded-full ${
-                step >= item ? "bg-emerald-600" : "bg-slate-200"
+                step >= item ? "bg-[#3D7A89]" : "bg-slate-200"
               }`}
             />
           ))}
@@ -181,14 +178,14 @@ export default function ForgotPassword() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+                className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none transition focus:border-[#3D7A89] focus:ring-2 focus:ring-[#3D7A89]/15"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-emerald-700 py-3.5 font-semibold text-white transition hover:bg-emerald-800 disabled:opacity-60"
+              className="w-full rounded-xl bg-[#3D7A89] py-3.5 font-semibold text-white transition hover:bg-[#315F6A] disabled:opacity-60"
             >
               {loading ? "Sending OTP..." : "Send OTP"}
             </button>
@@ -214,14 +211,14 @@ export default function ForgotPassword() {
                   setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))
                 }
                 placeholder="Enter OTP"
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-center text-xl tracking-[0.5em] outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-center text-xl tracking-[0.5em] outline-none focus:border-[#3D7A89] focus:ring-2 focus:ring-[#3D7A89]/15"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading || otp.length !== 6}
-              className="w-full rounded-xl bg-emerald-700 py-3.5 font-semibold text-white transition hover:bg-emerald-800 disabled:opacity-60"
+              className="w-full rounded-xl bg-[#3D7A89] py-3.5 font-semibold text-white transition hover:bg-[#315F6A] disabled:opacity-60"
             >
               {loading ? "Verifying..." : "Verify OTP"}
             </button>
@@ -234,7 +231,7 @@ export default function ForgotPassword() {
                 setError("");
                 setMessage("");
               }}
-              className="w-full text-sm font-semibold text-emerald-700 hover:underline"
+              className="w-full text-sm font-semibold text-[#3D7A89] hover:text-[#315F6A] hover:underline"
             >
               Change email address
             </button>
@@ -249,7 +246,7 @@ export default function ForgotPassword() {
                 New password
               </label>
 
-              <div className="flex rounded-xl border border-slate-200 focus-within:border-emerald-600 focus-within:ring-2 focus-within:ring-emerald-100">
+              <div className="flex rounded-xl border border-slate-200 focus-within:border-[#3D7A89] focus-within:ring-2 focus-within:ring-[#3D7A89]/15">
                 <input
                   type={showPassword ? "text" : "password"}
                   required
@@ -264,7 +261,7 @@ export default function ForgotPassword() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="px-4 text-sm font-medium text-emerald-700"
+                  className="px-4 text-sm font-medium text-[#3D7A89] hover:text-[#315F6A]"
                 >
                   {showPassword ? "Hide" : "Show"}
                 </button>
@@ -284,14 +281,14 @@ export default function ForgotPassword() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Confirm new password"
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+                className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#3D7A89] focus:ring-2 focus:ring-[#3D7A89]/15"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-emerald-700 py-3.5 font-semibold text-white transition hover:bg-emerald-800 disabled:opacity-60"
+              className="w-full rounded-xl bg-[#3D7A89] py-3.5 font-semibold text-white transition hover:bg-[#315F6A] disabled:opacity-60"
             >
               {loading ? "Resetting Password..." : "Reset Password"}
             </button>
@@ -299,13 +296,19 @@ export default function ForgotPassword() {
         )}
 
         {error && (
-          <p role="alert" className="mt-5 rounded-lg bg-red-50 p-3 text-sm font-medium text-red-600">
+          <p
+            role="alert"
+            className="mt-5 rounded-lg bg-red-50 p-3 text-sm font-medium text-red-600"
+          >
             {error}
           </p>
         )}
 
         {message && (
-          <p role="status" className="mt-5 rounded-lg bg-emerald-50 p-3 text-sm font-medium text-emerald-700">
+          <p
+            role="status"
+            className="mt-5 rounded-lg border border-[#3D7A89]/15 bg-[#3D7A89]/10 p-3 text-sm font-medium text-[#315F6A]"
+          >
             {message}
           </p>
         )}
@@ -314,7 +317,7 @@ export default function ForgotPassword() {
           Remember your password?{" "}
           <Link
             to="/login"
-            className="font-semibold text-emerald-700 hover:underline"
+            className="font-semibold text-[#3D7A89] hover:text-[#315F6A] hover:underline"
           >
             Back to Login
           </Link>

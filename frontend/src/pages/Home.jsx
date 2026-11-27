@@ -1,4 +1,3 @@
-
 import {
   ArrowRight,
   ShieldCheck,
@@ -15,12 +14,15 @@ import {
   Globe2,
 } from "lucide-react";
 
+
+
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../services/api";
 
 import homeimg from "../assets/homeimg.webp";
 import TrustImg from "../assets/Trust-Img.webp";
+import nivesh5 from "../assets/nivesh8.webp"
 
 // App Store Links
 const GOOGLE_PLAY_URL =
@@ -61,10 +63,7 @@ function GooglePlayIcon({ className = "h-7 w-7" }) {
         fill="#00D6FF"
         d="M3.2 2.1C2.45 2.5 2 3.3 2 4.3v15.4c0 1 .45 1.8 1.2 2.2L14 12 3.2 2.1Z"
       />
-      <path
-        fill="#00F076"
-        d="m3.2 2.1 12.5 7.2-3.4 2.7L3.2 2.1Z"
-      />
+      <path fill="#00F076" d="m3.2 2.1 12.5 7.2-3.4 2.7L3.2 2.1Z" />
       <path
         fill="#FFCF00"
         d="m15.7 9.3 4.1 2.4c1 .6 1 1.5 0 2.1l-4.1 2.4-3.4-4.2 3.4-2.7Z"
@@ -203,7 +202,7 @@ const complianceRows = [
 function SectionHeading({ eyebrow, title, description }) {
   return (
     <div className="mx-auto max-w-3xl text-center">
-      <p className="text-xs font-bold uppercase tracking-[0.22em] text-emerald-700 sm:text-sm">
+      <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#3D7A89] sm:text-sm">
         {eyebrow}
       </p>
 
@@ -271,7 +270,9 @@ function Home() {
         body: new URLSearchParams(payload),
       });
 
-      alert("Your request has been submitted successfully. Our team will get in touch.");
+      alert(
+        "Your request has been submitted successfully. Our team will get in touch."
+      );
 
       form.reset();
     } catch (error) {
@@ -409,86 +410,438 @@ function Home() {
         }));
 
   return (
-    <div className="overflow-hidden bg-white text-slate-900">
+    <div className="nt-home overflow-hidden bg-white text-slate-900">
+      <style>{`
+  .nt-home {
+    --nt-brand: #3D7A89;
+    --nt-brand-dark: #285866;
+    --nt-ink: #102A35;
+    --nt-muted: #61747C;
+    color: var(--nt-ink);
+    background: #FFFFFF !important;
+  }
+
+  .nt-home section {
+    scroll-margin-top: 100px;
+    background: #FFFFFF !important;
+  }
+
+  .nt-home h1,
+  .nt-home h2,
+  .nt-home h3 {
+    letter-spacing: -0.035em;
+  }
+
+  .nt-home section > .mx-auto {
+    position: relative;
+    width: 100%;
+    max-width: 1240px;
+  }
+
+  .nt-home section:not(:first-of-type) {
+    position: relative;
+    padding-top: clamp(58px, 7vw, 92px);
+    padding-bottom: clamp(58px, 7vw, 92px);
+  }
+
+  /* HERO SECTION */
+  .nt-home section.hero-section {
+    min-height: 620px;
+    padding: 0 !important;
+    overflow: hidden;
+    background: #FFFFFF !important;
+    color: var(--nt-ink);
+  }
+
+  .nt-home .hero-grid {
+    width: 100%;
+    max-width: 1240px;
+    min-height: 620px;
+    margin: 0 auto;
+    padding: 55px 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 55px;
+    background: #FFFFFF;
+  }
+
+  /* LEFT CONTENT */
+  .nt-home .hero-grid > div:first-child {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 580px;
+    min-width: 0;
+    justify-self: start;
+    padding: 0;
+  }
+
+  .nt-home .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 15px;
+    border: 1px solid rgba(61,122,137,.25);
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--nt-brand-dark);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .14em;
+  }
+
+  .nt-home section.hero-section .hero-grid h1 {
+    max-width: 690px;
+    margin: 22px 0 0;
+    color: var(--nt-ink) !important;
+    font-size: clamp(3rem, 5.2vw, 5.2rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -.055em;
+  }
+
+  .nt-home section.hero-section .hero-grid .hero-lead {
+    max-width: 570px;
+    margin-top: 22px;
+    color: var(--nt-brand-dark) !important;
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    font-weight: 700;
+    line-height: 1.55;
+  }
+
+  .nt-home section.hero-section .hero-grid .hero-description {
+    max-width: 620px;
+    margin-top: 15px;
+    color: var(--nt-muted) !important;
+    font-size: .96rem;
+    font-weight: 400;
+    line-height: 1.8;
+  }
+
+  .nt-home .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .nt-home .hero-actions a {
+    display: inline-flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border-radius: 12px;
+    padding: 13px 22px;
+    font-size: .95rem;
+    font-weight: 700;
+    transition: transform .2s ease, background .2s ease;
+  }
+
+  .nt-home .hero-actions a:first-child {
+    background: var(--nt-brand) !important;
+    color: #FFFFFF !important;
+  }
+
+  .nt-home .hero-actions a:first-child:hover {
+    background: var(--nt-brand-dark) !important;
+    transform: translateY(-2px);
+  }
+
+  .nt-home .hero-actions a:nth-child(2) {
+    border: 1px solid rgba(61,122,137,.35);
+    background: #FFFFFF;
+    color: var(--nt-brand-dark);
+  }
+
+  .nt-home .hero-actions a:nth-child(2):hover {
+    background: #F4F8F9;
+    transform: translateY(-2px);
+  }
+
+  .nt-home .hero-new-investor {
+    margin-top: 27px;
+    color: var(--nt-muted);
+    font-size: .88rem;
+    line-height: 1.7;
+  }
+
+  .nt-home .hero-new-investor strong {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--nt-ink);
+    font-size: .95rem;
+  }
+
+  /* RIGHT HERO IMAGE */
+  .nt-home .hero-image-wrap {
+    width: calc(100% + 600px);
+    max-width: 660px;
+    justify-self: end;
+    align-self: center;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 -50px 0 0;
+    padding: 0;
+  }
+
+  .nt-home .hero-image-wrap img {
+    display: block;
+    width: 100%;
+    height: 520px;
+    object-fit: contain;
+    object-position: center;
+    margin: 0;
+    border-radius: 0;
+    filter: none !important;
+    box-shadow: none !important;
+  }
+
+  /* COMMON CARDS */
+  .nt-home section article,
+  .nt-home section a.rounded-2xl,
+  .nt-home section .rounded-2xl.border,
+  .nt-home section .rounded-3xl.border {
+    background-color: #FFFFFF;
+    border-color: rgba(61,122,137,.17) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 8px 28px rgba(16,42,53,.045);
+    transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+  }
+
+  .nt-home section article:hover,
+  .nt-home section a.rounded-2xl:hover {
+    transform: translateY(-4px);
+    border-color: rgba(61,122,137,.42) !important;
+    box-shadow: 0 18px 38px rgba(16,42,53,.10);
+  }
+
+  .nt-home section article h3,
+  .nt-home section a.rounded-2xl h3 {
+    color: var(--nt-ink);
+  }
+
+  .nt-home section article p,
+  .nt-home section a.rounded-2xl p {
+    color: var(--nt-muted);
+  }
+
+  .nt-home [class~="text-emerald-700"],
+  .nt-home [class~="text-emerald-800"] {
+    color: var(--nt-brand) !important;
+  }
+
+  .nt-home [class~="bg-emerald-700"],
+  .nt-home [class~="bg-emerald-800"] {
+    background-color: var(--nt-brand) !important;
+  }
+
+  .nt-home [class~="hover:bg-emerald-800"]:hover {
+    background-color: var(--nt-brand-dark) !important;
+  }
+
+  .nt-home [class~="border-emerald-100"],
+  .nt-home [class~="border-emerald-200"] {
+    border-color: rgba(61,122,137,.18) !important;
+  }
+
+  .nt-home [class~="bg-emerald-50"],
+  .nt-home [class~="bg-emerald-100"] {
+    background-color: #FFFFFF !important;
+  }
+
+  .nt-home [class~="accent-emerald-700"] {
+    accent-color: var(--nt-brand) !important;
+  }
+
+  .nt-home input:not([type="radio"]):not([type="range"]),
+  .nt-home select,
+  .nt-home textarea {
+    border-color: #D8E3E6;
+    border-radius: 12px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+
+  .nt-home input:focus,
+  .nt-home select:focus,
+  .nt-home textarea:focus {
+    border-color: var(--nt-brand) !important;
+    box-shadow: 0 0 0 3px rgba(61,122,137,.12);
+    outline: none;
+  }
+
+  .nt-home table thead {
+    background: #FFFFFF !important;
+  }
+
+  .nt-home section#faq button {
+    transition: color .2s ease;
+  }
+
+  .nt-home section#faq button:hover {
+    color: var(--nt-brand);
+  }
+
+  .nt-home .cta-panel {
+    background: #2D6573 !important;
+    box-shadow: 0 18px 40px rgba(45,101,115,.16);
+  }
+
+  .nt-home .cta-panel h2 {
+    color: #FFFFFF !important;
+  }
+
+  .nt-home .cta-panel p {
+    color: #EAF4F6 !important;
+  }
+
+  .nt-home section img {
+    transition: transform .45s ease;
+  }
+
+  /* TABLET */
+  @media (max-width: 1023px) {
+    .nt-home section.hero-section {
+      min-height: auto;
+    }
+
+    .nt-home .hero-grid {
+      min-height: 560px;
+      padding: 45px 30px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+      gap: 30px;
+    }
+
+    .nt-home .hero-image-wrap {
+      max-width: 100%;
+    }
+
+    .nt-home .hero-image-wrap img {
+      height: 450px;
+    }
+
+    .nt-home section.hero-section .hero-grid h1 {
+      font-size: clamp(2.8rem, 5vw, 4rem);
+    }
+  }
+
+  /* MOBILE */
+  @media (max-width: 700px) {
+    .nt-home section.hero-section {
+      min-height: auto;
+    }
+
+    .nt-home .hero-grid {
+      min-height: auto;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 25px;
+      padding: 45px 22px 0;
+    }
+
+    .nt-home .hero-grid > div:first-child {
+      max-width: 100%;
+    }
+
+    .nt-home section.hero-section .hero-grid h1 {
+      font-size: clamp(2.65rem, 12vw, 3.8rem);
+    }
+
+    .nt-home section.hero-section .hero-grid .hero-description {
+      font-size: .91rem;
+    }
+
+    .nt-home .hero-image-wrap {
+      width: 100%;
+      max-width: 440px;
+      justify-self: center;
+      margin: 0 auto;
+    }
+
+    .nt-home .hero-image-wrap img {
+      width: 100%;
+      height: auto;
+      max-height: 420px;
+    }
+
+    .nt-home .cta-panel {
+      border-radius: 22px;
+    }
+  }
+
+  /* SMALL MOBILE */
+  @media (max-width: 380px) {
+    .nt-home .hero-grid {
+      padding-inline: 16px;
+    }
+
+    .nt-home section.hero-section .hero-grid h1 {
+      font-size: 2.45rem;
+    }
+
+    .nt-home .hero-eyebrow {
+      font-size: 9px;
+    }
+  }
+      `}</style>
+
       {/* HERO */}
-      <section className="relative isolate bg-[#f3faf6]">
-        <div className="absolute -right-24 -top-20 -z-10 h-80 w-80 rounded-full bg-emerald-200/40 blur-3xl" />
-        <div className="absolute -bottom-24 left-0 -z-10 h-72 w-72 rounded-full bg-teal-100/70 blur-3xl" />
-
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-24">
+      <section className="hero-section relative isolate">
+        <div className="hero-grid">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/80 px-4 py-2 text-xs font-semibold text-emerald-800 shadow-sm sm:text-sm">
-              <ShieldCheck size={16} />
+            <span className="hero-eyebrow">
               AMFI-REGISTERED MUTUAL FUND DISTRIBUTOR
-            </div>
+            </span>
 
-            <h1 className="mt-7 max-w-2xl text-4xl font-bold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">
+            <h1>
               Mutual funds,
-              <span className="block text-emerald-700">
-                the easy way.
-              </span>
+              <span className="block">the easy way.</span>
             </h1>
 
-            <p className="mt-5 text-lg font-semibold leading-8 text-slate-800">
+            <p className="hero-lead">
               Start your SIP from home — track every rupee of it in one ledger.
             </p>
 
-            <p className="mt-5 max-w-xl text-base leading-8 text-slate-600">
-              Nivesh Track, a brand of Cadence Finserve Private Limited,
-              has been an AMFI-registered Mutual Fund Distributor since
-              2019 (ARN-165724). Beyond mutual funds, we also connect you
-              to PMS, AIF, SIF, insurance, tax planning, estate planning
-              and GIFT City investing through our relationship managers
-              and partners.
+            <p className="hero-description">
+              Nivesh Track, a brand of Cadence Finserve Private Limited, has
+              been an AMFI-registered Mutual Fund Distributor since 2019
+              (ARN-165724). Beyond mutual funds, we also connect you to PMS,
+              AIF, SIF, insurance, tax planning, estate planning and GIFT City
+              investing through our relationship managers and partners.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#007A55] px-7 py-4 font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-emerald-800"
-              >
+            <div className="hero-actions">
+              <Link to="/contact">
                 Start your SIP <ArrowRight size={18} />
               </Link>
 
-              <a
-                href="#other-services"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#3D7A89]/30 bg-white px-7 py-4 font-bold text-slate-800 transition hover:border-emerald-400"
-              >
-                See other services <ArrowRight size={18} />
-              </a>
+              <Link to="/#other-services">
+                See other services
+              </Link>
             </div>
 
-            <div className="mt-8 flex items-start gap-4 rounded-2xl border border-[#3D7A89]/15 bg-white/80 p-5 shadow-sm">
-              <div className="rounded-xl bg-[#3D7A89]/10 p-3 text-[#3D7A89]">
-                <Smartphone size={25} />
-              </div>
-
-              <div>
-                <h3 className="font-bold">New to investing?</h3>
-                <p className="mt-1 text-sm leading-7 text-slate-600">
-                  Complete KYC and your first SIP from the app — no branch visit needed.
-                </p>
-              </div>
+            <div className="hero-new-investor">
+              <strong>New to investing?</strong>
+              Complete KYC and your first SIP from the app — no branch visit
+              needed.
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-xl">
+          <div className="hero-image-wrap">
             <img
-              src={homeimg}
+              src={nivesh5}
               alt="Nivesh Track financial planning"
-              className="block h-auto w-full object-contain"
+              className="block h-auto w-full object-cover"
             />
           </div>
         </div>
       </section>
 
       {/* MUTUAL FUND PASSBOOK */}
-      <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+      {/* <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
           <div className="relative">
-            <div className="absolute -left-5 -top-5 h-28 w-28 rounded-2xl bg-[#3D7A89]/20" />
-            <div className="absolute -bottom-5 -right-5 h-28 w-28 rounded-2xl bg-emerald-200/50" />
-
             <img
               src={TrustImg}
               alt="Family financial planning"
@@ -497,7 +850,7 @@ function Home() {
           </div>
 
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#007A55]">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#3D7A89]">
               Nivesh Track app
             </p>
 
@@ -518,14 +871,14 @@ function Home() {
               ].map(([name, detail]) => (
                 <div
                   key={name}
-                  className="flex items-center justify-between gap-4 rounded-xl border border-emerald-100 bg-[#f3faf6] p-4"
+                  className="flex items-center justify-between gap-4 rounded-xl border border-[#3D7A89]/15 bg-white p-4"
                 >
                   <div>
                     <p className="font-bold text-slate-800">{name}</p>
                     <p className="mt-1 text-xs text-slate-500">{detail}</p>
                   </div>
 
-                  <span className="shrink-0 text-xs font-bold text-emerald-700">
+                  <span className="shrink-0 text-xs font-bold text-[#3D7A89]">
                     ↑ tracked
                   </span>
                 </div>
@@ -538,10 +891,10 @@ function Home() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* TRUST STATS */}
-      <section className="bg-[#f3faf6] px-5 py-12 sm:px-8 lg:px-10">
+      <section className="bg-white px-5 py-12 sm:px-8 lg:px-10">
         <div className="mx-auto grid max-w-7xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["AMFI-registered MFD", "ARN-165724 · Est. 2019", ShieldCheck],
@@ -551,9 +904,9 @@ function Home() {
           ].map(([title, detail, Icon]) => (
             <div
               key={title}
-              className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm"
+              className="rounded-2xl border border-[#3D7A89]/15 bg-white p-6 shadow-sm"
             >
-              <Icon className="text-emerald-700" size={25} />
+              <Icon className="text-[#3D7A89]" size={25} />
               <h3 className="mt-4 font-bold text-slate-900">{title}</h3>
               <p className="mt-2 text-sm text-slate-500">{detail}</p>
             </div>
@@ -578,9 +931,9 @@ function Home() {
             {appFeatures.map(([title, description], index) => (
               <article
                 key={title}
-                className="rounded-2xl border border-emerald-100 bg-[#f3faf6] p-6 transition hover:-translate-y-1 hover:shadow-lg"
+                className="rounded-2xl border border-[#3D7A89]/15 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg"
               >
-                <span className="text-sm font-bold tracking-widest text-emerald-700">
+                <span className="text-sm font-bold tracking-widest text-[#3D7A89]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
 
@@ -606,7 +959,6 @@ function Home() {
               className="group inline-flex min-w-[210px] items-center gap-3 rounded-xl border border-slate-700/20 bg-[#111827] px-6 py-4 text-white shadow-md transition duration-300 hover:-translate-y-1 hover:bg-black hover:shadow-xl"
             >
               <AppleStoreIcon className="h-9 w-9 shrink-0" />
-
               <span className="flex flex-col">
                 <span className="text-[10px] font-medium uppercase tracking-wider text-white/70">
                   Download on the
@@ -625,7 +977,6 @@ function Home() {
               className="group inline-flex min-w-[210px] items-center gap-3 rounded-xl border border-slate-700/20 bg-[#111827] px-6 py-4 text-white shadow-md transition duration-300 hover:-translate-y-1 hover:bg-black hover:shadow-xl"
             >
               <GooglePlayIcon className="h-9 w-9 shrink-0" />
-
               <span className="flex flex-col">
                 <span className="text-[10px] font-medium uppercase tracking-wider text-white/70">
                   Get it on
@@ -644,7 +995,7 @@ function Home() {
       </section>
 
       {/* GETTING STARTED */}
-      <section className="bg-[#f3faf6] px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+      <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="Getting started"
@@ -672,14 +1023,12 @@ function Home() {
             ].map(([title, description], index) => (
               <article
                 key={title}
-                className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm"
+                className="rounded-2xl border border-[#3D7A89]/15 bg-white p-6 shadow-sm"
               >
-                <p className="text-xs font-bold tracking-widest text-emerald-700">
+                <p className="text-xs font-bold tracking-widest text-[#3D7A89]">
                   ENTRY {String(index + 1).padStart(2, "0")}
                 </p>
-
                 <h3 className="mt-4 text-lg font-bold">{title}</h3>
-
                 <p className="mt-3 text-sm leading-7 text-slate-600">
                   {description}
                 </p>
@@ -688,8 +1037,7 @@ function Home() {
           </div>
         </div>
       </section>
-
-      {/* OTHER SERVICES */}
+            {/* OTHER SERVICES */}
       <section
         id="other-services"
         className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-10"
@@ -709,17 +1057,16 @@ function Home() {
                 <Link
                   key={service.id}
                   to={service.path}
-                  className="rounded-2xl border border-emerald-100 bg-[#f3faf6] p-6 transition hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg"
+                  className="rounded-2xl border border-[#3D7A89]/15 bg-white p-6 transition hover:-translate-y-1 hover:border-[#3D7A89]/50 hover:shadow-lg"
                 >
                   <div className="flex items-center justify-between">
-                    <Icon size={27} className="text-emerald-700" />
-                    <span className="text-xs font-bold text-emerald-700">
+                    <Icon size={27} className="text-[#3D7A89]" />
+                    <span className="text-xs font-bold text-[#3D7A89]">
                       {service.number}
                     </span>
                   </div>
 
                   <h3 className="mt-5 text-xl font-bold">{service.name}</h3>
-
                   <p className="mt-2 text-sm leading-7 text-slate-600">
                     {service.description}
                   </p>
@@ -728,7 +1075,7 @@ function Home() {
             })}
           </div>
 
-          <div className="mx-auto mt-14 max-w-3xl rounded-3xl border border-emerald-100 bg-[#f3faf6] p-6 sm:p-9">
+          <div className="mx-auto mt-14 max-w-3xl rounded-3xl border border-[#3D7A89]/15 bg-white p-6 sm:p-9">
             <h3 className="text-2xl font-bold">
               Interested in one of these?
             </h3>
@@ -748,7 +1095,7 @@ function Home() {
                 required
                 name="name"
                 placeholder="Name"
-                className="rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-emerald-600"
+                className="rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-[#3D7A89]"
               />
 
               <input
@@ -756,7 +1103,7 @@ function Home() {
                 type="email"
                 name="email"
                 placeholder="Email"
-                className="rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-emerald-600"
+                className="rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-[#3D7A89]"
               />
 
               <input
@@ -764,14 +1111,14 @@ function Home() {
                 name="mobile"
                 type="tel"
                 placeholder="Mobile"
-                className="rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-emerald-600"
+                className="rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-[#3D7A89]"
               />
 
               <select
                 required
                 name="product"
                 defaultValue=""
-                className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-600 outline-none focus:border-emerald-600"
+                className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-600 outline-none focus:border-[#3D7A89]"
               >
                 <option value="" disabled>
                   Which product?
@@ -788,12 +1135,12 @@ function Home() {
                 name="message"
                 rows="3"
                 placeholder="Anything else to add? (optional)"
-                className="rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-emerald-600 sm:col-span-2"
+                className="rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-[#3D7A89] sm:col-span-2"
               />
 
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 px-6 py-4 font-bold text-white transition hover:bg-emerald-800 sm:col-span-2"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-4 font-bold text-white transition hover:bg-[#326674] sm:col-span-2"
               >
                 Request a callback <ArrowRight size={18} />
               </button>
@@ -809,11 +1156,11 @@ function Home() {
       {/* RELATIONSHIP MANAGER */}
       <section
         id="guidance"
-        className="bg-[#f3faf6] px-5 py-16 sm:px-8 sm:py-20 lg:px-10"
+        className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-10"
       >
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-700">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#3D7A89]">
               Service model
             </p>
 
@@ -849,7 +1196,7 @@ function Home() {
             </p>
           </div>
 
-          <div className="rounded-3xl border border-emerald-100 bg-white p-6 shadow-sm sm:p-9">
+          <div className="rounded-3xl border border-[#3D7A89]/15 bg-white p-6 shadow-sm sm:p-9">
             <h3 className="text-2xl font-bold">Request a callback</h3>
 
             <p className="mt-2 text-sm text-slate-600">
@@ -866,7 +1213,7 @@ function Home() {
                 required
                 name="name"
                 placeholder="Name"
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-emerald-600"
+                className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#3D7A89]"
               />
 
               <input
@@ -874,18 +1221,18 @@ function Home() {
                 name="mobile"
                 type="tel"
                 placeholder="Mobile number"
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-emerald-600"
+                className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#3D7A89]"
               />
 
               <input
                 name="preferredTime"
                 placeholder="Preferred time to call (e.g. weekdays after 6pm)"
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-emerald-600"
+                className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#3D7A89]"
               />
 
               <button
                 type="submit"
-                className="w-full rounded-xl bg-emerald-700 px-6 py-4 font-bold text-white hover:bg-emerald-800"
+                className="w-full rounded-xl bg-[#3D7A89] px-6 py-4 font-bold text-white hover:bg-[#326674]"
               >
                 Request a callback
               </button>
@@ -899,36 +1246,32 @@ function Home() {
         <div className="mx-auto grid max-w-7xl gap-5 sm:grid-cols-2">
           <Link
             to="/financial-calculator"
-            className="flex items-center justify-between rounded-2xl border border-emerald-100 bg-[#f3faf6] p-6 transition hover:shadow-lg"
+            className="flex items-center justify-between rounded-2xl border border-[#3D7A89]/15 bg-white p-6 transition hover:shadow-lg"
           >
             <div>
-              <p className="text-sm font-bold text-emerald-700">
+              <p className="text-sm font-bold text-[#3D7A89]">
                 Run the numbers
               </p>
-
               <h3 className="mt-2 text-xl font-bold">
                 Goal, retirement, step-up & SWP calculators
               </h3>
             </div>
-
-            <Calculator className="shrink-0 text-emerald-700" size={30} />
+            <Calculator className="shrink-0 text-[#3D7A89]" size={30} />
           </Link>
 
           <a
             href="#risk-profile"
-            className="flex items-center justify-between rounded-2xl border border-emerald-100 bg-[#f3faf6] p-6 transition hover:shadow-lg"
+            className="flex items-center justify-between rounded-2xl border border-[#3D7A89]/15 bg-white p-6 transition hover:shadow-lg"
           >
             <div>
-              <p className="text-sm font-bold text-emerald-700">
+              <p className="text-sm font-bold text-[#3D7A89]">
                 Know your risk profile
               </p>
-
               <h3 className="mt-2 text-xl font-bold">
                 A 2-minute self-assessment
               </h3>
             </div>
-
-            <ShieldCheck className="shrink-0 text-emerald-700" size={30} />
+            <ShieldCheck className="shrink-0 text-[#3D7A89]" size={30} />
           </a>
         </div>
       </section>
@@ -939,7 +1282,7 @@ function Home() {
       {/* RISK PROFILE */}
       <section
         id="risk-profile"
-        className="bg-[#f3faf6] px-5 py-16 sm:px-8 sm:py-20 lg:px-10"
+        className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-10"
       >
         <div className="mx-auto max-w-4xl">
           <SectionHeading
@@ -952,7 +1295,7 @@ function Home() {
             {riskQuestions.map((item, index) => (
               <div
                 key={item.question}
-                className="rounded-2xl border border-emerald-100 bg-white p-6"
+                className="rounded-2xl border border-[#3D7A89]/15 bg-white p-6"
               >
                 <h3 className="font-bold">{item.question}</h3>
 
@@ -962,8 +1305,8 @@ function Home() {
                       key={label}
                       className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm transition ${
                         riskAnswers[index]?.label === label
-                          ? "border-emerald-600 bg-emerald-50"
-                          : "border-slate-200 hover:border-emerald-300"
+                          ? "border-[#3D7A89] bg-[#3D7A89]/5"
+                          : "border-slate-200 hover:border-[#3D7A89]/50"
                       }`}
                     >
                       <input
@@ -977,9 +1320,8 @@ function Home() {
                           }));
                           setRiskResult("");
                         }}
-                        className="accent-emerald-700"
+                        className="accent-[#3D7A89]"
                       />
-
                       {label}
                     </label>
                   ))}
@@ -991,21 +1333,19 @@ function Home() {
           <button
             type="button"
             onClick={calculateRisk}
-            className="mt-7 w-full rounded-xl bg-emerald-700 px-6 py-4 font-bold text-white hover:bg-emerald-800"
+            className="mt-7 w-full rounded-xl bg-[#3D7A89] px-6 py-4 font-bold text-white hover:bg-[#326674]"
           >
             See my risk profile
           </button>
 
           {riskResult && (
-            <div className="mt-5 rounded-2xl border border-emerald-200 bg-white p-6 text-center">
+            <div className="mt-5 rounded-2xl border border-[#3D7A89]/25 bg-white p-6 text-center">
               <p className="text-sm text-slate-500">
                 Your indicative risk profile
               </p>
-
-              <h3 className="mt-2 text-2xl font-bold text-emerald-700">
+              <h3 className="mt-2 text-2xl font-bold text-[#3D7A89]">
                 {riskResult}
               </h3>
-
               <p className="mt-2 text-xs leading-6 text-slate-500">
                 This is an educational self-assessment only, not an official
                 risk profile or investment recommendation.
@@ -1022,7 +1362,7 @@ function Home() {
       >
         <div className="mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-2">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-700">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#3D7A89]">
               For organizations & teams
             </p>
 
@@ -1030,11 +1370,10 @@ function Home() {
               Bring an investor awareness session to your people.
             </h2>
 
-            <div className="mt-6 rounded-2xl border border-emerald-100 bg-[#f3faf6] p-6">
+            <div className="mt-6 rounded-2xl border border-[#3D7A89]/15 bg-white p-6">
               <h3 className="font-bold">
                 Free, independent of any sale
               </h3>
-
               <p className="mt-3 text-sm leading-7 text-slate-600">
                 We run free investor awareness sessions for organizations,
                 employee groups and community bodies, delivered by a
@@ -1046,7 +1385,7 @@ function Home() {
             </div>
           </div>
 
-          <div className="rounded-3xl border border-emerald-100 bg-white p-6 shadow-sm sm:p-9">
+          <div className="rounded-3xl border border-[#3D7A89]/15 bg-white p-6 shadow-sm sm:p-9">
             <h3 className="text-2xl font-bold">Request a session</h3>
 
             <form
@@ -1059,14 +1398,14 @@ function Home() {
                 required
                 name="organization"
                 placeholder="Organization name"
-                className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-emerald-600"
+                className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#3D7A89]"
               />
 
               <input
                 required
                 name="contactPerson"
                 placeholder="Contact person"
-                className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-emerald-600"
+                className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#3D7A89]"
               />
 
               <input
@@ -1074,7 +1413,7 @@ function Home() {
                 name="email"
                 type="email"
                 placeholder="Email"
-                className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-emerald-600"
+                className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#3D7A89]"
               />
 
               <input
@@ -1082,31 +1421,31 @@ function Home() {
                 name="phone"
                 type="tel"
                 placeholder="Phone"
-                className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-emerald-600"
+                className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#3D7A89]"
               />
 
               <input
                 name="city"
                 placeholder="City"
-                className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-emerald-600"
+                className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#3D7A89]"
               />
 
               <input
                 name="groupSize"
                 placeholder="Approx. group size (e.g. 40 employees)"
-                className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-emerald-600"
+                className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#3D7A89]"
               />
 
               <textarea
                 name="topics"
                 rows="3"
                 placeholder="What would you like covered?"
-                className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-emerald-600 sm:col-span-2"
+                className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#3D7A89] sm:col-span-2"
               />
 
               <button
                 type="submit"
-                className="rounded-xl bg-emerald-700 px-6 py-4 font-bold text-white hover:bg-emerald-800 sm:col-span-2"
+                className="rounded-xl bg-[#3D7A89] px-6 py-4 font-bold text-white hover:bg-[#326674] sm:col-span-2"
               >
                 Request a session
               </button>
@@ -1122,11 +1461,11 @@ function Home() {
       {/* TRUST & COMPLIANCE */}
       <section
         id="trust"
-        className="bg-[#f3faf6] px-5 py-16 sm:px-8 sm:py-20 lg:px-10"
+        className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-10"
       >
         <div className="mx-auto max-w-7xl">
           <div className="text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-700">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#3D7A89]">
               Nivesh Track · Est. 2019 · AMFI-Regd. MFD · ARN-165724
             </p>
 
@@ -1166,9 +1505,9 @@ function Home() {
             </p>
           </div>
 
-          <div className="mt-10 overflow-x-auto rounded-2xl border border-emerald-100 bg-white">
+          <div className="mt-10 overflow-x-auto rounded-2xl border border-[#3D7A89]/15 bg-white">
             <table className="w-full min-w-[650px] text-left text-sm">
-              <thead className="bg-emerald-50 text-slate-800">
+              <thead className="bg-white text-slate-800">
                 <tr>
                   <th className="p-4 font-bold">Service / partner</th>
                   <th className="p-4 font-bold">Regulator</th>
@@ -1194,7 +1533,7 @@ function Home() {
             A category-wise breakdown of the commission we receive from
             AMCs is available on request — write to{" "}
             <a
-              className="font-bold text-emerald-700"
+              className="font-bold text-[#3D7A89]"
               href="mailto:niveshtrack@gmail.com"
             >
               niveshtrack@gmail.com
@@ -1216,7 +1555,7 @@ function Home() {
             {faqs.map((faq, index) => (
               <div
                 key={faq.q}
-                className="overflow-hidden rounded-2xl border border-emerald-100 bg-white"
+                className="overflow-hidden rounded-2xl border border-[#3D7A89]/15 bg-white"
               >
                 <button
                   type="button"
@@ -1229,14 +1568,14 @@ function Home() {
 
                   <ChevronDown
                     size={20}
-                    className={`shrink-0 text-emerald-700 transition-transform ${
+                    className={`shrink-0 text-[#3D7A89] transition-transform ${
                       openFaq === index ? "rotate-180" : ""
                     }`}
                   />
                 </button>
 
                 {openFaq === index && (
-                  <p className="border-t border-emerald-50 px-5 py-5 text-sm leading-7 text-slate-600">
+                  <p className="border-t border-[#3D7A89]/10 px-5 py-5 text-sm leading-7 text-slate-600">
                     {faq.a}
                   </p>
                 )}
@@ -1248,12 +1587,12 @@ function Home() {
 
       {/* FINAL CTA */}
       <section className="px-5 py-16 sm:px-8 lg:px-10">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-emerald-800 px-6 py-12 text-center text-white sm:px-12 sm:py-16">
+        <div className="cta-panel relative mx-auto max-w-7xl overflow-hidden rounded-3xl px-6 py-12 text-center text-white sm:px-12 sm:py-16">
           <div className="absolute -right-12 -top-20 h-64 w-64 rounded-full border border-white/10" />
           <div className="absolute -bottom-28 -left-10 h-64 w-64 rounded-full border border-white/10" />
 
           <div className="relative mx-auto max-w-3xl">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-200">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-white/75">
               Ready when you are
             </p>
 
@@ -1261,7 +1600,7 @@ function Home() {
               One relationship manager. Every service line.
             </h2>
 
-            <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-emerald-50 sm:text-base">
+            <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-white/90 sm:text-base">
               Free to download, free to ask. KYC takes a few minutes —
               your relationship manager handles the rest.
             </p>
@@ -1269,7 +1608,7 @@ function Home() {
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <a
                 href="#guidance"
-                className="rounded-xl bg-white px-6 py-4 font-bold text-emerald-800 hover:bg-emerald-50"
+                className="rounded-xl bg-white px-6 py-4 font-bold text-[#326674] hover:bg-[#3D7A89]/5"
               >
                 Request a callback
               </a>
@@ -1301,8 +1640,8 @@ function Home() {
       </section>
 
       {/* DISCLAIMER */}
-      <section className="px-5 pb-8 sm:px-8 lg:px-10">
-        <div className="mx-auto max-w-7xl rounded-2xl border border-amber-200/70 bg-amber-50 p-5 sm:p-6">
+      <section className="bg-white px-5 pb-8 sm:px-8 lg:px-10">
+        <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
           <p className="font-bold text-slate-800">
             Important investment disclaimer
           </p>
@@ -1371,7 +1710,7 @@ function CalculatorSection() {
     >
       <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-700">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#3D7A89]">
             Plan the numbers
           </p>
 
@@ -1394,7 +1733,7 @@ function CalculatorSection() {
                   Monthly investment
                 </label>
 
-                <span className="font-bold text-emerald-800">
+                <span className="font-bold text-[#326674]">
                   {formatRupees(monthlyInvestment)}
                 </span>
               </div>
@@ -1409,7 +1748,7 @@ function CalculatorSection() {
                 onChange={(event) =>
                   setMonthlyInvestment(Number(event.target.value))
                 }
-                className="mt-4 w-full accent-emerald-700"
+                className="mt-4 w-full accent-[#3D7A89]"
               />
 
               <div className="flex justify-between text-xs text-slate-400">
@@ -1427,7 +1766,7 @@ function CalculatorSection() {
                   Investment period
                 </label>
 
-                <span className="font-bold text-emerald-800">
+                <span className="font-bold text-[#326674]">
                   {years} years
                 </span>
               </div>
@@ -1442,7 +1781,7 @@ function CalculatorSection() {
                 onChange={(event) =>
                   setYears(Number(event.target.value))
                 }
-                className="mt-4 w-full accent-emerald-700"
+                className="mt-4 w-full accent-[#3D7A89]"
               />
 
               <div className="flex justify-between text-xs text-slate-400">
@@ -1460,7 +1799,7 @@ function CalculatorSection() {
                   Assumed annual return
                 </label>
 
-                <span className="font-bold text-emerald-800">
+                <span className="font-bold text-[#326674]">
                   {annualRate}%
                 </span>
               </div>
@@ -1475,7 +1814,7 @@ function CalculatorSection() {
                 onChange={(event) =>
                   setAnnualRate(Number(event.target.value))
                 }
-                className="mt-4 w-full accent-emerald-700"
+                className="mt-4 w-full accent-[#3D7A89]"
               />
 
               <div className="flex justify-between text-xs text-slate-400">
@@ -1488,7 +1827,7 @@ function CalculatorSection() {
 
         <div className="rounded-3xl bg-slate-950 p-6 text-white sm:p-9">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-white/10 p-3 text-emerald-300">
+            <div className="rounded-xl bg-white/10 p-3 text-[#B8D5DA]">
               <Calculator size={25} />
             </div>
 
@@ -1519,7 +1858,7 @@ function CalculatorSection() {
                 Illustrative growth
               </span>
 
-              <span className="font-bold text-emerald-300">
+              <span className="font-bold text-[#B8D5DA]">
                 {formatRupees(Math.max(0, estimatedValue - invested))}
               </span>
             </div>
@@ -1532,7 +1871,7 @@ function CalculatorSection() {
 
               <div className="flex h-3 overflow-hidden rounded-full bg-white/10">
                 <div
-                  className="bg-emerald-400"
+                  className="bg-[#3D7A89]"
                   style={{
                     width: `${
                       estimatedValue > 0
@@ -1545,7 +1884,7 @@ function CalculatorSection() {
                   }}
                 />
 
-                <div className="flex-1 bg-lime-300" />
+                <div className="flex-1 bg-[#7FAAB3]" />
               </div>
             </div>
           </div>

@@ -1,6 +1,9 @@
 
 import { useState } from "react";
 
+const BRAND = "#3D7A89";
+const DARK_BRAND = "#315F6A";
+
 const articles = [
   {
     date: "June 18, 2026",
@@ -32,7 +35,7 @@ const articles = [
 ];
 
 const topics = [
-  { name: "Stock Market", icon: "📈", color: "bg-emerald-50" },
+  { name: "Stock Market", icon: "📈", color: "bg-[#3D7A89]/10" },
   { name: "Mutual Funds", icon: "🪙", color: "bg-blue-50" },
   { name: "IPO Analysis", icon: "🚀", color: "bg-violet-50" },
   { name: "Personal Finance", icon: "💰", color: "bg-orange-50" },
@@ -74,16 +77,16 @@ export default function Blog() {
   return (
     <main className="min-h-screen bg-white text-slate-800">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-r from-emerald-50 via-white to-teal-50">
+      <section className="relative overflow-hidden bg-gradient-to-r from-[#3D7A89]/10 via-white to-[#3D7A89]/5">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-14 sm:px-8 md:grid-cols-2 md:py-20">
           <div className="relative z-10">
-            <p className="mb-3 font-semibold text-emerald-700">
+            <p className="mb-3 font-semibold text-[#3D7A89]">
               Welcome to
             </p>
 
             <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl">
               Nivesh Track{" "}
-              <span className="text-emerald-700">Blog</span>
+              <span className="text-[#3D7A89]">Blog</span>
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-7 text-slate-600 sm:text-lg">
@@ -94,7 +97,7 @@ export default function Blog() {
 
             <a
               href="#recent-articles"
-              className="mt-7 inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-6 py-3 font-semibold text-white transition hover:bg-emerald-800"
+              className="mt-7 inline-flex items-center gap-2 rounded-lg bg-[#3D7A89] px-6 py-3 font-semibold text-white transition hover:bg-[#315F6A]"
             >
               Explore Articles <span>→</span>
             </a>
@@ -108,7 +111,7 @@ export default function Blog() {
             />
             <div className="absolute bottom-4 left-4 rounded-xl bg-white/95 p-4 shadow-lg">
               <p className="text-sm text-slate-500">Invest in your future</p>
-              <p className="font-bold text-emerald-700">
+              <p className="font-bold text-[#3D7A89]">
                 Knowledge. Strategy. Growth.
               </p>
             </div>
@@ -135,13 +138,13 @@ export default function Blog() {
                   alt="Stock market charts"
                   className="absolute inset-0 h-full w-full object-cover"
                 />
-                <span className="absolute left-4 top-4 rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white">
+                <span className="absolute left-4 top-4 rounded-full bg-[#3D7A89] px-4 py-2 text-sm font-semibold text-white">
                   📈 Stock Market
                 </span>
               </div>
 
               <div className="flex flex-col items-start justify-center p-6 sm:p-8">
-                <span className="mb-3 text-sm font-semibold text-emerald-700">
+                <span className="mb-3 text-sm font-semibold text-[#3D7A89]">
                   FEATURED ARTICLE
                 </span>
 
@@ -157,7 +160,7 @@ export default function Blog() {
 
                 <a
                   href="#recent-articles"
-                  className="mt-6 inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-5 py-3 font-semibold text-white transition hover:bg-emerald-800"
+                  className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#3D7A89] px-5 py-3 font-semibold text-white transition hover:bg-[#315F6A]"
                 >
                   Read Full Article →
                 </a>
@@ -182,7 +185,7 @@ export default function Blog() {
                   }
                   className={`${topic.color} rounded-xl border p-5 text-center transition hover:-translate-y-1 hover:shadow-md ${
                     activeTopic === topic.name
-                      ? "border-emerald-500 ring-2 ring-emerald-100"
+                      ? "border-[#3D7A89] ring-2 ring-[#3D7A89]/15"
                       : "border-transparent"
                   }`}
                 >
@@ -205,7 +208,7 @@ export default function Blog() {
               {activeTopic !== "All" && (
                 <button
                   onClick={() => setActiveTopic("All")}
-                  className="text-sm font-semibold text-emerald-700 hover:underline"
+                  className="text-sm font-semibold text-[#3D7A89] hover:underline"
                 >
                   Show all articles ✕
                 </button>
@@ -231,7 +234,7 @@ export default function Blog() {
                     <div className="p-5">
                       <p className="text-xs font-medium leading-5 text-slate-500">
                         {article.date} <span className="mx-1">•</span>{" "}
-                        <span className="text-emerald-700">
+                        <span className="text-[#3D7A89]">
                           {article.category}
                         </span>
                       </p>
@@ -247,7 +250,7 @@ export default function Blog() {
                       <a
                         href="#"
                         onClick={(e) => e.preventDefault()}
-                        className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-emerald-700 hover:text-emerald-900"
+                        className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#3D7A89] hover:text-[#315F6A]"
                       >
                         Read More →
                       </a>
@@ -262,7 +265,7 @@ export default function Blog() {
                 </p>
                 <button
                   onClick={() => setActiveTopic("All")}
-                  className="mt-3 font-semibold text-emerald-700 hover:underline"
+                  className="mt-3 font-semibold text-[#3D7A89] hover:underline"
                 >
                   View all articles
                 </button>
@@ -273,7 +276,7 @@ export default function Blog() {
 
         {/* Sidebar */}
         <aside className="space-y-6">
-          <section className="rounded-2xl border border-emerald-100 bg-emerald-50/60 p-5">
+          <section className="rounded-2xl border border-[#3D7A89]/15 bg-[#3D7A89]/5 p-5">
             <h2 className="mb-4 flex items-center gap-2 text-lg font-bold text-slate-900">
               🏷️ Popular Tags
             </h2>
@@ -283,7 +286,7 @@ export default function Blog() {
                 <button
                   key={tag}
                   onClick={() => setActiveTopic("All")}
-                  className="rounded-full border border-emerald-200 bg-white px-3 py-2 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-700 hover:text-white"
+                  className="rounded-full border border-[#3D7A89]/25 bg-white px-3 py-2 text-xs font-semibold text-[#315F6A] transition hover:bg-[#3D7A89] hover:text-white"
                 >
                   {tag}
                 </button>
@@ -291,7 +294,7 @@ export default function Blog() {
             </div>
           </section>
 
-          <section className="rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50 to-white p-5">
+          <section className="rounded-2xl border border-[#3D7A89]/15 bg-gradient-to-br from-[#3D7A89]/10 to-white p-5">
             <h2 className="text-lg font-bold text-slate-900">
               📩 Stay Ahead of the Market 📊
             </h2>
@@ -311,12 +314,12 @@ export default function Blog() {
                 }}
                 placeholder="Enter your email address"
                 required
-                className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+                className="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#3D7A89] focus:ring-2 focus:ring-[#3D7A89]/15"
               />
 
               <button
                 type="submit"
-                className="w-full rounded-lg bg-emerald-800 px-4 py-3 text-sm font-bold text-white transition hover:bg-emerald-900"
+                className="w-full rounded-lg bg-[#3D7A89] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#315F6A]"
               >
                 Subscribe Free
               </button>
@@ -338,7 +341,7 @@ export default function Blog() {
             </p>
             <a
               href="#recent-articles"
-              className="mt-5 inline-block font-semibold text-emerald-300 hover:text-white"
+              className="mt-5 inline-block font-semibold text-[#9CC4CC] hover:text-white"
             >
               Explore insights →
             </a>
@@ -348,9 +351,9 @@ export default function Blog() {
 
       {/* Broker promotional banner */}
       <section className="mx-auto max-w-7xl px-5 pb-12 sm:px-8">
-        <div className="relative grid overflow-hidden rounded-2xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-800 p-7 text-white sm:p-10 md:grid-cols-2 md:items-center md:gap-8">
+        <div className="relative grid overflow-hidden rounded-2xl bg-gradient-to-r from-[#244F59] via-[#315F6A] to-[#3D7A89] p-7 text-white sm:p-10 md:grid-cols-2 md:items-center md:gap-8">
           <div className="relative z-10">
-            <p className="text-sm font-semibold uppercase tracking-widest text-emerald-300">
+            <p className="text-sm font-semibold uppercase tracking-widest text-[#B9D5DA]">
               Best Broker
             </p>
             <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">
@@ -359,7 +362,7 @@ export default function Blog() {
             <a
               href="#"
               onClick={(e) => e.preventDefault()}
-              className="mt-5 inline-flex rounded-lg bg-emerald-500 px-6 py-3 font-bold text-white transition hover:bg-emerald-400"
+              className="mt-5 inline-flex rounded-lg bg-[#9CC4CC] px-6 py-3 font-bold text-[#244F59] transition hover:bg-white"
             >
               Join Now →
             </a>
@@ -369,35 +372,35 @@ export default function Blog() {
             <h3 className="text-2xl font-bold">
               Start building a dollarized portfolio today!
             </h3>
-            <p className="mt-3 leading-7 text-emerald-100">
+            <p className="mt-3 leading-7 text-[#D6E7EA]">
               Explore investment opportunities and learn more about building
               your financial future.
             </p>
             <a
               href="#recent-articles"
-              className="mt-5 inline-flex rounded-lg bg-white px-5 py-3 font-bold text-emerald-900 transition hover:bg-emerald-50"
+              className="mt-5 inline-flex rounded-lg bg-white px-5 py-3 font-bold text-[#315F6A] transition hover:bg-[#EAF3F5]"
             >
               Learn More →
             </a>
           </div>
 
           <div className="pointer-events-none absolute -right-10 -top-16 h-64 w-64 rounded-full border-[35px] border-white/5" />
-          <div className="pointer-events-none absolute -bottom-24 right-1/4 h-64 w-64 rounded-full border-[35px] border-emerald-400/10" />
+          <div className="pointer-events-none absolute -bottom-24 right-1/4 h-64 w-64 rounded-full border-[35px] border-white/10" />
         </div>
       </section>
 
       {/* Closing CTA */}
-      <section className="bg-emerald-950 px-5 py-12 text-center text-white">
+      <section className="bg-[#244F59] px-5 py-12 text-center text-white">
         <h2 className="text-2xl font-extrabold sm:text-3xl">
           Let's Start{" "}
-          <span className="text-emerald-400">Investing Now</span>
+          <span className="text-[#9CC4CC]">Investing Now</span>
         </h2>
-        <p className="mx-auto mt-3 max-w-xl leading-7 text-emerald-100">
+        <p className="mx-auto mt-3 max-w-xl leading-7 text-[#D6E7EA]">
           Learn, plan and take informed steps toward your financial goals.
         </p>
         <a
           href="#recent-articles"
-          className="mt-6 inline-flex rounded-lg bg-emerald-500 px-6 py-3 font-bold text-white transition hover:bg-emerald-400"
+          className="mt-6 inline-flex rounded-lg bg-[#3D7A89] px-6 py-3 font-bold text-white transition hover:bg-[#315F6A]"
         >
           Explore Our Blog →
         </a>

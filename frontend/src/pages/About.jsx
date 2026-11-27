@@ -155,11 +155,12 @@ function SectionHeading({ eyebrow, title, description, light = false }) {
     <div className="mx-auto max-w-3xl text-center">
       <p
         className={`text-xs font-bold uppercase tracking-[0.22em] sm:text-sm ${
-          light ? "text-emerald-300" : "text-emerald-700"
+          light ? "text-[#9CC4CC]" : "text-[#3D7A89]"
         }`}
       >
         {eyebrow}
       </p>
+
       <h2
         className={`mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl ${
           light ? "text-white" : "text-slate-950"
@@ -167,6 +168,7 @@ function SectionHeading({ eyebrow, title, description, light = false }) {
       >
         {title}
       </h2>
+
       {description && (
         <p
           className={`mt-4 text-sm leading-7 sm:text-base ${
@@ -183,21 +185,22 @@ function SectionHeading({ eyebrow, title, description, light = false }) {
 function About() {
   return (
     <main className="overflow-hidden bg-white text-slate-900">
+
       {/* HERO */}
-      <section className="relative isolate bg-[#f1f8f4]">
-        <div className="absolute -right-20 -top-24 -z-10 h-80 w-80 rounded-full bg-emerald-200/50 blur-3xl" />
-        <div className="absolute -bottom-20 left-10 -z-10 h-72 w-72 rounded-full bg-teal-100/80 blur-3xl" />
+      <section className="relative isolate bg-[#f3faf6]">
+        <div className="absolute -right-20 -top-24 -z-10 h-80 w-80 rounded-full bg-[#3D7A89]/15 blur-3xl" />
+        <div className="absolute -bottom-20 left-10 -z-10 h-72 w-72 rounded-full bg-[#3D7A89]/10 blur-3xl" />
 
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-24">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-4 py-2 text-sm font-semibold text-emerald-800 shadow-sm">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#3D7A89]/20 bg-white px-4 py-2 text-sm font-semibold text-[#315F6A] shadow-sm">
               <Sparkles size={16} />
               ABOUT NIVESH TRACK
             </div>
 
             <h1 className="mt-7 text-4xl font-bold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">
               Maximize Returns
-              <span className="mt-2 block text-emerald-700">
+              <span className="mt-2 block text-[#3D7A89]">
                 With Expert Guidance
               </span>
             </h1>
@@ -211,13 +214,14 @@ function About() {
             <div className="mt-8 flex flex-col gap-3 min-[420px]:flex-row">
               <a
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 px-6 py-4 font-bold text-white shadow-lg shadow-emerald-900/15 transition hover:-translate-y-0.5 hover:bg-emerald-800"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-4 font-bold text-white shadow-lg shadow-[#244F59]/15 transition hover:-translate-y-0.5 hover:bg-[#315F6A]"
               >
                 Talk to Our Team <ArrowRight size={18} />
               </a>
+
               <a
                 href="#who-we-are"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-4 font-bold text-slate-800 transition hover:border-emerald-300 hover:text-emerald-800"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-4 font-bold text-slate-800 transition hover:border-[#3D7A89]/40 hover:text-[#3D7A89]"
               >
                 Who We Are
               </a>
@@ -225,25 +229,25 @@ function About() {
 
             <div className="mt-8 flex flex-wrap gap-x-5 gap-y-3 text-sm text-slate-600">
               <span className="flex items-center gap-2">
-                <CheckCircle2 size={17} className="text-emerald-700" />
+                <CheckCircle2 size={17} className="text-[#3D7A89]" />
                 Client-focused
               </span>
               <span className="flex items-center gap-2">
-                <CheckCircle2 size={17} className="text-emerald-700" />
+                <CheckCircle2 size={17} className="text-[#3D7A89]" />
                 Research-led
               </span>
               <span className="flex items-center gap-2">
-                <CheckCircle2 size={17} className="text-emerald-700" />
+                <CheckCircle2 size={17} className="text-[#3D7A89]" />
                 Transparent
               </span>
             </div>
           </div>
 
-          {/* Decorative financial illustration */}
+          {/* DECORATIVE FINANCIAL ILLUSTRATION */}
           <div className="relative mx-auto w-full max-w-xl">
-            <div className="absolute inset-5 rounded-[2rem] bg-emerald-300/40 blur-2xl" />
+            <div className="absolute inset-5 rounded-[2rem] bg-[#3D7A89]/20 blur-2xl" />
 
-            <div className="relative overflow-hidden rounded-3xl border border-white bg-white p-5 shadow-2xl shadow-emerald-950/10 sm:p-8">
+            <div className="relative overflow-hidden rounded-3xl border border-white bg-white p-5 shadow-2xl shadow-[#244F59]/10 sm:p-8">
               <div className="flex items-center justify-between border-b border-slate-100 pb-5">
                 <div>
                   <p className="text-sm text-slate-500">
@@ -253,7 +257,8 @@ function About() {
                     Your goals come first
                   </h2>
                 </div>
-                <div className="rounded-2xl bg-emerald-50 p-3 text-emerald-700">
+
+                <div className="rounded-2xl bg-[#3D7A89]/10 p-3 text-[#3D7A89]">
                   <ShieldCheck size={28} />
                 </div>
               </div>
@@ -268,9 +273,10 @@ function About() {
                       Plan with purpose
                     </p>
                   </div>
+
                   <ChartNoAxesCombined
                     size={30}
-                    className="text-emerald-300"
+                    className="text-[#9CC4CC]"
                   />
                 </div>
 
@@ -280,13 +286,14 @@ function About() {
                       <div
                         key={index}
                         className={`flex-1 rounded-t-md ${
-                          index === 11 ? "bg-lime-300" : "bg-emerald-500"
+                          index === 11 ? "bg-[#9CC4CC]" : "bg-[#3D7A89]"
                         }`}
                         style={{ height: `${height}%` }}
                       />
                     )
                   )}
                 </div>
+
                 <div className="mt-3 flex justify-between text-xs text-slate-400">
                   <span>Today</span>
                   <span>Illustrative progress</span>
@@ -295,20 +302,22 @@ function About() {
 
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <div className="rounded-2xl border border-slate-100 p-4">
-                  <Target className="text-emerald-700" size={23} />
+                  <Target className="text-[#3D7A89]" size={23} />
                   <p className="mt-3 font-bold">Your goals</p>
                   <p className="mt-1 text-xs leading-5 text-slate-500">
                     A plan shaped around you
                   </p>
                 </div>
+
                 <div className="rounded-2xl border border-slate-100 p-4">
-                  <ShieldCheck className="text-emerald-700" size={23} />
+                  <ShieldCheck className="text-[#3D7A89]" size={23} />
                   <p className="mt-3 font-bold">Informed choices</p>
                   <p className="mt-1 text-xs leading-5 text-slate-500">
                     Clarity about risk
                   </p>
                 </div>
               </div>
+
               <p className="mt-4 text-[11px] leading-5 text-slate-400">
                 Illustrative design only. No actual investment performance is
                 represented.
@@ -325,47 +334,51 @@ function About() {
       >
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-700">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#3D7A89]">
               Who we are
             </p>
+
             <h2 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
               More Than Numbers.
-              <span className="block text-emerald-700">
+              <span className="block text-[#3D7A89]">
                 It's About Your Future.
               </span>
             </h2>
+
             <p className="mt-5 leading-8 text-slate-600">
               Step into the world of Nivesh Track, where your financial
               journey is about more than just numbers. It is about the hopes,
               dreams and aspirations that matter most to you.
             </p>
+
             <p className="mt-4 leading-8 text-slate-600">
               We aim to make financial planning easier to understand through
               clear information, thoughtful guidance and solutions that
               consider your individual circumstances.
             </p>
+
             <a
               href="/contact"
-              className="mt-7 inline-flex items-center gap-2 font-bold text-emerald-700 hover:text-emerald-900"
+              className="mt-7 inline-flex items-center gap-2 font-bold text-[#3D7A89] hover:text-[#315F6A]"
             >
               Get to Know Us <ArrowRight size={18} />
             </a>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <article className="rounded-3xl bg-emerald-700 p-6 text-white sm:p-7">
-              <div className="rounded-xl bg-white/10 p-3 w-fit">
+            <article className="rounded-3xl bg-[#3D7A89] p-6 text-white sm:p-7">
+              <div className="w-fit rounded-xl bg-white/10 p-3">
                 <Users size={27} />
               </div>
               <h3 className="mt-5 text-xl font-bold">Expert Guidance</h3>
-              <p className="mt-3 text-sm leading-7 text-emerald-50">
+              <p className="mt-3 text-sm leading-7 text-[#E2EFF1]">
                 Financial guidance designed around your needs, priorities and
                 long-term objectives.
               </p>
             </article>
 
             <article className="rounded-3xl border border-slate-100 bg-slate-50 p-6 sm:mt-10 sm:p-7">
-              <div className="rounded-xl bg-white p-3 text-emerald-700 shadow-sm w-fit">
+              <div className="w-fit rounded-xl bg-white p-3 text-[#3D7A89] shadow-sm">
                 <Handshake size={27} />
               </div>
               <h3 className="mt-5 text-xl font-bold">Building Trust</h3>
@@ -376,7 +389,7 @@ function About() {
             </article>
 
             <article className="rounded-3xl border border-slate-100 bg-slate-50 p-6 sm:-mt-3 sm:p-7">
-              <div className="rounded-xl bg-white p-3 text-emerald-700 shadow-sm w-fit">
+              <div className="w-fit rounded-xl bg-white p-3 text-[#3D7A89] shadow-sm">
                 <Target size={27} />
               </div>
               <h3 className="mt-5 text-xl font-bold">Our Mission</h3>
@@ -387,7 +400,7 @@ function About() {
             </article>
 
             <article className="rounded-3xl bg-slate-950 p-6 text-white sm:mt-7 sm:p-7">
-              <div className="rounded-xl bg-white/10 p-3 text-emerald-300 w-fit">
+              <div className="w-fit rounded-xl bg-white/10 p-3 text-[#9CC4CC]">
                 <HeartHandshake size={27} />
               </div>
               <h3 className="mt-5 text-xl font-bold">
@@ -403,17 +416,18 @@ function About() {
       </section>
 
       {/* EXPERTISE MARQUEE */}
-      <section className="overflow-hidden border-y border-emerald-100 bg-[#f3faf6] py-6">
-        <p className="mb-5 text-center text-xs font-bold uppercase tracking-[0.2em] text-emerald-800">
+      <section className="overflow-hidden border-y border-[#3D7A89]/15 bg-[#f3faf6] py-6">
+        <p className="mb-5 text-center text-xs font-bold uppercase tracking-[0.2em] text-[#315F6A]">
           Our areas of expertise
         </p>
+
         <div className="flex w-max animate-[marquee_28s_linear_infinite] gap-4 hover:[animation-play-state:paused]">
           {[...expertise, ...expertise].map((item, index) => (
             <div
               key={`${item}-${index}`}
-              className="flex items-center gap-3 rounded-full border border-emerald-100 bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm"
+              className="flex items-center gap-3 rounded-full border border-[#3D7A89]/15 bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm"
             >
-              <span className="h-2 w-2 rounded-full bg-emerald-600" />
+              <span className="h-2 w-2 rounded-full bg-[#3D7A89]" />
               {item}
             </div>
           ))}
@@ -432,28 +446,31 @@ function About() {
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {values.map((value, index) => {
               const Icon = value.icon;
+
               return (
                 <article
                   key={value.title}
                   className={`rounded-3xl border p-7 transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-8 ${
                     index === 1
-                      ? "border-emerald-700 bg-emerald-700 text-white"
+                      ? "border-[#3D7A89] bg-[#3D7A89] text-white"
                       : "border-slate-100 bg-white text-slate-900 shadow-sm"
                   }`}
                 >
                   <div
                     className={`flex h-14 w-14 items-center justify-center rounded-2xl ${
                       index === 1
-                        ? "bg-white/10 text-emerald-200"
-                        : "bg-emerald-50 text-emerald-700"
+                        ? "bg-white/10 text-[#D6E7EA]"
+                        : "bg-[#3D7A89]/10 text-[#3D7A89]"
                     }`}
                   >
                     <Icon size={28} />
                   </div>
+
                   <h3 className="mt-6 text-2xl font-bold">{value.title}</h3>
+
                   <p
                     className={`mt-4 text-sm leading-7 ${
-                      index === 1 ? "text-emerald-50" : "text-slate-600"
+                      index === 1 ? "text-[#E2EFF1]" : "text-slate-600"
                     }`}
                   >
                     {value.description}
@@ -478,15 +495,18 @@ function About() {
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {strengths.map((item) => {
               const Icon = item.icon;
+
               return (
                 <article
                   key={item.title}
-                  className="rounded-2xl border border-white/10 bg-white/5 p-6 transition hover:border-emerald-400/50 hover:bg-white/10"
+                  className="rounded-2xl border border-white/10 bg-white/5 p-6 transition hover:border-[#9CC4CC]/50 hover:bg-white/10"
                 >
-                  <div className="inline-flex rounded-xl bg-emerald-500/15 p-3 text-emerald-300">
+                  <div className="inline-flex rounded-xl bg-[#3D7A89]/20 p-3 text-[#9CC4CC]">
                     <Icon size={26} />
                   </div>
+
                   <h3 className="mt-5 text-lg font-bold">{item.title}</h3>
+
                   <p className="mt-3 text-sm leading-7 text-slate-300">
                     {item.description}
                   </p>
@@ -498,7 +518,7 @@ function About() {
           <div className="mt-9 text-center">
             <a
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 font-bold text-white transition hover:bg-emerald-400"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-3.5 font-bold text-white transition hover:bg-[#315F6A]"
             >
               Know More <ArrowRight size={18} />
             </a>
@@ -511,20 +531,23 @@ function About() {
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-700">
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#3D7A89]">
                 Market insights
               </p>
+
               <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
                 Understand the Financial Markets
               </h2>
+
               <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
                 Explore key market categories and financial instruments to
                 build your understanding of the investment landscape.
               </p>
             </div>
+
             <a
               href="/services"
-              className="inline-flex items-center gap-2 font-bold text-emerald-700 hover:text-emerald-900"
+              className="inline-flex items-center gap-2 font-bold text-[#3D7A89] hover:text-[#315F6A]"
             >
               View Market Insights <ArrowRight size={18} />
             </a>
@@ -533,23 +556,30 @@ function About() {
           <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {marketInsights.map((market) => {
               const Icon = market.icon;
+
               return (
                 <article
                   key={market.name}
-                  className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-emerald-200 hover:shadow-lg"
+                  className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-[#3D7A89]/30 hover:shadow-lg"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <div className="rounded-xl bg-emerald-50 p-3 text-emerald-700">
+                    <div className="rounded-xl bg-[#3D7A89]/10 p-3 text-[#3D7A89]">
                       <Icon size={23} />
                     </div>
+
                     <span className="rounded-full bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-500">
                       {market.exchange}
                     </span>
                   </div>
+
                   <h3 className="mt-5 text-lg font-bold">{market.name}</h3>
-                  <p className="mt-1 text-sm text-slate-500">{market.type}</p>
+
+                  <p className="mt-1 text-sm text-slate-500">
+                    {market.type}
+                  </p>
+
                   <div className="mt-4 flex items-center gap-2 border-t border-slate-100 pt-4 text-xs text-slate-500">
-                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                    <span className="h-2 w-2 rounded-full bg-[#3D7A89]" />
                     Market category
                   </div>
                 </article>
@@ -566,7 +596,7 @@ function About() {
       </section>
 
       {/* SERVICES */}
-      <section className="bg-[#f5f9f6] px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
+      <section className="bg-[#f3faf6] px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="Our services"
@@ -577,28 +607,33 @@ function About() {
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => {
               const Icon = service.icon;
+
               return (
                 <article
                   key={service.title}
-                  className="group flex h-full flex-col rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-xl hover:shadow-emerald-950/5 sm:p-7"
+                  className="group flex h-full flex-col rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#3D7A89]/30 hover:shadow-xl hover:shadow-[#244F59]/5 sm:p-7"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700 transition group-hover:bg-emerald-700 group-hover:text-white">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#3D7A89]/10 text-[#3D7A89] transition group-hover:bg-[#3D7A89] group-hover:text-white">
                       <Icon size={27} />
                     </div>
+
                     <ArrowRight
                       size={19}
-                      className="text-slate-300 transition group-hover:translate-x-1 group-hover:text-emerald-700"
+                      className="text-slate-300 transition group-hover:translate-x-1 group-hover:text-[#3D7A89]"
                     />
                   </div>
+
                   <h3 className="mt-6 text-xl font-bold">{service.title}</h3>
+
                   <p className="mt-3 flex-1 text-sm leading-7 text-slate-600">
                     {service.description}
                   </p>
+
                   <div className="mt-6 border-t border-slate-100 pt-5">
                     <a
                       href="/services"
-                      className="inline-flex items-center gap-2 text-sm font-bold text-emerald-700 hover:text-emerald-900"
+                      className="inline-flex items-center gap-2 text-sm font-bold text-[#3D7A89] hover:text-[#315F6A]"
                     >
                       Read More <ArrowRight size={16} />
                     </a>
@@ -612,31 +647,36 @@ function About() {
 
       {/* FINAL CTA */}
       <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-emerald-800 px-6 py-12 text-center text-white sm:px-12 sm:py-16">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-[#315F6A] px-6 py-12 text-center text-white sm:px-12 sm:py-16">
           <div className="absolute -right-10 -top-24 h-64 w-64 rounded-full border border-white/10" />
           <div className="absolute -bottom-28 -left-10 h-64 w-64 rounded-full border border-white/10" />
 
           <div className="relative mx-auto max-w-3xl">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-emerald-200">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-[#D6E7EA]">
               <Award size={29} />
             </div>
-            <p className="mt-5 text-sm font-bold uppercase tracking-[0.2em] text-emerald-200">
+
+            <p className="mt-5 text-sm font-bold uppercase tracking-[0.2em] text-[#D6E7EA]">
               Let's start
             </p>
+
             <h2 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
               Investing Now Starts With a Conversation
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-emerald-50 sm:text-base">
+
+            <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#E2EFF1] sm:text-base">
               Every financial journey is different. Connect with our team to
               discuss your goals and explore your available options.
             </p>
+
             <div className="mt-8 flex flex-col justify-center gap-3 min-[420px]:flex-row">
               <a
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-4 font-bold text-emerald-800 transition hover:bg-emerald-50"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-4 font-bold text-[#315F6A] transition hover:bg-[#EAF3F4]"
               >
                 Get in Touch <ArrowRight size={18} />
               </a>
+
               <a
                 href="/services"
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 px-6 py-4 font-bold text-white transition hover:bg-white/10"
@@ -652,6 +692,7 @@ function About() {
       <section className="px-5 pb-8 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-7xl rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:p-6">
           <p className="font-bold text-slate-800">Investment disclaimer</p>
+
           <p className="mt-2 text-xs leading-6 text-slate-600 sm:text-sm">
             Mutual fund investments are subject to market risks. Please read
             all scheme-related documents carefully before investing. Past
@@ -664,6 +705,7 @@ function About() {
           </p>
         </div>
       </section>
+
     </main>
   );
 }

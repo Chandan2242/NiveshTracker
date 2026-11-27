@@ -176,18 +176,18 @@ export default function TaxConsultancy() {
       {/* HERO */}
       <section className="relative isolate bg-[#102D38]">
         <div className="absolute -right-20 -top-24 -z-10 h-80 w-80 rounded-full bg-[#3D7A89]/30 blur-3xl" />
-        <div className="absolute -bottom-32 left-1/4 -z-10 h-80 w-80 rounded-full bg-emerald-700/20 blur-3xl" />
+        <div className="absolute -bottom-32 left-1/4 -z-10 h-80 w-80 rounded-full bg-[#3D7A89]/15 blur-3xl" />
 
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:px-10 lg:py-24">
           <div>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm text-teal-100">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm text-[#D6E7EA]">
               <ShieldCheck size={17} />
               Tax Planning & Consultancy
             </div>
 
             <h1 className="max-w-2xl text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
               Smart Tax Planning{" "}
-              <span className="text-[#8CD0D5]">& Consultancy</span>
+              <span className="text-[#A6E4E5]">& Consultancy</span>
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
@@ -199,7 +199,7 @@ export default function TaxConsultancy() {
             <div className="mt-8 flex flex-wrap gap-4">
               <a
                 href="#tax-services"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-3.5 font-semibold text-white transition hover:bg-[#326674]"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-3.5 font-semibold text-white transition hover:bg-[#315F6A]"
               >
                 Explore Our Services <ArrowRight size={18} />
               </a>
@@ -265,7 +265,7 @@ export default function TaxConsultancy() {
                       </p>
                     </div>
                     <CheckCircle2
-                      className="ml-auto shrink-0 text-[#8CD0D5]"
+                      className="ml-auto shrink-0 text-[#A6E4E5]"
                       size={20}
                     />
                   </div>
@@ -307,7 +307,7 @@ export default function TaxConsultancy() {
             </p>
             <Link
               to="/contact"
-              className="mt-7 inline-flex items-center gap-2 font-semibold text-[#3D7A89] hover:text-[#285b67]"
+              className="mt-7 inline-flex items-center gap-2 font-semibold text-[#3D7A89] hover:text-[#315F6A]"
             >
               Get Tax Planning Assistance <ArrowRight size={18} />
             </Link>
@@ -342,7 +342,7 @@ export default function TaxConsultancy() {
               </p>
             </div>
             <div className="mt-8 rounded-3xl bg-[#102D38] p-6 text-white sm:p-8">
-              <TrendingUp className="text-[#8CD0D5]" size={30} />
+              <TrendingUp className="text-[#A6E4E5]" size={30} />
               <h3 className="mt-5 text-lg font-bold">Think Long Term</h3>
               <p className="mt-2 text-sm leading-6 text-slate-300">
                 Connect tax decisions with your broader financial goals.
@@ -446,7 +446,7 @@ export default function TaxConsultancy() {
             </p>
             <Link
               to="/mutual-funds"
-              className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-5 py-3 font-semibold text-white transition hover:bg-[#326674]"
+              className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-5 py-3 font-semibold text-white transition hover:bg-[#315F6A]"
             >
               Explore Investment Options <ArrowRight size={18} />
             </Link>
@@ -468,7 +468,7 @@ export default function TaxConsultancy() {
                 >
                   <CheckCircle2
                     size={20}
-                    className="shrink-0 text-[#8CD0D5]"
+                    className="shrink-0 text-[#A6E4E5]"
                   />
                   <span className="font-medium">{item}</span>
                 </div>
@@ -505,7 +505,7 @@ export default function TaxConsultancy() {
                   </p>
                   <Link
                     to={item.path}
-                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#3D7A89] hover:text-[#285b67]"
+                    className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#3D7A89] hover:text-[#315F6A]"
                   >
                     Explore More <ArrowRight size={16} />
                   </Link>
@@ -534,7 +534,7 @@ export default function TaxConsultancy() {
             </div>
             <Link
               to="/blog"
-              className="inline-flex shrink-0 items-center gap-2 font-semibold text-[#3D7A89] hover:text-[#285b67]"
+              className="inline-flex shrink-0 items-center gap-2 font-semibold text-[#3D7A89] hover:text-[#315F6A]"
             >
               View All Articles <ArrowRight size={18} />
             </Link>
@@ -570,10 +570,10 @@ export default function TaxConsultancy() {
       {/* FINAL CTA */}
       <section className="px-5 pb-16 sm:px-8 lg:px-10 lg:pb-20">
         <div className="mx-auto max-w-7xl rounded-3xl bg-[#102D38] px-6 py-12 text-center sm:px-12 sm:py-16">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-[#8CD0D5]">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-[#A6E4E5]">
             <TrendingUp size={29} />
           </div>
-          <p className="mt-6 text-sm font-bold uppercase tracking-[0.18em] text-[#8CD0D5]">
+          <p className="mt-6 text-sm font-bold uppercase tracking-[0.18em] text-[#A6E4E5]">
             Start Your Financial Journey
           </p>
           <h2 className="mx-auto mt-3 max-w-3xl text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
@@ -585,7 +585,7 @@ export default function TaxConsultancy() {
           </p>
           <Link
             to="/contact"
-            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-7 py-3.5 font-semibold text-white transition hover:bg-[#326674]"
+            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-7 py-3.5 font-semibold text-white transition hover:bg-[#315F6A]"
           >
             Contact Our Team <ArrowRight size={18} />
           </Link>

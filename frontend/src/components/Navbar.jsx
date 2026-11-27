@@ -12,10 +12,12 @@ import { useLanguage } from "../context/LanguageContext";
 
 const translations = {
   EN: {
-    otherServices: "Other services",
+    aboutUs: "About Us",
+    otherServices: "Services",
     theApp: "The app",
-    calculators: "Calculators",
+    calculators: "Financial Calculator",
     resources: "Resources",
+    contact: "Contact",
     riskProfile: "Risk Profile",
     riskDescription: "A 2-minute self-assessment",
     awareness: "Awareness Session",
@@ -24,7 +26,7 @@ const translations = {
     trustCompliance: "Trust & Compliance",
     logout: "Logout",
     dashboard: "Dashboard",
-    loginSignup: "Login / Signup",
+    loginPanel: "Login Panel",
     login: "Login",
     signup: "Sign Up",
     getApp: "Get the app",
@@ -43,10 +45,12 @@ const translations = {
   },
 
   HI: {
-    otherServices: "अन्य सेवाएँ",
+    aboutUs: "हमारे बारे में",
+    otherServices: "सेवाएँ",
     theApp: "ऐप",
-    calculators: "कैलकुलेटर",
+    calculators: "फाइनेंशियल कैलकुलेटर",
     resources: "संसाधन",
+    contact: "संपर्क",
     riskProfile: "जोखिम प्रोफाइल",
     riskDescription: "2 मिनट का स्वयं मूल्यांकन",
     awareness: "जागरूकता सत्र",
@@ -55,7 +59,7 @@ const translations = {
     trustCompliance: "विश्वास और अनुपालन",
     logout: "लॉग आउट",
     dashboard: "Dashboard",
-    loginSignup: "लॉगिन / साइनअप",
+    loginPanel: "लॉगिन पैनल",
     login: "लॉगिन",
     signup: "साइन अप",
     getApp: "ऐप डाउनलोड करें",
@@ -153,7 +157,6 @@ export default function Navbar() {
     setLanguage(lang);
   };
 
-  // THE APP: Existing behavior remains unchanged
   const goToSection = (id) => {
     closeMenu();
 
@@ -173,7 +176,6 @@ export default function Navbar() {
     goToSection("app");
   };
 
-  // GET THE APP: Scroll to the footer of the CURRENT page
   const openFooterAppSection = () => {
     closeMenu();
 
@@ -199,20 +201,20 @@ export default function Navbar() {
   };
 
   const linkClass = ({ isActive }) =>
-    `whitespace-nowrap text-[14px] font-bold transition-colors ${
+    `whitespace-nowrap text-[15px] font-semibold transition-colors ${
       isActive
-        ? "text-emerald-700"
-        : "text-slate-800 hover:text-emerald-700"
+        ? "text-[#3D7A89]"
+        : "text-slate-800 hover:text-[#3D7A89]"
     }`;
 
   const dropdownClass =
     "absolute left-0 top-full z-50 w-64 rounded-xl border border-slate-100 bg-white p-2 shadow-xl";
 
   const dropdownLinkClass =
-    "block w-full cursor-pointer rounded-lg px-4 py-3 text-left text-sm font-bold text-slate-800 transition hover:bg-emerald-50 hover:text-emerald-700";
+    "block w-full cursor-pointer rounded-lg px-4 py-3 text-left text-[15px] font-semibold text-slate-800 transition hover:bg-[#3D7A89]/10 hover:text-[#3D7A89]";
 
   const dropdownButtonClass =
-    "flex items-center gap-1 whitespace-nowrap text-[14px] font-bold text-slate-800 transition hover:text-emerald-700";
+    "flex items-center gap-1 whitespace-nowrap text-[15px] font-semibold text-slate-800 transition hover:text-[#3D7A89]";
 
   const handleResourceClick = (item) => {
     if (item.section) {
@@ -230,8 +232,8 @@ export default function Navbar() {
         onClick={() => changeLanguage("EN")}
         className={`rounded-full px-3 py-2 text-sm font-bold ${
           language === "EN"
-            ? "bg-emerald-700 text-white"
-            : "text-slate-700 hover:text-emerald-700"
+            ? "bg-[#3D7A89] text-white"
+            : "text-slate-700 hover:text-[#3D7A89]"
         }`}
       >
         EN
@@ -242,8 +244,8 @@ export default function Navbar() {
         onClick={() => changeLanguage("HI")}
         className={`rounded-full px-3 py-2 text-sm font-bold ${
           language === "HI"
-            ? "bg-emerald-700 text-white"
-            : "text-slate-700 hover:text-emerald-700"
+            ? "bg-[#3D7A89] text-white"
+            : "text-slate-700 hover:text-[#3D7A89]"
         }`}
       >
         हिंदी
@@ -252,9 +254,9 @@ export default function Navbar() {
   );
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white shadow-sm">
+    <header className="relative z-50 w-full bg-white shadow-sm">
       <nav
-        className="navbar-inner mx-auto flex min-h-[80px] w-full items-center justify-between gap-5 px-4 sm:px-6 lg:min-h-[82px] lg:px-8"
+        className="navbar-inner mx-auto flex min-h-[108px] w-full items-center justify-between gap-6 px-5 sm:px-8 lg:min-h-[120px] lg:px-12 xl:px-16"
         aria-label="Main navigation"
       >
         {/* LOGO */}
@@ -267,12 +269,21 @@ export default function Navbar() {
           <img
             src={logo}
             alt="NiveshTrack Logo"
-            className="h-auto w-[115px] object-contain sm:w-[135px] lg:w-[145px]"
+            className="h-auto w-[155px] object-contain sm:w-[170px] lg:w-[190px]"
           />
         </Link>
 
         {/* DESKTOP NAVIGATION */}
-        <div className="hidden min-w-0 flex-1 items-center justify-center gap-5 xl:flex 2xl:gap-6">
+        <div className="hidden min-w-0 flex-1 items-center justify-center gap-6 xl:flex 2xl:gap-8">
+          <NavLink
+            to="/about-us"
+            className={linkClass}
+            onClick={closeMenu}
+          >
+            {t.aboutUs}
+          </NavLink>
+
+          {/* SERVICES */}
           <div
             className="relative shrink-0"
             onMouseEnter={() => setServicesOpen(true)}
@@ -286,7 +297,7 @@ export default function Navbar() {
             >
               {t.otherServices}
               <ChevronDown
-                size={15}
+                size={16}
                 strokeWidth={2.5}
                 className={`transition-transform ${
                   servicesOpen ? "rotate-180" : ""
@@ -303,7 +314,7 @@ export default function Navbar() {
                     onClick={closeMenu}
                     className={({ isActive }) =>
                       `${dropdownLinkClass} ${
-                        isActive ? "bg-emerald-50 text-emerald-700" : ""
+                        isActive ? "bg-[#3D7A89]/10 text-[#3D7A89]" : ""
                       }`
                     }
                   >
@@ -314,16 +325,11 @@ export default function Navbar() {
             )}
           </div>
 
-          {/* THE APP */}
-          <button
-            type="button"
-            onClick={openAppSection}
-            className="shrink-0 whitespace-nowrap text-sm font-bold text-slate-800 transition hover:text-emerald-700"
+          <NavLink
+            to="/financial-calculator"
+            className={linkClass}
+            onClick={closeMenu}
           >
-            {t.theApp}
-          </button>
-
-          <NavLink to="/financial-calculator" className={linkClass}>
             {t.calculators}
           </NavLink>
 
@@ -341,7 +347,7 @@ export default function Navbar() {
             >
               {t.resources}
               <ChevronDown
-                size={15}
+                size={16}
                 strokeWidth={2.5}
                 className={`transition-transform ${
                   resourcesOpen ? "rotate-180" : ""
@@ -361,7 +367,7 @@ export default function Navbar() {
                     <span className="block">{item.name}</span>
 
                     {item.description && (
-                      <span className="mt-1 block text-xs font-bold text-slate-500">
+                      <span className="mt-1 block text-xs font-medium text-slate-500">
                         {item.description}
                       </span>
                     )}
@@ -370,10 +376,18 @@ export default function Navbar() {
               </div>
             )}
           </div>
+
+          <NavLink
+            to="/contact"
+            className={linkClass}
+            onClick={closeMenu}
+          >
+            {t.contact}
+          </NavLink>
         </div>
 
         {/* DESKTOP RIGHT SIDE */}
-        <div className="hidden shrink-0 items-center gap-3 xl:flex">
+        <div className="hidden shrink-0 items-center gap-4 xl:flex">
           <LanguageButtons />
 
           {user ? (
@@ -381,7 +395,7 @@ export default function Navbar() {
               {user.role === "admin" && (
                 <Link
                   to="/admin"
-                  className="whitespace-nowrap rounded-lg bg-emerald-700 px-4 py-3 text-sm font-bold text-white transition hover:bg-emerald-800"
+                  className="whitespace-nowrap rounded-lg bg-[#3D7A89] px-5 py-3 text-[15px] font-bold text-white transition hover:bg-[#315F6A]"
                 >
                   {t.dashboard}
                 </Link>
@@ -390,7 +404,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="whitespace-nowrap rounded-lg border border-slate-200 px-4 py-3 text-sm font-bold text-slate-800 transition hover:bg-slate-50"
+                className="whitespace-nowrap rounded-lg border border-slate-200 px-5 py-3 text-[15px] font-bold text-slate-800 transition hover:bg-slate-50"
               >
                 {t.logout}
               </button>
@@ -405,10 +419,16 @@ export default function Navbar() {
                 type="button"
                 onClick={() => setConnectOpen((prev) => !prev)}
                 aria-expanded={connectOpen}
-                className="flex items-center gap-1 whitespace-nowrap rounded-lg border border-emerald-700 px-3 py-3 text-sm font-bold text-emerald-800 transition hover:bg-emerald-50"
+                className="flex items-center gap-2 whitespace-nowrap rounded-lg border border-[#3D7A89] px-5 py-3 text-[15px] font-semibold text-[#3D7A89] transition hover:bg-[#3D7A89]/10"
               >
-                {t.loginSignup}
-                <ChevronDown size={15} strokeWidth={2.5} />
+                {t.loginPanel}
+                <ChevronDown
+                  size={16}
+                  strokeWidth={2.5}
+                  className={`transition-transform ${
+                    connectOpen ? "rotate-180" : ""
+                  }`}
+                />
               </button>
 
               {connectOpen && (
@@ -433,11 +453,10 @@ export default function Navbar() {
             </div>
           )}
 
-          {/* GET THE APP */}
           <button
             type="button"
             onClick={openFooterAppSection}
-            className="flex min-h-[64px] w-[112px] shrink-0 items-center justify-center rounded-full bg-emerald-600 px-4 text-center text-sm font-bold leading-5 text-white transition hover:bg-emerald-700"
+            className="flex min-h-[58px] w-[155px] shrink-0 items-center justify-center rounded-full bg-[#3D7A89] px-5 text-center text-[15px] font-bold leading-5 text-white transition hover:bg-[#315F6A]"
           >
             {t.getApp}
           </button>
@@ -456,7 +475,7 @@ export default function Navbar() {
           aria-label={menuOpen ? t.closeMenu : t.openMenu}
           aria-expanded={menuOpen}
         >
-          {menuOpen ? <X size={25} /> : <Menu size={25} />}
+          {menuOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
       </nav>
 
@@ -464,20 +483,29 @@ export default function Navbar() {
       {menuOpen && (
         <div className="border-t border-slate-100 bg-white px-4 pb-5 pt-3 shadow-lg xl:hidden">
           <div className="mx-auto flex max-w-[1500px] flex-col gap-1">
+            <NavLink
+              to="/about-us"
+              onClick={closeMenu}
+              className={dropdownLinkClass}
+            >
+              {t.aboutUs}
+            </NavLink>
+
+            {/* SERVICES */}
             <button
               type="button"
               onClick={() => setServicesOpen((prev) => !prev)}
-              className="flex items-center justify-between rounded-lg px-3 py-3 text-left text-sm font-bold text-slate-800 hover:bg-slate-50"
+              className="flex items-center justify-between rounded-lg px-3 py-3 text-left text-base font-semibold text-slate-800 hover:bg-slate-50"
             >
               {t.otherServices}
               <ChevronDown
-                size={16}
+                size={18}
                 className={servicesOpen ? "rotate-180" : ""}
               />
             </button>
 
             {servicesOpen && (
-              <div className="ml-3 flex flex-col border-l-2 border-emerald-100 pl-3">
+              <div className="ml-3 flex flex-col border-l-2 border-[#3D7A89]/25 pl-3">
                 {services.map((item) => (
                   <NavLink
                     key={item.path}
@@ -491,15 +519,6 @@ export default function Navbar() {
               </div>
             )}
 
-            {/* THE APP */}
-            <button
-              type="button"
-              onClick={openAppSection}
-              className={`${dropdownLinkClass} text-left`}
-            >
-              {t.theApp}
-            </button>
-
             <NavLink
               to="/financial-calculator"
               onClick={closeMenu}
@@ -512,17 +531,17 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setResourcesOpen((prev) => !prev)}
-              className="flex items-center justify-between rounded-lg px-3 py-3 text-left text-sm font-bold text-slate-800 hover:bg-slate-50"
+              className="flex items-center justify-between rounded-lg px-3 py-3 text-left text-base font-semibold text-slate-800 hover:bg-slate-50"
             >
               {t.resources}
               <ChevronDown
-                size={16}
+                size={18}
                 className={resourcesOpen ? "rotate-180" : ""}
               />
             </button>
 
             {resourcesOpen && (
-              <div className="ml-3 flex flex-col border-l-2 border-emerald-100 pl-3">
+              <div className="ml-3 flex flex-col border-l-2 border-[#3D7A89]/25 pl-3">
                 {resources.map((item) => (
                   <button
                     key={item.section || item.path}
@@ -533,7 +552,7 @@ export default function Navbar() {
                     <span className="block">{item.name}</span>
 
                     {item.description && (
-                      <span className="mt-1 block text-xs font-bold text-slate-500">
+                      <span className="mt-1 block text-xs font-medium text-slate-500">
                         {item.description}
                       </span>
                     )}
@@ -541,6 +560,14 @@ export default function Navbar() {
                 ))}
               </div>
             )}
+
+            <NavLink
+              to="/contact"
+              onClick={closeMenu}
+              className={dropdownLinkClass}
+            >
+              {t.contact}
+            </NavLink>
 
             {/* LANGUAGE */}
             <div className="flex items-center gap-2 border-t border-slate-100 px-3 pt-4">
@@ -555,7 +582,7 @@ export default function Navbar() {
                     <Link
                       to="/admin"
                       onClick={closeMenu}
-                      className="w-full rounded-lg bg-emerald-700 px-4 py-3 text-center text-sm font-bold text-white"
+                      className="w-full rounded-lg bg-[#3D7A89] px-4 py-3 text-center text-[15px] font-bold text-white"
                     >
                       {t.dashboard}
                     </Link>
@@ -564,28 +591,44 @@ export default function Navbar() {
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="w-full rounded-lg border border-slate-200 px-4 py-3 text-sm font-bold text-slate-800"
+                    className="w-full rounded-lg border border-slate-200 px-4 py-3 text-[15px] font-bold text-slate-800"
                   >
                     {t.logout}
                   </button>
                 </div>
               ) : (
-                <div className="grid grid-cols-2 gap-3">
-                  <Link
-                    to="/login"
-                    onClick={closeMenu}
-                    className="rounded-lg border border-emerald-700 px-4 py-3 text-center text-sm font-bold text-emerald-800"
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => setConnectOpen((prev) => !prev)}
+                    className="flex w-full items-center justify-between rounded-lg border border-[#3D7A89] px-4 py-3 text-left text-[15px] font-bold text-[#3D7A89]"
                   >
-                    {t.login}
-                  </Link>
+                    {t.loginPanel}
+                    <ChevronDown
+                      size={17}
+                      className={connectOpen ? "rotate-180" : ""}
+                    />
+                  </button>
 
-                  <Link
-                    to="/signup"
-                    onClick={closeMenu}
-                    className="rounded-lg bg-emerald-700 px-4 py-3 text-center text-sm font-bold text-white"
-                  >
-                    {t.signup}
-                  </Link>
+                  {connectOpen && (
+                    <div className="mt-2 grid grid-cols-2 gap-3">
+                      <Link
+                        to="/login"
+                        onClick={closeMenu}
+                        className="rounded-lg border border-[#3D7A89] px-4 py-3 text-center text-[15px] font-bold text-[#3D7A89]"
+                      >
+                        {t.login}
+                      </Link>
+
+                      <Link
+                        to="/signup"
+                        onClick={closeMenu}
+                        className="rounded-lg bg-[#3D7A89] px-4 py-3 text-center text-[15px] font-bold text-white"
+                      >
+                        {t.signup}
+                      </Link>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
@@ -594,13 +637,16 @@ export default function Navbar() {
             <button
               type="button"
               onClick={openFooterAppSection}
-              className="mt-3 rounded-full bg-emerald-600 px-4 py-3 text-center text-sm font-bold text-white transition hover:bg-emerald-700"
+              className="mt-3 w-full rounded-full bg-[#3D7A89] px-5 py-3 text-center text-[15px] font-bold text-white transition hover:bg-[#315F6A]"
             >
               {t.getApp}
             </button>
           </div>
         </div>
       )}
+
+      {/* BOTTOM TEAL STRIP */}
+      <div className="h-[3px] w-full bg-[#3D7A89]" />
     </header>
   );
 }

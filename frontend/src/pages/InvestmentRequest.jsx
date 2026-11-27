@@ -24,7 +24,7 @@ const investmentTypes = [
 ];
 
 const inputClass =
-  "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100";
+  "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-[#3D7A89] focus:ring-2 focus:ring-[#3D7A89]/15";
 
 const labelClass =
   "mb-2 block text-sm font-semibold text-slate-700";
@@ -145,18 +145,18 @@ export default function InvestmentRequest() {
 
         {/* Breadcrumb */}
         <div className="mb-6 flex items-center gap-2 text-sm text-slate-500">
-          <Link to="/" className="transition hover:text-emerald-700">
+          <Link to="/" className="transition hover:text-[#315F6A]">
             Home
           </Link>
           <span>/</span>
-          <span className="font-semibold text-emerald-700">
+          <span className="font-semibold text-[#3D7A89]">
             Investment Request
           </span>
         </div>
 
         {/* Heading */}
         <div className="mb-8 text-center">
-          <span className="inline-flex rounded-full bg-emerald-100 px-4 py-2 text-xs font-bold uppercase tracking-wider text-emerald-800">
+          <span className="inline-flex rounded-full bg-[#3D7A89]/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#315F6A]">
             Start Investing
           </span>
 
@@ -172,9 +172,9 @@ export default function InvestmentRequest() {
         </div>
 
         {/* Form Card */}
-        <div className="overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-lg shadow-emerald-900/5">
+        <div className="overflow-hidden rounded-3xl border border-[#3D7A89]/15 bg-white shadow-lg shadow-[#102D38]/5">
 
-          <div className="border-b border-slate-100 bg-gradient-to-r from-emerald-50 to-teal-50 px-6 py-6 sm:px-9">
+          <div className="border-b border-[#3D7A89]/10 bg-gradient-to-r from-[#EDF6F5] to-[#F4F9FA] px-6 py-6 sm:px-9">
             <h2 className="text-xl font-bold text-slate-900">
               Investment Details
             </h2>
@@ -242,8 +242,8 @@ export default function InvestmentRequest() {
                   }
                   className={`rounded-xl border p-4 text-left transition ${
                     form.investment_mode === "SIP"
-                      ? "border-emerald-600 bg-emerald-50 ring-2 ring-emerald-100"
-                      : "border-slate-200 hover:border-emerald-300"
+                      ? "border-[#3D7A89] bg-[#EDF6F5] ring-2 ring-[#3D7A89]/15"
+                      : "border-slate-200 hover:border-[#3D7A89]/50"
                   }`}
                 >
                   <span className="block font-bold text-slate-800">
@@ -264,8 +264,8 @@ export default function InvestmentRequest() {
                   }
                   className={`rounded-xl border p-4 text-left transition ${
                     form.investment_mode === "LUMP_SUM"
-                      ? "border-emerald-600 bg-emerald-50 ring-2 ring-emerald-100"
-                      : "border-slate-200 hover:border-emerald-300"
+                      ? "border-[#3D7A89] bg-[#EDF6F5] ring-2 ring-[#3D7A89]/15"
+                      : "border-slate-200 hover:border-[#3D7A89]/50"
                   }`}
                 >
                   <span className="block font-bold text-slate-800">
@@ -301,7 +301,7 @@ export default function InvestmentRequest() {
                 />
 
                 {form.amount && Number(form.amount) > 0 && (
-                  <p className="mt-2 text-xs font-medium text-emerald-700">
+                  <p className="mt-2 text-xs font-medium text-[#3D7A89]">
                     {formatCurrency(form.amount)}
                   </p>
                 )}
@@ -358,7 +358,7 @@ export default function InvestmentRequest() {
             )}
 
             {success && (
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+              <div className="rounded-xl border border-[#3D7A89]/20 bg-[#EDF6F5] px-4 py-3 text-sm text-[#315F6A]">
                 <p className="font-semibold">{success}</p>
 
                 {requestId && (
@@ -379,7 +379,7 @@ export default function InvestmentRequest() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full rounded-xl bg-emerald-700 px-6 py-4 text-sm font-bold text-white shadow-md shadow-emerald-700/20 transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-full rounded-xl bg-[#3D7A89] px-6 py-4 text-sm font-bold text-white shadow-md shadow-[#3D7A89]/20 transition hover:bg-[#315F6A] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {submitting
                   ? "Submitting Request..."
@@ -399,7 +399,7 @@ export default function InvestmentRequest() {
         <div className="mt-6 text-center">
           <Link
             to="/"
-            className="text-sm font-semibold text-emerald-700 transition hover:text-emerald-900"
+            className="text-sm font-semibold text-[#3D7A89] transition hover:text-[#315F6A]"
           >
             ← Back to Home
           </Link>

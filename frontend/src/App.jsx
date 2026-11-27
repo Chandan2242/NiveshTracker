@@ -13,6 +13,7 @@ import { LanguageProvider, useLanguage } from "./context/LanguageContext";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import LiveMarketTicker from "./components/LiveMarketTicker";
 
 // Website Pages
 import Home from "./pages/Home";
@@ -42,6 +43,12 @@ import ClientDashboard from "./client/ClientDashboard";
 import ClientSection from "./client/ClientSection";
 import ClientProfile from "./client/ClientProfile";
 import ClientInvestments from "./client/ClientInvestments";
+
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Onboarding from "./pages/Onboarding";
+import Forms from "./pages/Forms";
+import Disclosure from "./pages/Disclosure";
+import CommissionDisclosures from "./pages/CommissionDisclosures";
 
 // ============================================
 // GOOGLE TRANSLATE HELPERS
@@ -355,7 +362,14 @@ function InvestmentRequestRoute() {
 function WebsiteLayout() {
   return (
     <div className="flex min-h-screen flex-col">
-      <Navbar />
+      {/* Fixed Market Ticker + Navbar */}
+      <div className="fixed top-0 left-0 z-[9999] w-full">
+        <LiveMarketTicker />
+        <Navbar />
+      </div>
+
+      {/* Space for fixed header */}
+      <div className="h-[151px] shrink-0 lg:h-[167px]" />
 
       <main className="flex-1">
         <Outlet />
@@ -492,9 +506,25 @@ export default function App() {
 
             <Route path="services" element={<AllServices />} />
 
+            <Route path="onboarding" element={<Onboarding />} />
+
+            <Route path="forms" element={<Forms />} />
+
+            <Route path="disclosure" element={<Disclosure />} />
+
+            <Route
+              path="commission-disclosures"
+              element={<CommissionDisclosures />}
+            />
+
             <Route
               path="trust-compliance"
               element={<TrustCompliance />}
+            />
+
+            <Route
+              path="privacy-policy"
+              element={<PrivacyPolicy />}
             />
 
             <Route path=":slug" element={<ServiceDetail />} />

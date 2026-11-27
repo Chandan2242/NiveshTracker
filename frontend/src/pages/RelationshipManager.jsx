@@ -10,23 +10,23 @@ import {
   Phone,
 } from "lucide-react";
 
-// Left Teal + Right Emerald Gradient Pattern
+// Left Teal + Right Light Teal Gradient Pattern
 const SectionBackground = ({ reverse = false }) => (
   <>
-    {/* LEFT SIDE - Always Teal */}
+    {/* LEFT SIDE - Light Teal */}
     <div
       aria-hidden="true"
       className={`pointer-events-none absolute ${
         reverse ? "-top-20" : "-bottom-24"
-      } -left-24 -z-10 h-80 w-80 rounded-full bg-teal-100/70 blur-3xl`}
+      } -left-24 -z-10 h-80 w-80 rounded-full bg-[#3D7A89]/15 blur-3xl`}
     />
 
-    {/* RIGHT SIDE - Always Emerald */}
+    {/* RIGHT SIDE - Soft Teal */}
     <div
       aria-hidden="true"
       className={`pointer-events-none absolute ${
         reverse ? "-bottom-24" : "-top-20"
-      } -right-24 -z-10 h-72 w-72 rounded-full bg-emerald-200/40 blur-3xl`}
+      } -right-24 -z-10 h-72 w-72 rounded-full bg-[#3D7A89]/10 blur-3xl`}
     />
   </>
 );
@@ -41,14 +41,14 @@ export default function RelationshipManager() {
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
           <div>
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/70 px-4 py-2 text-sm font-semibold text-[#007A55]">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#3D7A89]/20 bg-white/70 px-4 py-2 text-sm font-semibold text-[#3D7A89]">
               <UserRound size={16} />
               Personal Relationship Manager
             </div>
 
             <h1 className="max-w-2xl text-4xl font-bold leading-tight text-slate-900 sm:text-5xl lg:text-6xl">
               Your Financial Journey,
-              <span className="text-[#007A55]">
+              <span className="text-[#3D7A89]">
                 {" "}Guided Personally.
               </span>
             </h1>
@@ -62,7 +62,7 @@ export default function RelationshipManager() {
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#007A55] px-6 py-3.5 font-semibold text-white shadow-lg shadow-emerald-900/10 transition hover:bg-emerald-800"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-3.5 font-semibold text-white shadow-lg shadow-[#3D7A89]/15 transition hover:bg-[#315F6A]"
               >
                 Request a Callback
                 <ArrowUpRight size={18} />
@@ -70,7 +70,7 @@ export default function RelationshipManager() {
 
               <Link
                 to="/financial-calculator"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-6 py-3.5 font-semibold text-slate-800 transition hover:border-[#007A55] hover:text-[#007A55]"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-6 py-3.5 font-semibold text-slate-800 transition hover:border-[#3D7A89] hover:text-[#3D7A89]"
               >
                 Explore Calculators
                 <Calculator size={18} />
@@ -79,8 +79,8 @@ export default function RelationshipManager() {
           </div>
 
           <div className="relative">
-            <div className="rounded-3xl border border-white/80 bg-white/70 p-6 shadow-xl shadow-emerald-900/5 backdrop-blur-sm sm:p-8">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-[#007A55]">
+            <div className="rounded-3xl border border-white/80 bg-white/70 p-6 shadow-xl shadow-[#3D7A89]/5 backdrop-blur-sm sm:p-8">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#3D7A89]/10 to-[#3D7A89]/20 text-[#3D7A89]">
                 <UserRound size={28} />
               </div>
 
@@ -101,7 +101,7 @@ export default function RelationshipManager() {
                 ].map((item, index) => (
                   <div key={index} className="flex items-center gap-3">
                     <ShieldCheck
-                      className="shrink-0 text-[#007A55]"
+                      className="shrink-0 text-[#3D7A89]"
                       size={20}
                     />
                     <span className="text-sm font-medium text-slate-700">
@@ -121,7 +121,7 @@ export default function RelationshipManager() {
 
         <div className="relative mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="text-sm font-bold uppercase tracking-wider text-[#007A55]">
+            <span className="text-sm font-bold uppercase tracking-wider text-[#3D7A89]">
               Personal Guidance
             </span>
 
@@ -161,9 +161,9 @@ export default function RelationshipManager() {
               return (
                 <div
                   key={index}
-                  className="rounded-2xl border border-white/80 bg-white/75 p-7 shadow-lg shadow-emerald-900/5 backdrop-blur-sm transition hover:-translate-y-1"
+                  className="rounded-2xl border border-white/80 bg-white/75 p-7 shadow-lg shadow-[#3D7A89]/5 backdrop-blur-sm transition hover:-translate-y-1"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-[#007A55]">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[#3D7A89]/10 to-[#3D7A89]/20 text-[#3D7A89]">
                     <Icon size={24} />
                   </div>
 
@@ -187,7 +187,7 @@ export default function RelationshipManager() {
 
         <div className="relative mx-auto max-w-7xl">
           <div className="text-center">
-            <span className="text-sm font-bold uppercase tracking-wider text-[#007A55]">
+            <span className="text-sm font-bold uppercase tracking-wider text-[#3D7A89]">
               Explore More
             </span>
 
@@ -203,13 +203,13 @@ export default function RelationshipManager() {
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             <Link
               to="/financial-calculator"
-              className="group rounded-2xl border border-white/80 bg-white/75 p-7 shadow-lg shadow-emerald-900/5 transition hover:-translate-y-1 hover:border-emerald-200"
+              className="group rounded-2xl border border-white/80 bg-white/75 p-7 shadow-lg shadow-[#3D7A89]/5 transition hover:-translate-y-1 hover:border-[#3D7A89]/30"
             >
               <div className="flex items-center justify-between">
-                <Calculator size={30} className="text-[#007A55]" />
+                <Calculator size={30} className="text-[#3D7A89]" />
                 <ArrowUpRight
                   size={22}
-                  className="text-slate-400 transition group-hover:text-[#007A55]"
+                  className="text-slate-400 transition group-hover:text-[#3D7A89]"
                 />
               </div>
 
@@ -225,13 +225,13 @@ export default function RelationshipManager() {
 
             <Link
               to="/trust-compliance"
-              className="group rounded-2xl border border-white/80 bg-white/75 p-7 shadow-lg shadow-emerald-900/5 transition hover:-translate-y-1 hover:border-emerald-200"
+              className="group rounded-2xl border border-white/80 bg-white/75 p-7 shadow-lg shadow-[#3D7A89]/5 transition hover:-translate-y-1 hover:border-[#3D7A89]/30"
             >
               <div className="flex items-center justify-between">
-                <ShieldCheck size={30} className="text-[#007A55]" />
+                <ShieldCheck size={30} className="text-[#3D7A89]" />
                 <ArrowUpRight
                   size={22}
-                  className="text-slate-400 transition group-hover:text-[#007A55]"
+                  className="text-slate-400 transition group-hover:text-[#3D7A89]"
                 />
               </div>
 
@@ -252,8 +252,8 @@ export default function RelationshipManager() {
       <section className="relative isolate overflow-hidden px-5 py-16 sm:px-8 lg:px-10">
         <SectionBackground reverse />
 
-        <div className="relative mx-auto max-w-5xl rounded-3xl border border-white/80 bg-white/80 p-8 text-center shadow-xl shadow-emerald-900/5 backdrop-blur-sm sm:p-12">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-[#007A55]">
+        <div className="relative mx-auto max-w-5xl rounded-3xl border border-white/80 bg-white/80 p-8 text-center shadow-xl shadow-[#3D7A89]/5 backdrop-blur-sm sm:p-12">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#3D7A89]/10 to-[#3D7A89]/20 text-[#3D7A89]">
             <Phone size={28} />
           </div>
 
@@ -269,7 +269,7 @@ export default function RelationshipManager() {
 
           <Link
             to="/contact"
-            className="mt-8 inline-flex items-center justify-center gap-2 rounded-xl bg-[#007A55] px-7 py-4 font-semibold text-white shadow-lg shadow-emerald-900/10 transition hover:bg-emerald-800"
+            className="mt-8 inline-flex items-center justify-center gap-2 rounded-xl bg-[#3D7A89] px-7 py-4 font-semibold text-white shadow-lg shadow-[#3D7A89]/15 transition hover:bg-[#315F6A]"
           >
             Contact Our Team
             <ArrowUpRight size={18} />
