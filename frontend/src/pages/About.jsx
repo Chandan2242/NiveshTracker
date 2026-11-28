@@ -25,6 +25,32 @@ import {
   Sparkles,
 } from "lucide-react";
 
+// APP STORE LINKS
+const APP_STORE_LINK =
+  "https://apps.apple.com/in/app/nivesh-track/id6744318014";
+
+const GOOGLE_PLAY_LINK =
+  "https://play.google.com/store/apps/details?id=com.niveshtrack.niveshtrack&hl=en_IN";
+
+// OPEN APP STORE ACCORDING TO DEVICE
+const openNiveshTrackApp = () => {
+  const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+  const isIOS =
+    /iPhone|iPad|iPod/i.test(userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  const isAndroid = /android/i.test(userAgent);
+
+  if (isAndroid) {
+    window.location.href = GOOGLE_PLAY_LINK;
+  } else if (isIOS) {
+    window.location.href = APP_STORE_LINK;
+  } else {
+    window.location.href = GOOGLE_PLAY_LINK;
+  }
+};
+
 const marketInsights = [
   { name: "NIFTY 50", exchange: "NSE", type: "Equity Index", icon: ChartNoAxesCombined },
   { name: "SENSEX", exchange: "BSE", type: "Equity Index", icon: TrendingUp },
@@ -219,12 +245,13 @@ function About() {
                 Talk to Our Team <ArrowRight size={18} />
               </a>
 
-              <a
-                href="#who-we-are"
+              <button
+                type="button"
+                onClick={openNiveshTrackApp}
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-4 font-bold text-slate-800 transition hover:border-[#3D7A89]/40 hover:text-[#3D7A89]"
               >
                 Who We Are
-              </a>
+              </button>
             </div>
 
             <div className="mt-8 flex flex-wrap gap-x-5 gap-y-3 text-sm text-slate-600">
@@ -516,12 +543,13 @@ function About() {
           </div>
 
           <div className="mt-9 text-center">
-            <a
-              href="/contact"
+            <button
+              type="button"
+              onClick={openNiveshTrackApp}
               className="inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-3.5 font-bold text-white transition hover:bg-[#315F6A]"
             >
               Know More <ArrowRight size={18} />
-            </a>
+            </button>
           </div>
         </div>
       </section>
@@ -677,12 +705,13 @@ function About() {
                 Get in Touch <ArrowRight size={18} />
               </a>
 
-              <a
-                href="/services"
+              <button
+                type="button"
+                onClick={openNiveshTrackApp}
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 px-6 py-4 font-bold text-white transition hover:bg-white/10"
               >
                 Explore Services
-              </a>
+              </button>
             </div>
           </div>
         </div>
