@@ -210,7 +210,66 @@ function SectionHeading({ eyebrow, title, description, light = false }) {
 
 function About() {
   return (
-    <main className="overflow-hidden bg-white text-slate-900">
+    <main className="about-page overflow-hidden bg-white text-slate-900">
+      <style>{`
+        .about-page {
+          font-family: "Montserrat", sans-serif;
+          font-size: 18px;
+        }
+
+        .about-page p,
+        .about-page a,
+        .about-page button,
+        .about-page li {
+          font-family: "Montserrat", sans-serif;
+          font-size: 18px;
+        }
+
+        .about-page .expertise-marquee {
+          width: 100%;
+          overflow: hidden;
+        }
+
+        .about-page .expertise-marquee-track {
+          display: flex;
+          width: max-content;
+          animation: expertise-marquee-scroll 28s linear infinite;
+          will-change: transform;
+        }
+
+        .about-page .expertise-marquee-group {
+          display: flex;
+          flex-shrink: 0;
+          align-items: center;
+          gap: 16px;
+          padding-right: 16px;
+        }
+
+        .about-page .expertise-marquee:hover .expertise-marquee-track {
+          animation-play-state: paused;
+        }
+
+        @keyframes expertise-marquee-scroll {
+          from {
+            transform: translateX(0);
+          }
+          to {
+            transform: translateX(-50%);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .about-page .expertise-marquee-track {
+            animation: none;
+          }
+        }
+
+        @media (max-width: 640px) {
+          .about-page .expertise-marquee-track {
+            animation-duration: 22s;
+          }
+        }
+      `}</style>
 
       {/* HERO */}
       <section className="relative isolate bg-[#f3faf6]">
@@ -250,7 +309,8 @@ function About() {
                 onClick={openNiveshTrackApp}
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-4 font-bold text-slate-800 transition hover:border-[#3D7A89]/40 hover:text-[#3D7A89]"
               >
-                Who We Are
+                Discover Our Story on the App
+                <ArrowRight size={18} />
               </button>
             </div>
 
@@ -448,16 +508,26 @@ function About() {
           Our areas of expertise
         </p>
 
-        <div className="flex w-max animate-[marquee_28s_linear_infinite] gap-4 hover:[animation-play-state:paused]">
-          {[...expertise, ...expertise].map((item, index) => (
-            <div
-              key={`${item}-${index}`}
-              className="flex items-center gap-3 rounded-full border border-[#3D7A89]/15 bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm"
-            >
-              <span className="h-2 w-2 rounded-full bg-[#3D7A89]" />
-              {item}
-            </div>
-          ))}
+        <div className="expertise-marquee">
+          <div className="expertise-marquee-track">
+            {[0, 1].map((group) => (
+              <div
+                key={group}
+                className="expertise-marquee-group"
+                aria-hidden={group === 1}
+              >
+                {expertise.map((item) => (
+                  <div
+                    key={`${group}-${item}`}
+                    className="flex items-center gap-3 whitespace-nowrap rounded-full border border-[#3D7A89]/15 bg-white px-5 py-3 font-semibold text-slate-700 shadow-sm"
+                  >
+                    <span className="h-2 w-2 flex-shrink-0 rounded-full bg-[#3D7A89]" />
+                    {item}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -548,7 +618,7 @@ function About() {
               onClick={openNiveshTrackApp}
               className="inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-3.5 font-bold text-white transition hover:bg-[#315F6A]"
             >
-              Know More <ArrowRight size={18} />
+              Download the App <ArrowRight size={18} />
             </button>
           </div>
         </div>
@@ -710,7 +780,8 @@ function About() {
                 onClick={openNiveshTrackApp}
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 px-6 py-4 font-bold text-white transition hover:bg-white/10"
               >
-                Explore Services
+                Explore Services on App
+                <ArrowRight size={18} />
               </button>
             </div>
           </div>
@@ -734,7 +805,6 @@ function About() {
           </p>
         </div>
       </section>
-
     </main>
   );
 }

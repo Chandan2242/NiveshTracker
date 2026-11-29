@@ -160,14 +160,17 @@ export default function Navbar() {
   const goToSection = (id) => {
     closeMenu();
 
+    // Awareness Session फिलहाल Home के guidance section पर जाएगा.
+    const sectionId = id === "awareness" ? "guidance" : id;
+
     if (location.pathname === "/") {
-      document.getElementById(id)?.scrollIntoView({
+      document.getElementById(sectionId)?.scrollIntoView({
         behavior: "smooth",
         block: "start",
       });
     } else {
       navigate("/", {
-        state: { scrollTo: id },
+        state: { scrollTo: sectionId },
       });
     }
   };
@@ -200,8 +203,9 @@ export default function Navbar() {
     navigate("/");
   };
 
+  // UPDATED: Main navigation font size and boldness
   const linkClass = ({ isActive }) =>
-    `whitespace-nowrap text-[15px] font-semibold transition-colors ${
+    `whitespace-nowrap text-base font-bold transition-colors ${
       isActive
         ? "text-[#3D7A89]"
         : "text-slate-800 hover:text-[#3D7A89]"
@@ -213,8 +217,9 @@ export default function Navbar() {
   const dropdownLinkClass =
     "block w-full cursor-pointer rounded-lg px-4 py-3 text-left text-[15px] font-semibold text-slate-800 transition hover:bg-[#3D7A89]/10 hover:text-[#3D7A89]";
 
+  // UPDATED: Services and Resources button font size and boldness
   const dropdownButtonClass =
-    "flex items-center gap-1 whitespace-nowrap text-[15px] font-semibold text-slate-800 transition hover:text-[#3D7A89]";
+    "flex items-center gap-1 whitespace-nowrap text-base font-bold text-slate-800 transition hover:text-[#3D7A89]";
 
   const handleResourceClick = (item) => {
     if (item.section) {

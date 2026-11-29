@@ -17,8 +17,10 @@ const APP_STORE_LINK =
 const GOOGLE_PLAY_LINK =
   "https://play.google.com/store/apps/details?id=com.niveshtrack.niveshtrack&hl=en_IN";
 
+
 const mapLink =
-  "https://www.google.com/maps/dir//Wealth+Bees,+Janki+Vallabh+Complex,+Veer+Vinay+achowk,+near+Union+Bank,+Mohalla+Chikni,+Alijanpurva,+Balrampur,+Uttar+Pradesh+271201/@26.8951005,80.9336832,15z/data=!4m8!4m7!1m5!1s0x3999d95a5505dbc7:0x6e8a991c5710a5ac!2m2!1d82.1799882!2d27.4301134?entry=ttu&g_ep=EgoyMDI2MTEwNC4wIKXMDSoASAFQAw%3D%3D";
+  "https://www.google.com/maps/dir/26.8992896,80.9182975/Wealth+Bees,+D-147,+Vibhuti+Khand,+Gomti+Nagar,+Lucknow,+Uttar+Pradesh+226010/@26.8446714,80.9239315,13z/data=!4m10!4m9!1m1!4e1!1m5!1m1!1s0x399be38062793ec7:0xc145fb96bebd0a80!2m2!1d80.9996309!2d26.8633379!3e0!5m1!1e4?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D";
+
 
 const columns = [
   {
@@ -222,8 +224,8 @@ export default function Footer() {
               >
                 <MapPin size={17} className="mt-1 shrink-0 text-[#9CC4CC]" />
                 <span>
-                  Wealth Bees, Janki Vallabh Complex, Veer Vinayak Chowk,
-                  Near Union Bank, Balrampur, Uttar Pradesh - 271201
+                  Wealth Bees, D-147, Vibhuti Khand, Gomti Nagar,
+                  Lucknow, Uttar Pradesh - 226010, India
                 </span>
               </a>
 

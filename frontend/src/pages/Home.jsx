@@ -14,15 +14,13 @@ import {
   Globe2,
 } from "lucide-react";
 
-
-
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import api from "../services/api";
 
 import homeimg from "../assets/homeimg.webp";
 import TrustImg from "../assets/Trust-Img.webp";
-import nivesh5 from "../assets/nivesh8.webp"
+import nivesh5 from "../assets/nivesh5.webp";
 
 // App Store Links
 const GOOGLE_PLAY_URL =
@@ -220,10 +218,44 @@ function SectionHeading({ eyebrow, title, description }) {
 }
 
 function Home() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
   const [services, setServices] = useState([]);
   const [openFaq, setOpenFaq] = useState(0);
   const [riskAnswers, setRiskAnswers] = useState({});
   const [riskResult, setRiskResult] = useState("");
+
+  // Handle navigation to Home page sections from the Navbar
+  useEffect(() => {
+    const requestedSection = location.state?.scrollTo;
+
+    if (!requestedSection) return;
+
+    // Support the existing Navbar's "awareness" ID.
+    // Awareness Session now points to the Relationship Manager section.
+    const sectionId =
+      requestedSection === "awareness" ? "guidance" : requestedSection;
+
+    const timer = setTimeout(() => {
+      const target = document.getElementById(sectionId);
+
+      if (target) {
+        target.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
+
+      // Clear navigation state so the same scroll does not repeat.
+      navigate(location.pathname, {
+        replace: true,
+        state: null,
+      });
+    }, 200);
+
+    return () => clearTimeout(timer);
+  }, [location.key, location.pathname, location.state, navigate]);
 
   // Fetch public services
   useEffect(() => {
@@ -386,28 +418,28 @@ function Home() {
   const displayedServices =
     services.length > 0
       ? services.map((service, index) => {
-        const meta = serviceMeta[service.service_name] || {};
+          const meta = serviceMeta[service.service_name] || {};
 
-        return {
-          id: service.id,
-          name: service.service_name,
-          description:
-            service.description ||
-            meta.tag ||
-            "Connect with our relationship manager for details.",
-          path: meta.path || "/contact",
-          number: meta.number || String(index + 1).padStart(2, "0"),
-          icon: meta.icon || BriefcaseBusiness,
-        };
-      })
+          return {
+            id: service.id,
+            name: service.service_name,
+            description:
+              service.description ||
+              meta.tag ||
+              "Connect with our relationship manager for details.",
+            path: meta.path || "/contact",
+            number: meta.number || String(index + 1).padStart(2, "0"),
+            icon: meta.icon || BriefcaseBusiness,
+          };
+        })
       : Object.entries(serviceMeta).map(([name, meta]) => ({
-        id: name,
-        name,
-        description: serviceDescriptions[name],
-        path: meta.path,
-        number: meta.number,
-        icon: meta.icon,
-      }));
+          id: name,
+          name,
+          description: serviceDescriptions[name],
+          path: meta.path,
+          number: meta.number,
+          icon: meta.icon,
+        }));
 
   return (
     <div className="nt-home overflow-hidden bg-white text-slate-900">
@@ -432,11 +464,13 @@ function Home() {
     letter-spacing: -0.035em;
   }
 
-  .nt-home section > .mx-auto {
-    position: relative;
-    width: 100%;
-    max-width: 1240px;
-  }
+ .nt-home section > .mx-auto {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+}
 
   .nt-home section:not(:first-of-type) {
     position: relative;
@@ -449,13 +483,20 @@ function Home() {
     min-height: 620px;
     padding: 0 !important;
     overflow: hidden;
-    background: #FFFFFF !important;
-    color: var(--nt-ink);
+    background: linear-gradient(
+      to bottom right,
+      #062e2a,
+      #075c4e,
+      #087e68
+    ) !important;
+    color: #FFFFFF;
   }
 
   .nt-home .hero-grid {
+    position: relative;
+    isolation: isolate;
     width: 100%;
-    max-width: 1240px;
+    max-width: 1440px;
     min-height: 620px;
     margin: 0 auto;
     padding: 55px 24px;
@@ -463,15 +504,14 @@ function Home() {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     gap: 55px;
-    background: #FFFFFF;
+    background: transparent !important;
   }
 
-  /* LEFT CONTENT */
   .nt-home .hero-grid > div:first-child {
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 580px;
+    max-width: 100%;
     min-width: 0;
     justify-self: start;
     padding: 0;
@@ -481,19 +521,19 @@ function Home() {
     display: inline-flex;
     align-items: center;
     padding: 10px 15px;
-    border: 1px solid rgba(61,122,137,.25);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 999px;
-    background: #FFFFFF;
-    color: var(--nt-brand-dark);
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: .14em;
   }
 
   .nt-home section.hero-section .hero-grid h1 {
-    max-width: 690px;
+    max-width:100%;
     margin: 22px 0 0;
-    color: var(--nt-ink) !important;
+    color: #FFFFFF !important;
     font-size: clamp(3rem, 5.2vw, 5.2rem);
     font-weight: 800;
     line-height: 1.02;
@@ -501,18 +541,18 @@ function Home() {
   }
 
   .nt-home section.hero-section .hero-grid .hero-lead {
-    max-width: 570px;
+    max-width: 100%;
     margin-top: 22px;
-    color: var(--nt-brand-dark) !important;
+    color: #D1FAE5 !important;
     font-size: clamp(1.15rem, 2vw, 1.45rem);
     font-weight: 700;
     line-height: 1.55;
   }
 
   .nt-home section.hero-section .hero-grid .hero-description {
-    max-width: 620px;
+    max-width: 100%;
     margin-top: 15px;
-    color: var(--nt-muted) !important;
+    color: rgba(255, 255, 255, 0.82) !important;
     font-size: .96rem;
     font-weight: 400;
     line-height: 1.8;
@@ -539,29 +579,30 @@ function Home() {
   }
 
   .nt-home .hero-actions a:first-child {
-    background: var(--nt-brand) !important;
-    color: #FFFFFF !important;
+    background: #FFFFFF !important;
+    color: #007A55 !important;
   }
 
   .nt-home .hero-actions a:first-child:hover {
-    background: var(--nt-brand-dark) !important;
+    background: #FFFFFF !important;
+    color: #007A55 !important;
     transform: translateY(-2px);
   }
 
   .nt-home .hero-actions a:nth-child(2) {
-    border: 1px solid rgba(61,122,137,.35);
-    background: #FFFFFF;
-    color: var(--nt-brand-dark);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.10);
+    color: #FFFFFF;
   }
 
   .nt-home .hero-actions a:nth-child(2):hover {
-    background: #F4F8F9;
+    background: rgba(255, 255, 255, 0.18);
     transform: translateY(-2px);
   }
 
   .nt-home .hero-new-investor {
     margin-top: 27px;
-    color: var(--nt-muted);
+    color: rgba(255, 255, 255, 0.78);
     font-size: .88rem;
     line-height: 1.7;
   }
@@ -569,12 +610,13 @@ function Home() {
   .nt-home .hero-new-investor strong {
     display: block;
     margin-bottom: 3px;
-    color: var(--nt-ink);
+    color: #FFFFFF;
     font-size: .95rem;
   }
 
-  /* RIGHT HERO IMAGE */
   .nt-home .hero-image-wrap {
+    position: relative;
+    z-index: 1;
     width: calc(100% + 600px);
     max-width: 660px;
     justify-self: end;
@@ -599,7 +641,6 @@ function Home() {
     box-shadow: none !important;
   }
 
-  /* COMMON CARDS */
   .nt-home section article,
   .nt-home section a.rounded-2xl,
   .nt-home section .rounded-2xl.border,
@@ -701,7 +742,6 @@ function Home() {
     transition: transform .45s ease;
   }
 
-  /* TABLET */
   @media (max-width: 1023px) {
     .nt-home section.hero-section {
       min-height: auto;
@@ -727,7 +767,6 @@ function Home() {
     }
   }
 
-  /* MOBILE */
   @media (max-width: 700px) {
     .nt-home section.hero-section {
       min-height: auto;
@@ -770,7 +809,6 @@ function Home() {
     }
   }
 
-  /* SMALL MOBILE */
   @media (max-width: 380px) {
     .nt-home .hero-grid {
       padding-inline: 16px;
@@ -953,7 +991,6 @@ function Home() {
             ))}
           </div>
 
-          {/* APP STORE DOWNLOAD BUTTONS */}
           <div
             id="app"
             className="mt-10 flex scroll-mt-28 flex-wrap justify-center gap-4"
@@ -1044,6 +1081,7 @@ function Home() {
           </div>
         </div>
       </section>
+
       {/* OTHER SERVICES */}
       <section
         id="other-services"
@@ -1081,7 +1119,7 @@ function Home() {
               );
             })}
           </div>
-
+          {/*
           <div className="mx-auto mt-14 max-w-3xl rounded-3xl border border-[#3D7A89]/15 bg-white p-6 sm:p-9">
             <h3 className="text-2xl font-bold">
               Interested in one of these?
@@ -1098,65 +1136,22 @@ function Home() {
               }
               className="mt-7 grid gap-4 sm:grid-cols-2"
             >
-              <input
-                required
-                name="name"
-                placeholder="Name"
-                className="rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-[#3D7A89]"
-              />
-
-              <input
-                required
-                type="email"
-                name="email"
-                placeholder="Email"
-                className="rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-[#3D7A89]"
-              />
-
-              <input
-                required
-                name="mobile"
-                type="tel"
-                placeholder="Mobile"
-                className="rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-[#3D7A89]"
-              />
-
-              <select
-                required
-                name="product"
-                defaultValue=""
-                className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-600 outline-none focus:border-[#3D7A89]"
-              >
-                <option value="" disabled>
-                  Which product?
-                </option>
-
+              <input required name="name" placeholder="Name" />
+              <input required type="email" name="email" placeholder="Email" />
+              <input required name="mobile" type="tel" placeholder="Mobile" />
+              <select required name="product" defaultValue="">
+                <option value="" disabled>Which product?</option>
                 {Object.keys(serviceMeta).map((name) => (
-                  <option key={name} value={name}>
-                    {name}
-                  </option>
+                  <option key={name} value={name}>{name}</option>
                 ))}
               </select>
-
-              <textarea
-                name="message"
-                rows="3"
-                placeholder="Anything else to add? (optional)"
-                className="rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-[#3D7A89] sm:col-span-2"
-              />
-
-              <button
-                type="submit"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-4 font-bold text-white transition hover:bg-[#326674] sm:col-span-2"
-              >
+              <textarea name="message" rows="3" placeholder="Anything else to add? (optional)" />
+              <button type="submit">
                 Request a callback <ArrowRight size={18} />
               </button>
             </form>
-
-            <p className="mt-4 text-xs text-slate-500">
-              We'll only use these details to get in touch about the product you've chosen.
-            </p>
           </div>
+          */}
         </div>
       </section>
 
@@ -1310,10 +1305,11 @@ function Home() {
                   {item.options.map(([label, score]) => (
                     <label
                       key={label}
-                      className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm transition ${riskAnswers[index]?.label === label
+                      className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm transition ${
+                        riskAnswers[index]?.label === label
                           ? "border-[#3D7A89] bg-[#3D7A89]/5"
                           : "border-slate-200 hover:border-[#3D7A89]/50"
-                        }`}
+                      }`}
                     >
                       <input
                         type="radio"
@@ -1362,192 +1358,20 @@ function Home() {
       </section>
 
       {/* AWARENESS SESSIONS */}
-      <section
+      {/* <section
         id="awareness"
         className="px-5 py-16 sm:px-8 sm:py-20 lg:px-10"
       >
-        <div className="mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-2">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#3D7A89]">
-              For organizations & teams
-            </p>
-
-            <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
-              Bring an investor awareness session to your people.
-            </h2>
-
-            <div className="mt-6 rounded-2xl border border-[#3D7A89]/15 bg-white p-6">
-              <h3 className="font-bold">
-                Free, independent of any sale
-              </h3>
-              <p className="mt-3 text-sm leading-7 text-slate-600">
-                We run free investor awareness sessions for organizations,
-                employee groups and community bodies, delivered by a
-                qualified financial expert from our team. These sessions
-                are general education — not a personalised portfolio review,
-                and run independently of any investment, insurance or other
-                product sale.
-              </p>
-            </div>
-          </div>
-
-          <div className="rounded-3xl border border-[#3D7A89]/15 bg-white p-6 shadow-sm sm:p-9">
-            <h3 className="text-2xl font-bold">Request a session</h3>
-
-            <form
-              onSubmit={(event) =>
-                submitGoogleForm(event, "awareness-session")
-              }
-              className="mt-6 grid gap-4 sm:grid-cols-2"
-            >
-              <input
-                required
-                name="organization"
-                placeholder="Organization name"
-                className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#3D7A89]"
-              />
-
-              <input
-                required
-                name="contactPerson"
-                placeholder="Contact person"
-                className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#3D7A89]"
-              />
-
-              <input
-                required
-                name="email"
-                type="email"
-                placeholder="Email"
-                className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#3D7A89]"
-              />
-
-              <input
-                required
-                name="phone"
-                type="tel"
-                placeholder="Phone"
-                className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#3D7A89]"
-              />
-
-              <input
-                name="city"
-                placeholder="City"
-                className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#3D7A89]"
-              />
-
-              <input
-                name="groupSize"
-                placeholder="Approx. group size (e.g. 40 employees)"
-                className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#3D7A89]"
-              />
-
-              <textarea
-                name="topics"
-                rows="3"
-                placeholder="What would you like covered?"
-                className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-[#3D7A89] sm:col-span-2"
-              />
-
-              <button
-                type="submit"
-                className="rounded-xl bg-[#3D7A89] px-6 py-4 font-bold text-white hover:bg-[#326674] sm:col-span-2"
-              >
-                Request a session
-              </button>
-            </form>
-
-            <p className="mt-4 text-xs text-slate-500">
-              We'll only use these details to get in touch about scheduling your session.
-            </p>
-          </div>
-        </div>
-      </section>
+        Awareness session section remains commented out.
+      </section> */}
 
       {/* TRUST & COMPLIANCE */}
-      <section
+      {/* <section
         id="trust"
         className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-10"
       >
-        <div className="mx-auto max-w-7xl">
-          <div className="text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#3D7A89]">
-              Nivesh Track · Est. 2019 · AMFI-Regd. MFD · ARN-165724
-            </p>
-
-            <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
-              Nivesh Track distributes. It does not advise.
-            </h2>
-          </div>
-
-          <div className="mx-auto mt-8 max-w-4xl space-y-4 text-sm leading-8 text-slate-600">
-            <p>
-              Nivesh Track, a brand of Cadence Finserve Private Limited,
-              has been an AMFI-registered Mutual Fund Distributor since
-              2019 — ARN-165724. Today we serve over 1,900 investor
-              families, with approximately ₹500 crore tracked across
-              client portfolios. We are purely a distributor of mutual
-              funds and earn our commission as a product distributor
-              from Asset Management Companies; we are not a
-              SEBI-registered Investment Adviser.
-            </p>
-
-            <p>
-              For PMS, AIF, SIF, insurance, tax planning, estate planning
-              and GIFT City investing, we connect you with specifically
-              registered partners and do not charge any separate fee
-              for making that connection.
-            </p>
-
-            <p>
-              Mutual fund investments are subject to market risks. The
-              NAVs of the schemes may go up or down depending on the
-              factors and forces affecting the securities market,
-              including fluctuations in interest rates. Please read all
-              scheme-related documents carefully before investing,
-              including the Scheme Information Document and Key
-              Information Memorandum. Past performance is not indicative
-              of future returns.
-            </p>
-          </div>
-
-          <div className="mt-10 overflow-x-auto rounded-2xl border border-[#3D7A89]/15 bg-white">
-            <table className="w-full min-w-[650px] text-left text-sm">
-              <thead className="bg-white text-slate-800">
-                <tr>
-                  <th className="p-4 font-bold">Service / partner</th>
-                  <th className="p-4 font-bold">Regulator</th>
-                  <th className="p-4 font-bold">Status</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {complianceRows.map((row) => (
-                  <tr key={row[0]} className="border-t border-slate-100">
-                    {row.map((cell) => (
-                      <td key={cell} className="p-4 text-slate-600">
-                        {cell}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <p className="mt-6 text-center text-sm leading-7 text-slate-600">
-            A category-wise breakdown of the commission we receive from
-            AMCs is available on request — write to{" "}
-            <a
-              className="font-bold text-[#3D7A89]"
-              href="mailto:niveshtrack@gmail.com"
-            >
-              niveshtrack@gmail.com
-            </a>{" "}
-            for the current schedule.
-          </p>
-        </div>
-      </section>
+        Trust and compliance section remains commented out.
+      </section> */}
 
       {/* FAQ */}
       <section id="faq" className="px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
@@ -1574,8 +1398,9 @@ function Home() {
 
                   <ChevronDown
                     size={20}
-                    className={`shrink-0 text-[#3D7A89] transition-transform ${openFaq === index ? "rotate-180" : ""
-                      }`}
+                    className={`shrink-0 text-[#3D7A89] transition-transform ${
+                      openFaq === index ? "rotate-180" : ""
+                    }`}
                   />
                 </button>
 
@@ -1643,44 +1468,6 @@ function Home() {
           </div>
         </div>
       </section>
-
-      {/* DISCLAIMER */}
-      <section className="bg-white px-5 pb-8 sm:px-8 lg:px-10">
-        <div className="mx-auto max-w-7xl rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-          <p className="font-bold text-slate-800">
-            Important investment disclaimer
-          </p>
-
-          <p className="mt-2 text-xs leading-6 text-slate-600 sm:text-sm">
-            Nivesh Track, a brand of Cadence Finserve Private Limited,
-            is an AMFI-registered Mutual Fund Distributor (ARN-165724)
-            and is not a SEBI-registered Investment Adviser. We are
-            purely a distributor of mutual funds and earn our commission
-            as a product distributor from Asset Management Companies;
-            we do not charge investors any additional fee for this.
-            Mutual fund investments are subject to market risks. The
-            NAVs of the schemes may go up or down depending on the
-            factors and forces affecting the securities market,
-            including fluctuations in interest rates. Please read all
-            scheme-related documents carefully before investing,
-            including the Scheme Information Document and Key
-            Information Memorandum — past performance is not indicative
-            of future performance. PMS, AIF, SIF, insurance, tax
-            planning, estate planning and GIFT City investing are each
-            governed by their own regulator, separate from our AMFI
-            registration, and are offered only once the relevant
-            registration or partner arrangement is confirmed and on
-            file — see Trust & compliance for current status. While all
-            efforts have been made to keep this website accurate,
-            please refer to official scheme documents and regulatory
-            notifications as the authentic source before acting on
-            anything shown here. Nothing on this website constitutes
-            investment advice, a recommendation, or an offer to buy or
-            sell any security or scheme. For any clarification, write
-            to niveshtrack@gmail.com.
-          </p>
-        </div>
-      </section>
     </div>
   );
 }
@@ -1698,8 +1485,8 @@ function CalculatorSection() {
     monthlyRate === 0
       ? invested
       : monthlyInvestment *
-      ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) *
-      (1 + monthlyRate);
+        ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) *
+        (1 + monthlyRate);
 
   const formatRupees = (value) =>
     new Intl.NumberFormat("en-IN", {
@@ -1878,13 +1665,14 @@ function CalculatorSection() {
                 <div
                   className="bg-[#3D7A89]"
                   style={{
-                    width: `${estimatedValue > 0
+                    width: `${
+                      estimatedValue > 0
                         ? Math.min(
-                          100,
-                          (invested / estimatedValue) * 100
-                        )
+                            100,
+                            (invested / estimatedValue) * 100
+                          )
                         : 100
-                      }%`,
+                    }%`,
                   }}
                 />
 

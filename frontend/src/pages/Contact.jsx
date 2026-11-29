@@ -5,6 +5,12 @@ import { useSearchParams } from "react-router-dom";
 // Paste your deployed Google Apps Script URL here
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwuvkwwUBKdKrCxeOKmGD7mzWnIFuZU3z2gq-ITjLr78CpCV2FitMKPpJJFX7kLoPjZ/exec";
 
+const OFFICE_ADDRESS =
+  "Wealth Bees, D-147, Vibhuti Khand, Gomti Nagar, Lucknow, Uttar Pradesh 226010, India";
+
+const GOOGLE_MAPS_DIRECTIONS =
+  "https://www.google.com/maps/dir/26.8992896,80.9182975/Wealth+Bees,+D-147,+Vibhuti+Khand,+Gomti+Nagar,+Lucknow,+Uttar+Pradesh+226010/@26.8446714,80.9239315,13z/data=!4m10!4m9!1m1!4e1!1m5!1m1!1s0x399be38062793ec7:0xc145fb96bebd0a80!2m2!1d80.9996309!2d26.8633379!3e0!5m1!1e4?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D";
+
 export default function Contact() {
   const [searchParams] = useSearchParams();
 
@@ -40,9 +46,7 @@ export default function Contact() {
 
     if (loading) return;
 
-    if (
-      GOOGLE_SCRIPT_URL === "PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE"
-    ) {
+    if (GOOGLE_SCRIPT_URL === "PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE") {
       setStatus("Google Script URL is not configured.");
       setStatusType("error");
       return;
@@ -60,15 +64,8 @@ export default function Contact() {
       payload.append("email", formData.email.trim().toLowerCase());
       payload.append("phone", formData.phone.trim());
       payload.append("service", formData.service);
-      payload.append(
-        "monthlyAmount",
-        formData.monthlyAmount || ""
-      );
+      payload.append("monthlyAmount", formData.monthlyAmount || "");
       payload.append("message", formData.message.trim());
-
-      // Send directly to Google Apps Script.
-      // no-cors is used because Apps Script does not provide
-      // normal browser CORS access to its response.
 
       await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
@@ -90,16 +87,11 @@ export default function Contact() {
         monthlyAmount: "",
         message: "",
       });
-
     } catch (error) {
       console.error("Contact form error:", error);
 
-      setStatus(
-        "Unable to submit your enquiry. Please try again."
-      );
-
+      setStatus("Unable to submit your enquiry. Please try again.");
       setStatusType("error");
-
     } finally {
       setLoading(false);
     }
@@ -407,9 +399,7 @@ export default function Contact() {
                 <h3 className="text-lg font-bold">Our Office</h3>
 
                 <p className="mt-2 text-base leading-8 text-[#D6E7EA]">
-                  Wealth Bees, Janki Vallabh Complex, Veer Vinay Chowk, near
-                  Union Bank, Mohalla Chikni, Alijanpurva, Balrampur, Uttar
-                  Pradesh 271201, India
+                  {OFFICE_ADDRESS}
                 </p>
               </div>
             </div>
@@ -449,7 +439,7 @@ export default function Contact() {
                 </p>
 
                 <a
-                  href="https://www.google.com/maps/dir/?api=1&destination=Wealth+Bees%2C+Janki+Vallabh+Complex%2C+Balrampur%2C+Uttar+Pradesh+271201"
+                  href={GOOGLE_MAPS_DIRECTIONS}
                   target="_blank"
                   rel="noreferrer"
                   className="mt-4 inline-flex rounded-xl bg-[#3D7A89] px-5 py-3 font-bold text-white transition hover:bg-[#5A929F]"
@@ -482,12 +472,12 @@ export default function Contact() {
               </h2>
 
               <p className="mt-2 text-base leading-7 text-slate-600">
-                Balrampur, Uttar Pradesh 271201, India
+                Lucknow, Uttar Pradesh 226010, India
               </p>
             </div>
 
             <a
-              href="https://www.google.com/maps/dir/?api=1&destination=Wealth+Bees%2C+Janki+Vallabh+Complex%2C+Balrampur%2C+Uttar+Pradesh+271201"
+              href={GOOGLE_MAPS_DIRECTIONS}
               target="_blank"
               rel="noreferrer"
               className="inline-flex rounded-xl border border-[#3D7A89] px-5 py-3 font-semibold text-[#3D7A89] transition hover:bg-[#3D7A89] hover:text-white"
@@ -499,7 +489,7 @@ export default function Contact() {
 
           <iframe
             title="Wealth Bees office location"
-            src="https://maps.google.com/maps?q=Wealth%20Bees%2C%20Janki%20Vallabh%20Complex%2C%20Veer%20Vinay%20achowk%2C%20near%20Union%20Bank%2C%20Mohalla%20Chikni%2C%20Alijanpurva%2C%20Balrampur%2C%20Uttar%20Pradesh%20271201%2C%20India&t=&z=16&output=embed"
+            src="https://maps.google.com/maps?q=26.8633379,80.9996309&z=16&output=embed"
             width="100%"
             height="500"
             style={{ border: 0, display: "block" }}

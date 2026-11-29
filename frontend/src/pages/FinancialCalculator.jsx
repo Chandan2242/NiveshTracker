@@ -1073,7 +1073,7 @@ export default function FinancialCalculator() {
               <div className="mt-4 grid grid-cols-2 gap-3">
                 {[
                   { icon: TrendingUp, label: "SIP Performance", type: "mfSip" },
-                  { icon: Home, label: "EMI Calculator", type: "emi" },
+                  { icon: PiggyBank, label: "Lumpsum Calculator", type: "lumpsum" },
                 ].map((item) => {
                   const Icon = item.icon;
                   const selected = allTools.find((tool) => tool.type === item.type);

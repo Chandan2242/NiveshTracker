@@ -26,6 +26,28 @@ import {
   FileText,
 } from "lucide-react";
 
+// APP STORE LINKS
+const APP_STORE_LINK =
+  "https://apps.apple.com/in/app/nivesh-track/id6744318014";
+
+const GOOGLE_PLAY_LINK =
+  "https://play.google.com/store/apps/details?id=com.niveshtrack.niveshtrack&hl=en_IN";
+
+// OPEN APP STORE ACCORDING TO DEVICE
+const openNiveshTrackApp = () => {
+  const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+  const isIOS =
+    /iPhone|iPad|iPod/i.test(userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  if (isIOS) {
+    window.location.href = APP_STORE_LINK;
+  } else {
+    window.location.href = GOOGLE_PLAY_LINK;
+  }
+};
+
 // All Services
 const services = [
   {
@@ -299,18 +321,19 @@ function PageHero({ eyebrow, title, description }) {
 
         <div className="mt-7 flex flex-wrap gap-3">
           <Link
-            to="/contact"
+            to="/financial-calculator"
             className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#3D7A89] to-[#285866] px-6 py-3.5 font-semibold text-white shadow-md shadow-[#3D7A89]/20 transition hover:from-[#326C79] hover:to-[#214B56]"
           >
-            Make an Enquiry <ArrowRight size={18} />
+            Financial Calculator <Calculator size={18} />
           </Link>
 
-          <Link
-            to="/financial-calculator"
+          <button
+            type="button"
+            onClick={openNiveshTrackApp}
             className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 font-semibold text-slate-700 transition hover:border-[#3D7A89] hover:text-[#3D7A89]"
           >
-            Financial Calculator
-          </Link>
+            Explore Services on App <ArrowRight size={18} />
+          </button>
         </div>
       </div>
     </section>

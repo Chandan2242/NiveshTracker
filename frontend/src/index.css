@@ -1,15 +1,28 @@
 
+/* ========================================
+   GOOGLE FONTS - MONTSERRAT
+======================================== */
+
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap");
+
 @import "tailwindcss";
+
+/* ========================================
+   TAILWIND FONT THEME
+======================================== */
 
 @theme {
   --font-sans: "Montserrat", sans-serif;
   --font-display: "Montserrat", sans-serif;
 }
 
+/* ========================================
+   GLOBAL ROOT SETTINGS
+======================================== */
+
 :root {
   font-family: "Montserrat", sans-serif;
-  color: #17231f;
+  color: #000000;
   background: #f6f8f5;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -17,14 +30,25 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* ========================================
+   GLOBAL RESET
+======================================== */
+
 * {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  font-family: "Montserrat", sans-serif;
+  font-size: 18px;
 }
 
+@media (max-width: 640px) {
+  html {
+    font-size: 16px;
+  }
+}
 body {
   margin: 0;
   min-width: 320px;
@@ -32,21 +56,30 @@ body {
   font-family: "Montserrat", sans-serif;
 }
 
+/* Form elements inherit website font */
+
 button,
 input,
 textarea,
 select {
-  font: inherit;
+  font-family: inherit;
+  font-size: inherit;
 }
 
 button {
   cursor: pointer;
 }
 
+/* Text selection */
+
 ::selection {
   background: #c6f36b;
   color: #14251c;
 }
+
+/* ========================================
+   GLOBAL MARQUEE ANIMATION
+======================================== */
 
 @keyframes marquee {
   from {
@@ -89,7 +122,7 @@ button {
 }
 
 /* ========================================
-   NAVBAR FONT - CLEAN SCREENSHOT STYLE
+   NAVBAR FONT - MONTSERRAT
 ======================================== */
 
 header nav.navbar-inner a,
@@ -197,7 +230,11 @@ body {
 iframe.goog-te-menu-frame {
   display: none !important;
 }
-/* NAVBAR HEIGHT - SCREENSHOT MATCH */
+
+/* ========================================
+   NAVBAR HEIGHT
+======================================== */
+
 header nav.navbar-inner {
   min-height: 120px !important;
 }
