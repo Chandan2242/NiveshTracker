@@ -363,7 +363,7 @@ function WebsiteLayout() {
   return (
     <div className="flex min-h-screen flex-col">
       {/* Fixed Market Ticker + Navbar */}
-      <div className="fixed top-0 left-0 z-[9999] w-full">
+      <div className="relative z-[9999] w-full">
         <LiveMarketTicker />
         <Navbar />
       </div>
