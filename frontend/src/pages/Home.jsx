@@ -867,18 +867,13 @@ function Home() {
           </div>
 
           <div className="hero-image-wrap">
-            <a
-              href="https://play.google.com/store/apps/details?id=com.niveshtrack.niveshtrack&hl=en_IN"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Download Nivesh Track App"
-            >
+            
               <img
                 src={nivesh5}
                 alt="Download Nivesh Track App"
                 className="block h-auto w-full object-cover cursor-pointer"
               />
-            </a>
+          
           </div>
         </div>
       </section>
