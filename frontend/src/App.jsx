@@ -359,18 +359,17 @@ function InvestmentRequestRoute() {
 // WEBSITE LAYOUT
 // ============================================
 
+
 function WebsiteLayout() {
   return (
     <div className="flex min-h-screen flex-col">
-      {/* Fixed Market Ticker + Navbar */}
+      {/* Normal Market Ticker + Navbar */}
       <div className="relative z-[9999] w-full">
         <LiveMarketTicker />
         <Navbar />
       </div>
 
-      {/* Space for fixed header */}
-      <div className="h-[151px] shrink-0 lg:h-[167px]" />
-
+      {/* Website Content */}
       <main className="flex-1">
         <Outlet />
       </main>
@@ -379,6 +378,7 @@ function WebsiteLayout() {
     </div>
   );
 }
+
 
 // ============================================
 // MAIN APP
