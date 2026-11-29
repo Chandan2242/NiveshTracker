@@ -1438,7 +1438,7 @@ function Home() {
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <a
                 href="#guidance"
-                className="rounded-xl bg-white px-6 py-4 font-bold text-[#326674] hover:bg-[#3D7A89]/5"
+                className="rounded-xl rounded-xl border border-white/30 px-6 py-4 font-bold text-white hover:bg-white/10"
               >
                 Request a callback
               </a>
