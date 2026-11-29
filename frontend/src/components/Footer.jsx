@@ -295,34 +295,22 @@ export default function Footer() {
           <div className="flex flex-row items-center justify-center gap-8 sm:gap-16 lg:gap-[350px]">
 
             {/* FIRST IMAGE - GOOGLE PLAY STORE */}
-            <a
-              href={GOOGLE_PLAY_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Download NiveshTrack from Google Play Store"
-              className="block transition-transform duration-300 hover:scale-105"
-            >
+            
               <img
                 src={amfi}
                 alt="Google Play Store"
                 className="h-[80px] w-auto max-w-[250px] object-contain"
               />
-            </a>
+            
 
             {/* SECOND IMAGE - APP STORE */}
-            <a
-              href={APP_STORE_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Download NiveshTrack from Apple App Store"
-              className="block transition-transform duration-300 hover:scale-105"
-            >
+            
               <img
                 src={mutualfund}
                 alt="Apple App Store"
                 className="h-[80px] w-auto max-w-[250px] object-contain"
               />
-            </a>
+          
 
           </div>
         </div>
