@@ -187,12 +187,12 @@ function About() {
           }
         }
 
-        /* HERO GRAPH - SEQUENTIAL GROWTH ANIMATION */
+        /* HERO GRAPH - CONTINUOUS SEQUENTIAL GROWTH ANIMATION */
         .about-page .animated-chart-bar {
           height: 5%;
           flex-shrink: 0;
           transform-origin: bottom;
-          animation: chart-progress 12s ease-in-out infinite;
+          animation: chart-progress 5s ease-in-out infinite;
           animation-fill-mode: both;
           will-change: height;
         }
@@ -202,47 +202,47 @@ function About() {
         }
 
         .about-page .animated-chart-bar:nth-child(2) {
-          animation-delay: 0.45s;
+          animation-delay: 0.15s;
         }
 
         .about-page .animated-chart-bar:nth-child(3) {
-          animation-delay: 0.9s;
+          animation-delay: 0.30s;
         }
 
         .about-page .animated-chart-bar:nth-child(4) {
-          animation-delay: 1.35s;
+          animation-delay: 0.45s;
         }
 
         .about-page .animated-chart-bar:nth-child(5) {
-          animation-delay: 1.8s;
+          animation-delay: 0.60s;
         }
 
         .about-page .animated-chart-bar:nth-child(6) {
-          animation-delay: 2.25s;
+          animation-delay: 0.75s;
         }
 
         .about-page .animated-chart-bar:nth-child(7) {
-          animation-delay: 2.7s;
+          animation-delay: 0.90s;
         }
 
         .about-page .animated-chart-bar:nth-child(8) {
-          animation-delay: 3.15s;
+          animation-delay: 1.05s;
         }
 
         .about-page .animated-chart-bar:nth-child(9) {
-          animation-delay: 3.6s;
+          animation-delay: 1.20s;
         }
 
         .about-page .animated-chart-bar:nth-child(10) {
-          animation-delay: 4.05s;
+          animation-delay: 1.35s;
         }
 
         .about-page .animated-chart-bar:nth-child(11) {
-          animation-delay: 4.5s;
+          animation-delay: 1.50s;
         }
 
         .about-page .animated-chart-bar:nth-child(12) {
-          animation-delay: 4.95s;
+          animation-delay: 1.65s;
         }
 
         @keyframes chart-progress {
@@ -250,12 +250,16 @@ function About() {
             height: 5%;
           }
 
-          22% {
+          35% {
+            height: var(--bar-height);
+          }
+
+          65% {
             height: var(--bar-height);
           }
 
           100% {
-            height: var(--bar-height);
+            height: 5%;
           }
         }
 
