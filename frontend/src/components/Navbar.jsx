@@ -106,7 +106,6 @@ export default function Navbar({ onMenuOpenChange }) {
     setUser(getAuthUser());
   }, [location.pathname]);
 
-  // Notify WebsiteLayout when mobile menu opens or closes.
   useEffect(() => {
     onMenuOpenChange?.(menuOpen);
   }, [menuOpen, onMenuOpenChange]);
@@ -121,7 +120,7 @@ export default function Navbar({ onMenuOpenChange }) {
     setLanguage(lang);
   };
 
-  // GET THE APP: Navigate directly to the dedicated page.
+  // GET THE APP
   const openAppPage = () => {
     closeMenu();
     navigate("/the-app");
@@ -138,7 +137,6 @@ export default function Navbar({ onMenuOpenChange }) {
     navigate("/");
   };
 
-  // Same font size, weight and line height for navigation items.
   const linkClass = ({ isActive }) =>
     `whitespace-nowrap !text-[15px] !font-semibold !leading-none transition-colors ${
       isActive
@@ -316,7 +314,7 @@ export default function Navbar({ onMenuOpenChange }) {
                   setConnectOpen((prev) => !prev)
                 }
                 aria-expanded={connectOpen}
-                className="flex items-center gap-2 whitespace-nowrap rounded-lg border border-[#3D7A89] px-4 py-2.5 text-[15px] font-semibold text-[#3D7A89] transition hover:bg-[#3D7A89]/10"
+                className="flex h-[42px] items-center gap-2 whitespace-nowrap rounded-lg border border-[#3D7A89] px-4 text-[15px] font-semibold text-[#3D7A89] transition hover:bg-[#3D7A89]/10"
               >
                 {t.loginPanel}
 
@@ -353,11 +351,11 @@ export default function Navbar({ onMenuOpenChange }) {
             </div>
           )}
 
-          {/* GET THE APP */}
+          {/* GET THE APP — MATCHING LOGIN PANEL HEIGHT */}
           <button
             type="button"
             onClick={openAppPage}
-            className="flex h-[42px] min-w-[150px] shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#3D7A89] px-5 text-[15px] font-bold text-white transition hover:bg-[#315F6A]"
+            className="flex h-[42px] min-h-[42px] shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-[#3D7A89] px-5 text-[15px] font-semibold leading-none text-white transition hover:bg-[#315F6A]"
           >
             {t.getApp}
           </button>
