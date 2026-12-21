@@ -244,3 +244,65 @@ header nav.navbar-inner {
     min-height: 100px !important;
   }
 }
+
+
+/* ========================================
+   NAVBAR HEIGHT - BALANCED
+======================================== */
+
+header nav.navbar-inner {
+  height: 64px !important;
+  min-height: 64px !important;
+  max-height: 64px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 1279px) {
+  header nav.navbar-inner {
+    height: 58px !important;
+    min-height: 58px !important;
+    max-height: 58px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  header nav.navbar-inner {
+    height: 54px !important;
+    min-height: 54px !important;
+    max-height: 54px !important;
+  }
+}
+
+
+
+
+/* ========================================
+   NAVBAR HEIGHT - FINAL
+======================================== */
+
+header nav.navbar-inner {
+  height: 70px !important;
+  min-height: 70px !important;
+  max-height: 70px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 1279px) {
+  header nav.navbar-inner {
+    height: 64px !important;
+    min-height: 64px !important;
+    max-height: 64px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  header nav.navbar-inner {
+    height: 58px !important;
+    min-height: 58px !important;
+    max-height: 58px !important;
+  }
+}

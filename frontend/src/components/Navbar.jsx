@@ -12,18 +12,10 @@ import { useLanguage } from "../context/LanguageContext";
 
 const translations = {
   EN: {
-    aboutUs: "About Us",
     otherServices: "Services",
-    theApp: "The app",
     calculators: "Financial Calculator",
-    resources: "Resources",
-    contact: "Contact",
-    riskProfile: "Risk Profile",
-    riskDescription: "A 2-minute self-assessment",
-    awareness: "Awareness Session",
-    awarenessDescription: "For your organization",
-    relationshipManager: "Relationship Manager",
-    trustCompliance: "Trust & Compliance",
+    riskProfile: "A 2-minute self-assessment",
+    contact: "Contact Us",
     logout: "Logout",
     dashboard: "Dashboard",
     loginPanel: "Login Panel",
@@ -45,18 +37,10 @@ const translations = {
   },
 
   HI: {
-    aboutUs: "हमारे बारे में",
     otherServices: "सेवाएँ",
-    theApp: "ऐप",
     calculators: "फाइनेंशियल कैलकुलेटर",
-    resources: "संसाधन",
-    contact: "संपर्क",
-    riskProfile: "जोखिम प्रोफाइल",
-    riskDescription: "2 मिनट का स्वयं मूल्यांकन",
-    awareness: "जागरूकता सत्र",
-    awarenessDescription: "आपके संगठन के लिए",
-    relationshipManager: "रिलेशनशिप मैनेजर",
-    trustCompliance: "विश्वास और अनुपालन",
+    riskProfile: "A 2-minute self-assessment",
+    contact: "Contact Us",
     logout: "लॉग आउट",
     dashboard: "Dashboard",
     loginPanel: "लॉगिन पैनल",
@@ -108,10 +92,9 @@ function getAuthUser() {
   }
 }
 
-export default function Navbar() {
+export default function Navbar({ onMenuOpenChange }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
-  const [resourcesOpen, setResourcesOpen] = useState(false);
   const [connectOpen, setConnectOpen] = useState(false);
   const [user, setUser] = useState(() => getAuthUser());
 
@@ -121,35 +104,18 @@ export default function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const resources = [
-    {
-      name: t.riskProfile,
-      description: t.riskDescription,
-      section: "risk-profile",
-    },
-    {
-      name: t.awareness,
-      description: t.awarenessDescription,
-      section: "awareness",
-    },
-    {
-      name: t.relationshipManager,
-      path: "/relationship-manager",
-    },
-    {
-      name: t.trustCompliance,
-      path: "/trust-compliance",
-    },
-  ];
-
   useEffect(() => {
     setUser(getAuthUser());
   }, [location.pathname]);
 
+  // Notify WebsiteLayout when mobile menu opens or closes.
+  useEffect(() => {
+    onMenuOpenChange?.(menuOpen);
+  }, [menuOpen, onMenuOpenChange]);
+
   const closeMenu = () => {
     setMenuOpen(false);
     setServicesOpen(false);
-    setResourcesOpen(false);
     setConnectOpen(false);
   };
 
@@ -157,31 +123,12 @@ export default function Navbar() {
     setLanguage(lang);
   };
 
-  const goToSection = (id) => {
-    closeMenu();
-
-    const sectionId = id === "awareness" ? "guidance" : id;
-
-    if (location.pathname === "/") {
-      document.getElementById(sectionId)?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    } else {
-      navigate("/", {
-        state: { scrollTo: sectionId },
-      });
-    }
-  };
-
-  const openAppSection = () => {
-    goToSection("app");
-  };
-
   const openFooterAppSection = () => {
     closeMenu();
 
-    const footerTarget = document.getElementById(FOOTER_APP_TARGET);
+    const footerTarget = document.getElementById(
+      FOOTER_APP_TARGET
+    );
 
     if (footerTarget) {
       footerTarget.scrollIntoView({
@@ -202,38 +149,26 @@ export default function Navbar() {
     navigate("/");
   };
 
-  // RESPONSIVE DESKTOP NAVIGATION TEXT
+  // Same font size, weight and line height for navigation items.
   const linkClass = ({ isActive }) =>
-    `whitespace-nowrap text-[15px] 2xl:text-base font-bold transition-colors ${
+    `whitespace-nowrap !text-[15px] !font-semibold !leading-none transition-colors ${
       isActive
         ? "text-[#3D7A89]"
         : "text-slate-800 hover:text-[#3D7A89]"
     }`;
 
-  const dropdownClass =
-    "absolute left-0 top-full z-50 w-64 rounded-xl border border-slate-100 bg-white p-2 shadow-xl";
-
   const dropdownLinkClass =
     "block w-full cursor-pointer rounded-lg px-4 py-3 text-left text-[15px] font-semibold text-slate-800 transition hover:bg-[#3D7A89]/10 hover:text-[#3D7A89]";
 
   const dropdownButtonClass =
-    "flex items-center gap-1 whitespace-nowrap text-[15px] 2xl:text-base font-bold text-slate-800 transition hover:text-[#3D7A89]";
-
-  const handleResourceClick = (item) => {
-    if (item.section) {
-      goToSection(item.section);
-    } else if (item.path) {
-      closeMenu();
-      navigate(item.path);
-    }
-  };
+    "flex shrink-0 items-center gap-2 whitespace-nowrap !text-[15px] !font-semibold !leading-none text-slate-800 transition hover:text-[#3D7A89]";
 
   const LanguageButtons = () => (
     <div className="flex shrink-0 items-center rounded-full border border-slate-200 p-1">
       <button
         type="button"
         onClick={() => changeLanguage("EN")}
-        className={`rounded-full px-2.5 py-1.5 text-sm font-bold 2xl:px-3 2xl:py-2 ${
+        className={`rounded-full px-2.5 py-1 text-sm font-bold ${
           language === "EN"
             ? "bg-[#3D7A89] text-white"
             : "text-slate-700 hover:text-[#3D7A89]"
@@ -245,7 +180,7 @@ export default function Navbar() {
       <button
         type="button"
         onClick={() => changeLanguage("HI")}
-        className={`rounded-full px-2.5 py-1.5 text-sm font-bold 2xl:px-3 2xl:py-2 ${
+        className={`rounded-full px-2.5 py-1 text-sm font-bold ${
           language === "HI"
             ? "bg-[#3D7A89] text-white"
             : "text-slate-700 hover:text-[#3D7A89]"
@@ -257,36 +192,29 @@ export default function Navbar() {
   );
 
   return (
-    <header className="relative z-50 w-full bg-white shadow-sm">
+    <header className="relative z-50 w-full bg-white shadow-md">
       <nav
-        className="navbar-inner mx-auto flex min-h-[76px] w-full items-center justify-between gap-3 px-3 sm:min-h-[88px] sm:px-5 md:px-6 lg:min-h-[100px] lg:px-8 xl:min-h-[108px] xl:gap-3 xl:px-6 2xl:min-h-[120px] 2xl:gap-6 2xl:px-12"
+        className="navbar-inner mx-auto flex !h-[68px] !min-h-[68px] w-full items-center justify-between gap-4 px-4 sm:!h-[74px] sm:!min-h-[74px] sm:px-6 lg:px-8 xl:!h-[82px] xl:!min-h-[82px] xl:gap-6 xl:px-8 2xl:gap-8 2xl:px-12"
         aria-label="Main navigation"
       >
         {/* LOGO */}
         <Link
           to="/"
           onClick={closeMenu}
-          className="flex min-w-0 shrink-0 items-center"
+          className="flex shrink-0 items-center"
           aria-label={t.home}
         >
           <img
             src={logo}
             alt="NiveshTrack Logo"
-            className="h-auto w-[125px] object-contain sm:w-[145px] md:w-[155px] lg:w-[165px] xl:w-[150px] 2xl:w-[190px]"
+            className="h-auto max-h-[48px] w-[135px] object-contain sm:max-h-[52px] sm:w-[150px] md:w-[160px] lg:w-[170px] xl:max-h-[58px] xl:w-[180px] 2xl:w-[195px]"
           />
         </Link>
 
         {/* DESKTOP NAVIGATION */}
-        <div className="hidden min-w-0 flex-1 items-center justify-center gap-3 xl:flex 2xl:gap-6">
-          <NavLink
-            to="/about-us"
-            className={linkClass}
-            onClick={closeMenu}
-          >
-            {t.aboutUs}
-          </NavLink>
+        <div className="hidden min-w-0 flex-1 items-center justify-center gap-x-6 xl:flex xl:pl-10 2xl:gap-x-8">
 
-          {/* SERVICES */}
+          {/* SERVICES DROPDOWN */}
           <div
             className="relative shrink-0"
             onMouseEnter={() => setServicesOpen(true)}
@@ -294,11 +222,14 @@ export default function Navbar() {
           >
             <button
               type="button"
-              onClick={() => setServicesOpen((prev) => !prev)}
+              onClick={() =>
+                setServicesOpen((prev) => !prev)
+              }
               aria-expanded={servicesOpen}
               className={dropdownButtonClass}
             >
               {t.otherServices}
+
               <ChevronDown
                 size={16}
                 strokeWidth={2.5}
@@ -309,25 +240,30 @@ export default function Navbar() {
             </button>
 
             {servicesOpen && (
-              <div className={dropdownClass}>
-                {services.map((item) => (
-                  <NavLink
-                    key={item.path}
-                    to={item.path}
-                    onClick={closeMenu}
-                    className={({ isActive }) =>
-                      `${dropdownLinkClass} ${
-                        isActive ? "bg-[#3D7A89]/10 text-[#3D7A89]" : ""
-                      }`
-                    }
-                  >
-                    {t.services[item.name]}
-                  </NavLink>
-                ))}
+              <div className="absolute left-0 top-full z-[100] w-64 pt-2">
+                <div className="rounded-xl border border-slate-100 bg-white p-2 shadow-xl">
+                  {services.map((item) => (
+                    <NavLink
+                      key={item.path}
+                      to={item.path}
+                      onClick={closeMenu}
+                      className={({ isActive }) =>
+                        `${dropdownLinkClass} ${
+                          isActive
+                            ? "bg-[#3D7A89]/10 text-[#3D7A89]"
+                            : ""
+                        }`
+                      }
+                    >
+                      {t.services[item.name]}
+                    </NavLink>
+                  ))}
+                </div>
               </div>
             )}
           </div>
 
+          {/* FINANCIAL CALCULATOR */}
           <NavLink
             to="/financial-calculator"
             className={linkClass}
@@ -336,50 +272,16 @@ export default function Navbar() {
             {t.calculators}
           </NavLink>
 
-          {/* RESOURCES */}
-          <div
-            className="relative shrink-0"
-            onMouseEnter={() => setResourcesOpen(true)}
-            onMouseLeave={() => setResourcesOpen(false)}
+          {/* RISK PROFILE */}
+          <NavLink
+            to="/risk-profile"
+            className={linkClass}
+            onClick={closeMenu}
           >
-            <button
-              type="button"
-              onClick={() => setResourcesOpen((prev) => !prev)}
-              aria-expanded={resourcesOpen}
-              className={dropdownButtonClass}
-            >
-              {t.resources}
-              <ChevronDown
-                size={16}
-                strokeWidth={2.5}
-                className={`transition-transform ${
-                  resourcesOpen ? "rotate-180" : ""
-                }`}
-              />
-            </button>
+            {t.riskProfile}
+          </NavLink>
 
-            {resourcesOpen && (
-              <div className={dropdownClass}>
-                {resources.map((item) => (
-                  <button
-                    key={item.section || item.path}
-                    type="button"
-                    onClick={() => handleResourceClick(item)}
-                    className={dropdownLinkClass}
-                  >
-                    <span className="block">{item.name}</span>
-
-                    {item.description && (
-                      <span className="mt-1 block text-xs font-medium text-slate-500">
-                        {item.description}
-                      </span>
-                    )}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
+          {/* CONTACT US */}
           <NavLink
             to="/contact"
             className={linkClass}
@@ -389,8 +291,8 @@ export default function Navbar() {
           </NavLink>
         </div>
 
-        {/* DESKTOP RIGHT SIDE */}
-        <div className="hidden shrink-0 items-center gap-2 xl:flex 2xl:gap-4">
+        {/* DESKTOP RIGHT ACTIONS */}
+        <div className="hidden shrink-0 items-center gap-3 xl:flex 2xl:gap-4">
           <LanguageButtons />
 
           {user ? (
@@ -398,7 +300,8 @@ export default function Navbar() {
               {user.role === "admin" && (
                 <Link
                   to="/admin"
-                  className="whitespace-nowrap rounded-lg bg-[#3D7A89] px-3 py-2.5 text-sm font-bold text-white transition hover:bg-[#315F6A] 2xl:px-5 2xl:py-3 2xl:text-[15px]"
+                  onClick={closeMenu}
+                  className="whitespace-nowrap rounded-lg bg-[#3D7A89] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#315F6A]"
                 >
                   {t.dashboard}
                 </Link>
@@ -407,7 +310,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="whitespace-nowrap rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-bold text-slate-800 transition hover:bg-slate-50 2xl:px-5 2xl:py-3 2xl:text-[15px]"
+                className="whitespace-nowrap rounded-lg border border-slate-200 px-4 py-2 text-sm font-bold text-slate-800 transition hover:bg-slate-50"
               >
                 {t.logout}
               </button>
@@ -420,11 +323,14 @@ export default function Navbar() {
             >
               <button
                 type="button"
-                onClick={() => setConnectOpen((prev) => !prev)}
+                onClick={() =>
+                  setConnectOpen((prev) => !prev)
+                }
                 aria-expanded={connectOpen}
-                className="flex items-center gap-1 whitespace-nowrap rounded-lg border border-[#3D7A89] px-3 py-2.5 text-sm font-semibold text-[#3D7A89] transition hover:bg-[#3D7A89]/10 2xl:gap-2 2xl:px-5 2xl:py-3 2xl:text-[15px]"
+                className="flex items-center gap-2 whitespace-nowrap rounded-lg border border-[#3D7A89] px-4 py-2.5 text-[15px] font-semibold text-[#3D7A89] transition hover:bg-[#3D7A89]/10"
               >
                 {t.loginPanel}
+
                 <ChevronDown
                   size={16}
                   strokeWidth={2.5}
@@ -435,75 +341,75 @@ export default function Navbar() {
               </button>
 
               {connectOpen && (
-                <div className={`${dropdownClass} right-0 left-auto`}>
-                  <Link
-                    to="/login"
-                    onClick={closeMenu}
-                    className={dropdownLinkClass}
-                  >
-                    {t.login}
-                  </Link>
+                <div className="absolute right-0 top-full z-[100] w-64 pt-2">
+                  <div className="rounded-xl border border-slate-100 bg-white p-2 shadow-xl">
+                    <Link
+                      to="/login"
+                      onClick={closeMenu}
+                      className={dropdownLinkClass}
+                    >
+                      {t.login}
+                    </Link>
 
-                  <Link
-                    to="/signup"
-                    onClick={closeMenu}
-                    className={dropdownLinkClass}
-                  >
-                    {t.signup}
-                  </Link>
+                    <Link
+                      to="/signup"
+                      onClick={closeMenu}
+                      className={dropdownLinkClass}
+                    >
+                      {t.signup}
+                    </Link>
+                  </div>
                 </div>
               )}
             </div>
           )}
 
+          {/* GET THE APP */}
           <button
             type="button"
             onClick={openFooterAppSection}
-            className="flex min-h-[48px] w-[115px] shrink-0 items-center justify-center rounded-full bg-[#3D7A89] px-3 text-center text-sm font-bold leading-5 text-white transition hover:bg-[#315F6A] 2xl:min-h-[58px] 2xl:w-[155px] 2xl:px-5 2xl:text-[15px]"
+            className="flex h-[42px] min-w-[150px] shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#3D7A89] px-5 text-[15px] font-bold text-white transition hover:bg-[#315F6A]"
           >
             {t.getApp}
           </button>
         </div>
 
-        {/* MOBILE / TABLET MENU BUTTON */}
+        {/* MOBILE MENU BUTTON */}
         <button
           type="button"
           onClick={() => {
             setMenuOpen((prev) => !prev);
             setServicesOpen(false);
-            setResourcesOpen(false);
             setConnectOpen(false);
           }}
           className="shrink-0 rounded-lg p-2 text-slate-800 hover:bg-slate-100 xl:hidden"
           aria-label={menuOpen ? t.closeMenu : t.openMenu}
           aria-expanded={menuOpen}
         >
-          {menuOpen ? <X size={27} /> : <Menu size={27} />}
+          {menuOpen ? <X size={25} /> : <Menu size={25} />}
         </button>
       </nav>
 
-      {/* MOBILE / TABLET MENU */}
+      {/* MOBILE MENU */}
       {menuOpen && (
-        <div className="max-h-[calc(100dvh-110px)] overflow-y-auto border-t border-slate-100 bg-white px-3 pb-5 pt-3 shadow-lg sm:px-5">
+        <div className="max-h-[calc(100dvh-68px)] overflow-y-auto border-t border-slate-100 bg-white px-3 pb-5 pt-3 shadow-lg sm:max-h-[calc(100dvh-74px)] sm:px-5">
           <div className="mx-auto flex max-w-[1500px] flex-col gap-1">
-            <NavLink
-              to="/about-us"
-              onClick={closeMenu}
-              className={dropdownLinkClass}
-            >
-              {t.aboutUs}
-            </NavLink>
 
             {/* SERVICES */}
             <button
               type="button"
-              onClick={() => setServicesOpen((prev) => !prev)}
-              className="flex items-center justify-between rounded-lg px-3 py-3 text-left text-base font-semibold text-slate-800 hover:bg-slate-50"
+              onClick={() =>
+                setServicesOpen((prev) => !prev)
+              }
+              className="flex items-center justify-between rounded-lg px-3 py-3 text-left text-[15px] font-semibold text-slate-800 hover:bg-slate-50"
             >
               {t.otherServices}
+
               <ChevronDown
                 size={18}
-                className={servicesOpen ? "rotate-180" : ""}
+                className={
+                  servicesOpen ? "rotate-180" : ""
+                }
               />
             </button>
 
@@ -522,6 +428,7 @@ export default function Navbar() {
               </div>
             )}
 
+            {/* FINANCIAL CALCULATOR */}
             <NavLink
               to="/financial-calculator"
               onClick={closeMenu}
@@ -530,40 +437,16 @@ export default function Navbar() {
               {t.calculators}
             </NavLink>
 
-            {/* RESOURCES */}
-            <button
-              type="button"
-              onClick={() => setResourcesOpen((prev) => !prev)}
-              className="flex items-center justify-between rounded-lg px-3 py-3 text-left text-base font-semibold text-slate-800 hover:bg-slate-50"
+            {/* RISK PROFILE */}
+            <NavLink
+              to="/risk-profile"
+              onClick={closeMenu}
+              className={dropdownLinkClass}
             >
-              {t.resources}
-              <ChevronDown
-                size={18}
-                className={resourcesOpen ? "rotate-180" : ""}
-              />
-            </button>
+              {t.riskProfile}
+            </NavLink>
 
-            {resourcesOpen && (
-              <div className="ml-3 flex flex-col border-l-2 border-[#3D7A89]/25 pl-3">
-                {resources.map((item) => (
-                  <button
-                    key={item.section || item.path}
-                    type="button"
-                    onClick={() => handleResourceClick(item)}
-                    className={dropdownLinkClass}
-                  >
-                    <span className="block">{item.name}</span>
-
-                    {item.description && (
-                      <span className="mt-1 block text-xs font-medium text-slate-500">
-                        {item.description}
-                      </span>
-                    )}
-                  </button>
-                ))}
-              </div>
-            )}
-
+            {/* CONTACT US */}
             <NavLink
               to="/contact"
               onClick={closeMenu}
@@ -577,7 +460,7 @@ export default function Navbar() {
               <LanguageButtons />
             </div>
 
-            {/* LOGIN / DASHBOARD / LOGOUT */}
+            {/* LOGIN PANEL */}
             <div className="mt-2 border-t border-slate-100 pt-4">
               {user ? (
                 <div className="flex flex-col gap-2">
@@ -603,13 +486,18 @@ export default function Navbar() {
                 <div>
                   <button
                     type="button"
-                    onClick={() => setConnectOpen((prev) => !prev)}
+                    onClick={() =>
+                      setConnectOpen((prev) => !prev)
+                    }
                     className="flex w-full items-center justify-between rounded-lg border border-[#3D7A89] px-4 py-3 text-left text-[15px] font-bold text-[#3D7A89]"
                   >
                     {t.loginPanel}
+
                     <ChevronDown
                       size={17}
-                      className={connectOpen ? "rotate-180" : ""}
+                      className={
+                        connectOpen ? "rotate-180" : ""
+                      }
                     />
                   </button>
 
@@ -640,7 +528,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={openFooterAppSection}
-              className="mt-3 w-full rounded-full bg-[#3D7A89] px-5 py-3 text-center text-[15px] font-bold text-white transition hover:bg-[#315F6A]"
+              className="mt-3 w-full whitespace-nowrap rounded-full bg-[#3D7A89] px-5 py-3 text-center text-[15px] font-bold text-white transition hover:bg-[#315F6A]"
             >
               {t.getApp}
             </button>
@@ -648,8 +536,7 @@ export default function Navbar() {
         </div>
       )}
 
-      {/* BOTTOM TEAL STRIP */}
-      <div className="h-[3px] w-full bg-[#3D7A89]" />
+      <div className="h-[2px] w-full bg-[#3D7A89]" />
     </header>
   );
 }

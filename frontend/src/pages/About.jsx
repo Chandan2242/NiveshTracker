@@ -15,14 +15,10 @@ import {
   Landmark,
   ChartNoAxesCombined,
   Wallet,
-  HeartPulse,
-  PiggyBank,
-  ReceiptText,
-  Building2,
-  BriefcaseBusiness,
-  Globe,
-  CheckCircle2,
   Sparkles,
+  CheckCircle2,
+  Globe,
+  BriefcaseBusiness,
 } from "lucide-react";
 
 // APP STORE LINKS
@@ -51,98 +47,39 @@ const openNiveshTrackApp = () => {
   }
 };
 
-const marketInsights = [
-  { name: "NIFTY 50", exchange: "NSE", type: "Equity Index", icon: ChartNoAxesCombined },
-  { name: "SENSEX", exchange: "BSE", type: "Equity Index", icon: TrendingUp },
-  { name: "NIFTY BANK", exchange: "NSE", type: "Banking Index", icon: Landmark },
-  { name: "NIFTY IT", exchange: "NSE", type: "Technology Index", icon: BriefcaseBusiness },
-  { name: "Gold", exchange: "MCX", type: "Precious Metal", icon: Wallet },
-  { name: "Silver", exchange: "MCX", type: "Precious Metal", icon: Sparkles },
-  { name: "USD / INR", exchange: "FOREX", type: "Currency", icon: Globe },
-  { name: "10Y G-SEC", exchange: "INDIA", type: "Government Bond", icon: Landmark },
+const expertise = [
+  "Equity Research",
+  "Portfolio Advisory",
+  "Wealth Planning",
+  "Tax Strategy",
+  "Market Intelligence",
+  "Estate Planning",
 ];
 
-const services = [
+const credentials = [
   {
-    icon: TrendingUp,
-    title: "Mutual Funds",
-    description:
-      "Explore diversified investment options that align with your financial goals and risk profile.",
+    icon: ShieldCheck,
+    title: "AMFI-registered MFD",
+    highlight: "ARN-165724",
+    description: "Est. 2019",
   },
-  {
-    icon: ChartNoAxesCombined,
-    title: "Equity",
-    description:
-      "Understand equity investment opportunities with a focus on research and long-term goals.",
-  },
-  {
-    icon: BriefcaseBusiness,
-    title: "PMS & AIF",
-    description:
-      "Explore portfolio management and alternative investment solutions, subject to eligibility.",
-  },
-  {
-    icon: Landmark,
-    title: "FD & Bonds",
-    description:
-      "Learn about fixed-income products, their features, risks and potential role in your plan.",
-  },
-  {
-    icon: HeartPulse,
-    title: "Insurance",
-    description:
-      "Consider protection solutions designed around your family and financial responsibilities.",
-  },
-  {
-    icon: Wallet,
-    title: "Loans",
-    description:
-      "Explore financing options for personal and business needs with informed comparisons.",
-  },
-  {
-    icon: PiggyBank,
-    title: "National Pension Scheme",
-    description:
-      "Plan for retirement with a structured approach to long-term savings and pension planning.",
-  },
-  {
-    icon: ReceiptText,
-    title: "Tax Consultancy",
-    description:
-      "Understand tax-planning options and applicable compliance requirements for your situation.",
-  },
-  {
-    icon: Building2,
-    title: "Estate Planning",
-    description:
-      "Plan for the organized management and transfer of assets to future generations.",
-  },
-];
-
-const strengths = [
   {
     icon: Users,
-    title: "Fiduciary Responsibility",
-    description:
-      "We aim to put our clients' interests first and encourage informed, suitable financial decisions.",
-  },
-  {
-    icon: Search,
-    title: "Industry Expertise",
-    description:
-      "Research, financial knowledge and market awareness help bring context to complex decisions.",
-  },
-  {
-    icon: LockKeyhole,
-    title: "Methodological Approach",
-    description:
-      "A structured approach to financial planning, portfolio reviews and understanding investment risks.",
+    title: "1,900+ families",
+    highlight: "~₹500 Cr AUM",
+    description: "Tracked across our investors",
   },
   {
     icon: Handshake,
-    title: "Transparency & Trust",
-    description:
-      "We value clear communication about processes, costs, product features and potential risks.",
+    title: "A named relationship manager",
+    highlight: "One contact",
+    description: "Every service line",
+  },
+  {
+    icon: Globe,
+    title: "Free awareness sessions",
+    highlight: "For organizations",
+    description: "& teams",
   },
 ];
 
@@ -165,15 +102,6 @@ const values = [
     description:
       "We value integrity, transparency, client-centricity, innovation, excellence, teamwork and sustainable financial decision-making.",
   },
-];
-
-const expertise = [
-  "Equity Research",
-  "Portfolio Advisory",
-  "Wealth Planning",
-  "Tax Strategy",
-  "Market Intelligence",
-  "Estate Planning",
 ];
 
 function SectionHeading({ eyebrow, title, description, light = false }) {
@@ -225,6 +153,7 @@ function About() {
           font-size: 18px;
         }
 
+        /* EXPERTISE SLIDER */
         .about-page .expertise-marquee {
           width: 100%;
           overflow: hidden;
@@ -258,8 +187,81 @@ function About() {
           }
         }
 
+        /* HERO GRAPH - SEQUENTIAL GROWTH ANIMATION */
+        .about-page .animated-chart-bar {
+          height: 5%;
+          flex-shrink: 0;
+          transform-origin: bottom;
+          animation: chart-progress 12s ease-in-out infinite;
+          animation-fill-mode: both;
+          will-change: height;
+        }
+
+        .about-page .animated-chart-bar:nth-child(1) {
+          animation-delay: 0s;
+        }
+
+        .about-page .animated-chart-bar:nth-child(2) {
+          animation-delay: 0.45s;
+        }
+
+        .about-page .animated-chart-bar:nth-child(3) {
+          animation-delay: 0.9s;
+        }
+
+        .about-page .animated-chart-bar:nth-child(4) {
+          animation-delay: 1.35s;
+        }
+
+        .about-page .animated-chart-bar:nth-child(5) {
+          animation-delay: 1.8s;
+        }
+
+        .about-page .animated-chart-bar:nth-child(6) {
+          animation-delay: 2.25s;
+        }
+
+        .about-page .animated-chart-bar:nth-child(7) {
+          animation-delay: 2.7s;
+        }
+
+        .about-page .animated-chart-bar:nth-child(8) {
+          animation-delay: 3.15s;
+        }
+
+        .about-page .animated-chart-bar:nth-child(9) {
+          animation-delay: 3.6s;
+        }
+
+        .about-page .animated-chart-bar:nth-child(10) {
+          animation-delay: 4.05s;
+        }
+
+        .about-page .animated-chart-bar:nth-child(11) {
+          animation-delay: 4.5s;
+        }
+
+        .about-page .animated-chart-bar:nth-child(12) {
+          animation-delay: 4.95s;
+        }
+
+        @keyframes chart-progress {
+          0% {
+            height: 5%;
+          }
+
+          22% {
+            height: var(--bar-height);
+          }
+
+          100% {
+            height: var(--bar-height);
+          }
+        }
+
         @media (prefers-reduced-motion: reduce) {
-          .about-page .expertise-marquee-track {
+          .about-page .expertise-marquee-track,
+          .about-page .animated-chart-bar {
             animation: none;
           }
         }
@@ -330,16 +332,14 @@ function About() {
             </div>
           </div>
 
-          {/* DECORATIVE FINANCIAL ILLUSTRATION */}
+          {/* ANIMATED FINANCIAL GRAPH */}
           <div className="relative mx-auto w-full max-w-xl">
             <div className="absolute inset-5 rounded-[2rem] bg-[#3D7A89]/20 blur-2xl" />
 
             <div className="relative overflow-hidden rounded-3xl border border-white bg-white p-5 shadow-2xl shadow-[#244F59]/10 sm:p-8">
               <div className="flex items-center justify-between border-b border-slate-100 pb-5">
                 <div>
-                  <p className="text-sm text-slate-500">
-                    Our approach
-                  </p>
+                  <p className="text-sm text-slate-500">Our approach</p>
                   <h2 className="mt-1 text-xl font-bold sm:text-2xl">
                     Your goals come first
                   </h2>
@@ -372,10 +372,12 @@ function About() {
                     (height, index) => (
                       <div
                         key={index}
-                        className={`flex-1 rounded-t-md ${
+                        className={`animated-chart-bar flex-1 rounded-t-md ${
                           index === 11 ? "bg-[#9CC4CC]" : "bg-[#3D7A89]"
                         }`}
-                        style={{ height: `${height}%` }}
+                        style={{
+                          "--bar-height": `${height}%`,
+                        }}
                       />
                     )
                   )}
@@ -412,6 +414,42 @@ function About() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* CREDENTIALS / TRUST HIGHLIGHTS */}
+      <section className="relative z-10 px-5 py-10 sm:px-8 sm:py-14 lg:px-10">
+        <div className="mx-auto grid max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {credentials.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <article
+                key={item.title}
+                className="group rounded-2xl border border-slate-100 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#3D7A89]/30 hover:shadow-xl sm:p-6"
+              >
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#3D7A89]/10 text-[#3D7A89] transition group-hover:bg-[#3D7A89] group-hover:text-white">
+                  <Icon size={24} />
+                </div>
+
+                <h3 className="mt-5 text-lg font-bold leading-snug text-slate-900">
+                  {item.title}
+                </h3>
+
+                <p className="mt-2 text-xl font-bold text-[#3D7A89]">
+                  {item.highlight}
+                </p>
+
+                <p className="mt-1 text-sm leading-6 text-slate-500">
+                  {item.description}
+                </p>
+              </article>
+            );
+          })}
+        </div>
+
+        <p className="mx-auto mt-7 max-w-7xl text-center text-sm font-semibold text-slate-600">
+          Nivesh Track — A brand of Cadence Finserve Pvt Ltd
+        </p>
       </section>
 
       {/* WHO WE ARE */}
@@ -572,170 +610,6 @@ function About() {
                   >
                     {value.description}
                   </p>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* WHY TRUST US */}
-      <section className="bg-slate-950 px-5 py-16 text-white sm:px-8 sm:py-20 lg:px-10 lg:py-24">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeading
-            eyebrow="Trusted by investors"
-            title="Why Trust Us?"
-            description="We are committed to transparent, data-informed and client-centric financial guidance, with an emphasis on understanding each client's needs and risks."
-            light
-          />
-
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {strengths.map((item) => {
-              const Icon = item.icon;
-
-              return (
-                <article
-                  key={item.title}
-                  className="rounded-2xl border border-white/10 bg-white/5 p-6 transition hover:border-[#9CC4CC]/50 hover:bg-white/10"
-                >
-                  <div className="inline-flex rounded-xl bg-[#3D7A89]/20 p-3 text-[#9CC4CC]">
-                    <Icon size={26} />
-                  </div>
-
-                  <h3 className="mt-5 text-lg font-bold">{item.title}</h3>
-
-                  <p className="mt-3 text-sm leading-7 text-slate-300">
-                    {item.description}
-                  </p>
-                </article>
-              );
-            })}
-          </div>
-
-          <div className="mt-9 text-center">
-            <button
-              type="button"
-              onClick={openNiveshTrackApp}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#3D7A89] px-6 py-3.5 font-bold text-white transition hover:bg-[#315F6A]"
-            >
-              Download the App <ArrowRight size={18} />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* MARKET INSIGHTS */}
-      <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
-        <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="max-w-2xl">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#3D7A89]">
-                Market insights
-              </p>
-
-              <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
-                Understand the Financial Markets
-              </h2>
-
-              <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
-                Explore key market categories and financial instruments to
-                build your understanding of the investment landscape.
-              </p>
-            </div>
-
-            <a
-              href="/services"
-              className="inline-flex items-center gap-2 font-bold text-[#3D7A89] hover:text-[#315F6A]"
-            >
-              View Market Insights <ArrowRight size={18} />
-            </a>
-          </div>
-
-          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {marketInsights.map((market) => {
-              const Icon = market.icon;
-
-              return (
-                <article
-                  key={market.name}
-                  className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-[#3D7A89]/30 hover:shadow-lg"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="rounded-xl bg-[#3D7A89]/10 p-3 text-[#3D7A89]">
-                      <Icon size={23} />
-                    </div>
-
-                    <span className="rounded-full bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-500">
-                      {market.exchange}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-5 text-lg font-bold">{market.name}</h3>
-
-                  <p className="mt-1 text-sm text-slate-500">
-                    {market.type}
-                  </p>
-
-                  <div className="mt-4 flex items-center gap-2 border-t border-slate-100 pt-4 text-xs text-slate-500">
-                    <span className="h-2 w-2 rounded-full bg-[#3D7A89]" />
-                    Market category
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-
-          <p className="mt-5 text-xs leading-6 text-slate-500">
-            These are market categories, not live market quotes. No current
-            prices, returns or market direction are displayed. Verify live
-            data from official exchanges or reliable market-data providers.
-          </p>
-        </div>
-      </section>
-
-      {/* SERVICES */}
-      <section className="bg-[#f3faf6] px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeading
-            eyebrow="Our services"
-            title="Investment & Financial Products"
-            description="Explore the financial products and services that may fit your goals, circumstances and risk profile."
-          />
-
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((service) => {
-              const Icon = service.icon;
-
-              return (
-                <article
-                  key={service.title}
-                  className="group flex h-full flex-col rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#3D7A89]/30 hover:shadow-xl hover:shadow-[#244F59]/5 sm:p-7"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#3D7A89]/10 text-[#3D7A89] transition group-hover:bg-[#3D7A89] group-hover:text-white">
-                      <Icon size={27} />
-                    </div>
-
-                    <ArrowRight
-                      size={19}
-                      className="text-slate-300 transition group-hover:translate-x-1 group-hover:text-[#3D7A89]"
-                    />
-                  </div>
-
-                  <h3 className="mt-6 text-xl font-bold">{service.title}</h3>
-
-                  <p className="mt-3 flex-1 text-sm leading-7 text-slate-600">
-                    {service.description}
-                  </p>
-
-                  <div className="mt-6 border-t border-slate-100 pt-5">
-                    <a
-                      href="/services"
-                      className="inline-flex items-center gap-2 text-sm font-bold text-[#3D7A89] hover:text-[#315F6A]"
-                    >
-                      Read More <ArrowRight size={16} />
-                    </a>
-                  </div>
                 </article>
               );
             })}

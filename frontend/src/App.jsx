@@ -1,5 +1,5 @@
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   BrowserRouter,
   Routes,
@@ -17,6 +17,7 @@ import LiveMarketTicker from "./components/LiveMarketTicker";
 
 // Website Pages
 import Home from "./pages/Home";
+import RiskProfile from "./pages/RiskProfile";
 import About from "./pages/About";
 import FinancialCalculator from "./pages/FinancialCalculator";
 import RelationshipManager from "./pages/RelationshipManager";
@@ -29,6 +30,7 @@ import ForgotPassword from "./pages/ForgotPassword";
 import ServiceDetail, { AllServices } from "./pages/ServicePages";
 import TrustCompliance from "./pages/TrustCompliance";
 import InvestmentRequest from "./pages/InvestmentRequest";
+import TheApp from "./pages/TheApp";
 
 // Admin Components
 import AdminLayout from "./admin/AdminLayout.jsx";
@@ -359,17 +361,58 @@ function InvestmentRequestRoute() {
 // WEBSITE LAYOUT
 // ============================================
 
-
 function WebsiteLayout() {
+  const [headerVisible, setHeaderVisible] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (menuOpen) {
+      setHeaderVisible(true);
+      return;
+    }
+
+    let lastScrollY = window.scrollY;
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      const difference = currentScrollY - lastScrollY;
+
+      if (currentScrollY <= 10) {
+        setHeaderVisible(true);
+      } else if (difference > 2) {
+        setHeaderVisible(false);
+      } else if (difference < -2) {
+        setHeaderVisible(true);
+      }
+
+      lastScrollY = currentScrollY;
+    };
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [menuOpen]);
+
   return (
     <div className="flex min-h-screen flex-col">
-      {/* Normal Market Ticker + Navbar */}
-      <div className="relative z-[9999] w-full">
+      <div
+        className={`fixed left-0 top-0 z-[9999] w-full transition-transform duration-300 ease-in-out will-change-transform ${
+          headerVisible
+            ? "translate-y-0"
+            : "-translate-y-full"
+        }`}
+      >
         <LiveMarketTicker />
-        <Navbar />
+
+        <Navbar onMenuOpenChange={setMenuOpen} />
       </div>
 
-      {/* Website Content */}
+      <div className="h-[110px] shrink-0 sm:h-[116px] lg:h-[120px] xl:h-[124px]" />
+
       <main className="flex-1">
         <Outlet />
       </main>
@@ -378,7 +421,6 @@ function WebsiteLayout() {
     </div>
   );
 }
-
 
 // ============================================
 // MAIN APP
@@ -464,6 +506,12 @@ export default function App() {
           <Route path="/" element={<WebsiteLayout />}>
             <Route index element={<Home />} />
 
+            {/* THE APP PAGE */}
+            <Route
+              path="the-app"
+              element={<TheApp />}
+            />
+
             <Route path="about-us" element={<About />} />
 
             <Route
@@ -527,6 +575,13 @@ export default function App() {
               element={<PrivacyPolicy />}
             />
 
+            {/* TWO-MINUTE SELF-ASSESSMENT */}
+            <Route
+              path="risk-profile"
+              element={<RiskProfile />}
+            />
+
+            {/* DYNAMIC SERVICE ROUTE */}
             <Route path=":slug" element={<ServiceDetail />} />
 
             <Route

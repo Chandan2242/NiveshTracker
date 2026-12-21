@@ -1,3 +1,4 @@
+
 import {
   ArrowRight,
   ShieldCheck,
@@ -232,8 +233,6 @@ function Home() {
 
     if (!requestedSection) return;
 
-    // Support the existing Navbar's "awareness" ID.
-    // Awareness Session now points to the Relationship Manager section.
     const sectionId =
       requestedSection === "awareness" ? "guidance" : requestedSection;
 
@@ -247,7 +246,6 @@ function Home() {
         });
       }
 
-      // Clear navigation state so the same scroll does not repeat.
       navigate(location.pathname, {
         replace: true,
         state: null,
@@ -458,19 +456,29 @@ function Home() {
     background: #FFFFFF !important;
   }
 
+  /* SHOW ONLY HERO AND COMPLETE TRUST STATS SECTION */
+  .nt-home > section:not(.hero-section):not(.trust-stats-section) {
+    display: none !important;
+  }
+
+  .nt-home > section.hero-section,
+  .nt-home > section.trust-stats-section {
+    display: block !important;
+  }
+
   .nt-home h1,
   .nt-home h2,
   .nt-home h3 {
     letter-spacing: -0.035em;
   }
 
- .nt-home section > .mx-auto {
-  position: relative;
-  width: 100%;
-  max-width: 1440px;
-  margin-left: auto;
-  margin-right: auto;
-}
+  .nt-home section > .mx-auto {
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+  }
 
   .nt-home section:not(:first-of-type) {
     position: relative;
@@ -531,7 +539,7 @@ function Home() {
   }
 
   .nt-home section.hero-section .hero-grid h1 {
-    max-width:100%;
+    max-width: 100%;
     margin: 22px 0 0;
     color: #FFFFFF !important;
     font-size: clamp(3rem, 5.2vw, 5.2rem);
@@ -867,74 +875,17 @@ function Home() {
           </div>
 
           <div className="hero-image-wrap">
-            
-              <img
-                src={nivesh5}
-                alt="Download Nivesh Track App"
-                className="block h-auto w-full object-cover cursor-pointer"
-              />
-          
+            <img
+              src={nivesh5}
+              alt="Download Nivesh Track App"
+              className="block h-auto w-full object-cover cursor-pointer"
+            />
           </div>
         </div>
       </section>
 
-      {/* MUTUAL FUND PASSBOOK */}
-      {/* <section className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
-          <div className="relative">
-            <img
-              src={TrustImg}
-              alt="Family financial planning"
-              className="relative z-10 h-[420px] w-full rounded-3xl object-cover shadow-xl sm:h-[520px]"
-            />
-          </div>
-
-          <div>
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#3D7A89]">
-              Nivesh Track app
-            </p>
-
-            <h2 className="mt-3 text-3xl font-extrabold sm:text-4xl">
-              Your Mutual Fund Passbook
-            </h2>
-
-            <p className="mt-3 text-sm text-slate-500">
-              A/C TYPE · SIP & LUMPSUM
-            </p>
-
-            <div className="mt-6 space-y-3">
-              {[
-                ["SIP — Flexicap Fund", "Monthly · Self-selected"],
-                ["SIP — ELSS Fund", "Monthly · Tax-saving"],
-                ["Lumpsum — Debt Fund", "One-time"],
-                ["SIP — Index Fund", "Monthly · From our shortlist"],
-              ].map(([name, detail]) => (
-                <div
-                  key={name}
-                  className="flex items-center justify-between gap-4 rounded-xl border border-[#3D7A89]/15 bg-white p-4"
-                >
-                  <div>
-                    <p className="font-bold text-slate-800">{name}</p>
-                    <p className="mt-1 text-xs text-slate-500">{detail}</p>
-                  </div>
-
-                  <span className="shrink-0 text-xs font-bold text-[#3D7A89]">
-                    ↑ tracked
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-4 flex justify-between text-xs text-slate-500">
-              <span>Illustrative view</span>
-              <span>Updated automatically</span>
-            </div>
-          </div>
-        </div>
-      </section> */}
-
-      {/* TRUST STATS */}
-      <section className="bg-white px-5 py-12 sm:px-8 lg:px-10">
+      {/* TRUST STATS — ALL FOUR CARDS VISIBLE */}
+      <section className="trust-stats-section bg-white px-5 py-12 sm:px-8 lg:px-10">
         <div className="mx-auto grid max-w-7xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["AMFI-registered MFD", "ARN-165724 · Est. 2019", ShieldCheck],
@@ -1114,39 +1065,6 @@ function Home() {
               );
             })}
           </div>
-          {/*
-          <div className="mx-auto mt-14 max-w-3xl rounded-3xl border border-[#3D7A89]/15 bg-white p-6 sm:p-9">
-            <h3 className="text-2xl font-bold">
-              Interested in one of these?
-            </h3>
-
-            <p className="mt-3 text-sm leading-7 text-slate-600">
-              Leave your email and mobile number with the product you're
-              after — a relationship manager will get in touch to take it further.
-            </p>
-
-            <form
-              onSubmit={(event) =>
-                submitGoogleForm(event, "service-callback")
-              }
-              className="mt-7 grid gap-4 sm:grid-cols-2"
-            >
-              <input required name="name" placeholder="Name" />
-              <input required type="email" name="email" placeholder="Email" />
-              <input required name="mobile" type="tel" placeholder="Mobile" />
-              <select required name="product" defaultValue="">
-                <option value="" disabled>Which product?</option>
-                {Object.keys(serviceMeta).map((name) => (
-                  <option key={name} value={name}>{name}</option>
-                ))}
-              </select>
-              <textarea name="message" rows="3" placeholder="Anything else to add? (optional)" />
-              <button type="submit">
-                Request a callback <ArrowRight size={18} />
-              </button>
-            </form>
-          </div>
-          */}
         </div>
       </section>
 
@@ -1352,22 +1270,6 @@ function Home() {
         </div>
       </section>
 
-      {/* AWARENESS SESSIONS */}
-      {/* <section
-        id="awareness"
-        className="px-5 py-16 sm:px-8 sm:py-20 lg:px-10"
-      >
-        Awareness session section remains commented out.
-      </section> */}
-
-      {/* TRUST & COMPLIANCE */}
-      {/* <section
-        id="trust"
-        className="bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-10"
-      >
-        Trust and compliance section remains commented out.
-      </section> */}
-
       {/* FAQ */}
       <section id="faq" className="px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
         <div className="mx-auto max-w-4xl">
@@ -1433,7 +1335,7 @@ function Home() {
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <a
                 href="#guidance"
-                className="rounded-xl rounded-xl border border-white/30 px-6 py-4 font-bold text-white hover:bg-white/10"
+                className="rounded-xl border border-white/30 px-6 py-4 font-bold text-white hover:bg-white/10"
               >
                 Request a callback
               </a>
