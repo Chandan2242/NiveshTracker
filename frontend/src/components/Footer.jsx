@@ -39,8 +39,8 @@ const columns = [
   {
     title: "RESOURCES",
     links: [
-      ["Risk Profile", "/about-us"],
-      ["Awareness Sessions", "/contact"],
+      ["Risk Profile", "/risk-profile"],
+      ["Awareness Sessions", "/awareness-session"],
       ["Relationship Manager", "/relationship-manager"],
       ["Financial Calculator", "/financial-calculator"],
     ],
@@ -65,7 +65,10 @@ function FooterLink({ name, path }) {
     event.preventDefault();
 
     if (location.pathname === path) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
     } else {
       navigate(path);
     }
@@ -79,6 +82,7 @@ function FooterLink({ name, path }) {
         className="group inline-flex items-center gap-1 text-sm leading-6 text-slate-300 transition-all duration-200 hover:translate-x-1 hover:text-[#9CC4CC]"
       >
         {name}
+
         <ArrowUpRight
           size={13}
           className="opacity-0 transition-opacity group-hover:opacity-100"
@@ -123,7 +127,10 @@ export default function Footer() {
                 href="tel:+917800450600"
                 className="flex items-center gap-3 text-sm text-slate-300 transition hover:text-[#9CC4CC]"
               >
-                <Phone size={17} className="shrink-0 text-[#9CC4CC]" />
+                <Phone
+                  size={17}
+                  className="shrink-0 text-[#9CC4CC]"
+                />
                 +91 78004 50600
               </a>
 
@@ -131,7 +138,10 @@ export default function Footer() {
                 href="mailto:niveshtrack@gmail.com"
                 className="flex items-center gap-3 text-sm text-slate-300 transition hover:text-[#9CC4CC]"
               >
-                <Mail size={17} className="shrink-0 text-[#9CC4CC]" />
+                <Mail
+                  size={17}
+                  className="shrink-0 text-[#9CC4CC]"
+                />
                 niveshtrack@gmail.com
               </a>
 
@@ -141,7 +151,11 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="flex items-start gap-3 text-sm leading-6 text-slate-300 transition hover:text-[#9CC4CC]"
               >
-                <MapPin size={17} className="mt-1 shrink-0 text-[#9CC4CC]" />
+                <MapPin
+                  size={17}
+                  className="mt-1 shrink-0 text-[#9CC4CC]"
+                />
+
                 <span>
                   Wealth Bees, D-147, Vibhuti Khand, Gomti Nagar,
                   Lucknow, Uttar Pradesh - 226010, India

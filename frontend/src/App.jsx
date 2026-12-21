@@ -31,6 +31,7 @@ import ServiceDetail, { AllServices } from "./pages/ServicePages";
 import TrustCompliance from "./pages/TrustCompliance";
 import InvestmentRequest from "./pages/InvestmentRequest";
 import TheApp from "./pages/TheApp";
+import AwarenessSession from "./pages/AwarenessSession";
 
 // Admin Components
 import AdminLayout from "./admin/AdminLayout.jsx";
@@ -506,10 +507,16 @@ export default function App() {
           <Route path="/" element={<WebsiteLayout />}>
             <Route index element={<Home />} />
 
-            {/* THE APP PAGE */}
+            {/* GET THE APP */}
+            <Route path="the-app" element={<TheApp />} />
+
+            {/* RISK PROFILE */}
+            <Route path="risk-profile" element={<RiskProfile />} />
+
+            {/* AWARENESS SESSION */}
             <Route
-              path="the-app"
-              element={<TheApp />}
+              path="awareness-session"
+              element={<AwarenessSession />}
             />
 
             <Route path="about-us" element={<About />} />
@@ -575,15 +582,10 @@ export default function App() {
               element={<PrivacyPolicy />}
             />
 
-            {/* TWO-MINUTE SELF-ASSESSMENT */}
-            <Route
-              path="risk-profile"
-              element={<RiskProfile />}
-            />
-
             {/* DYNAMIC SERVICE ROUTE */}
             <Route path=":slug" element={<ServiceDetail />} />
 
+            {/* PAGE NOT FOUND */}
             <Route
               path="*"
               element={

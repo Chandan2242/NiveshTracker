@@ -1,4 +1,6 @@
 
+import nivesh5 from "../assets/nivesh5.webp";
+
 // App Store Links
 const GOOGLE_PLAY_URL =
   "https://play.google.com/store/apps/details?id=com.niveshtrack.niveshtrack&hl=en_IN";
@@ -6,7 +8,7 @@ const GOOGLE_PLAY_URL =
 const APPLE_STORE_URL =
   "https://apps.apple.com/in/app/nivesh-track/id6744318014";
 
-// App Features — same as Home.jsx
+// App Features
 const appFeatures = [
   [
     "Self-serve KYC & onboarding",
@@ -38,7 +40,6 @@ const appFeatures = [
   ],
 ];
 
-// Same SectionHeading component from Home.jsx
 function SectionHeading({ eyebrow, title, description }) {
   return (
     <div className="mx-auto max-w-3xl text-center">
@@ -152,6 +153,21 @@ function TheApp() {
           box-shadow: 0 18px 38px rgba(16,42,53,.10);
         }
 
+        .nt-app-hero {
+          background:
+            radial-gradient(circle at 85% 15%, rgba(61,122,137,.12), transparent 32%),
+            linear-gradient(115deg, #F4FAFB 0%, #FFFFFF 65%, #EDF6F7 100%);
+        }
+
+        .nt-app-hero-image {
+          animation: ntHeroFloat 5s ease-in-out infinite;
+        }
+
+        @keyframes ntHeroFloat {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-9px); }
+        }
+
         .nt-app-banner {
           background:
             radial-gradient(circle at 85% 15%, rgba(255,255,255,.13), transparent 30%),
@@ -166,10 +182,66 @@ function TheApp() {
           transform: translateY(-3px);
           box-shadow: 0 12px 25px rgba(0,0,0,.22);
         }
+
+        @media (prefers-reduced-motion: reduce) {
+          .nt-app-hero-image {
+            animation: none;
+          }
+        }
       `}</style>
 
+      {/* HERO SECTION */}
+      <section className="nt-app-hero overflow-hidden px-5 py-12 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
+
+          {/* LEFT CONTENT */}
+          <div className="relative z-10 text-center lg:text-left">
+            <h1 className="mt-2 text-4xl font-extrabold leading-[1.12] tracking-tight text-[#102A35] sm:text-5xl lg:text-[58px]">
+              Your Investments.
+              <span className="block text-[#3D7A89]">
+                All in One Place.
+              </span>
+            </h1>
+
+            <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-lg lg:mx-0">
+              Take control of your mutual fund journey with the Nivesh Track
+              app. Explore schemes, manage SIPs, track your portfolio and
+              stay connected with your relationship manager — all from your phone.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm font-medium text-slate-600 lg:justify-start">
+              <span className="flex items-center gap-2">
+                <span className="text-[#3D7A89]">✓</span>
+                Manage your SIPs
+              </span>
+
+              <span className="flex items-center gap-2">
+                <span className="text-[#3D7A89]">✓</span>
+                Track investments
+              </span>
+
+              <span className="flex items-center gap-2">
+                <span className="text-[#3D7A89]">✓</span>
+                Digital onboarding
+              </span>
+            </div>
+          </div>
+
+          {/* RIGHT IMAGE — IMAGE ONLY */}
+          <div className="relative mx-auto w-full max-w-xl">
+            <img
+              src={nivesh5}
+              alt="Nivesh Track mobile investment app"
+              className="nt-app-hero-image h-auto max-h-[520px] w-full object-contain"
+              fetchPriority="high"
+            />
+          </div>
+
+        </div>
+      </section>
+
       {/* APP FEATURES */}
-      <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+      <section id="app-features" className="px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="Start here — the Nivesh Track app"
@@ -187,9 +259,7 @@ function TheApp() {
                   {String(index + 1).padStart(2, "0")}
                 </span>
 
-                <h3 className="mt-3 text-lg font-bold">
-                  {title}
-                </h3>
+                <h3 className="mt-3 text-lg font-bold">{title}</h3>
 
                 <p className="mt-3 text-sm leading-7 text-slate-600">
                   {description}
@@ -205,7 +275,7 @@ function TheApp() {
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             eyebrow="Getting started"
-            title="Four entries to your first SIP."
+            title="Four steps to your first SIP."
           />
 
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -232,12 +302,10 @@ function TheApp() {
                 className="rounded-2xl border border-[#3D7A89]/15 bg-white p-6 shadow-sm"
               >
                 <p className="text-xs font-bold tracking-widest text-[#3D7A89]">
-                  ENTRY {String(index + 1).padStart(2, "0")}
+                  STEP {String(index + 1).padStart(2, "0")}
                 </p>
 
-                <h3 className="mt-4 text-lg font-bold">
-                  {title}
-                </h3>
+                <h3 className="mt-4 text-lg font-bold">{title}</h3>
 
                 <p className="mt-3 text-sm leading-7 text-slate-600">
                   {description}
@@ -258,7 +326,6 @@ function TheApp() {
 
             <div className="relative z-10 flex flex-col items-center justify-between gap-8 lg:flex-row">
 
-              {/* LEFT CONTENT */}
               <div className="max-w-xl text-center lg:text-left">
                 <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#A9D9E2] sm:text-sm">
                   Start investing smarter
@@ -280,7 +347,6 @@ function TheApp() {
                 </p>
               </div>
 
-              {/* RIGHT STORE BUTTONS */}
               <div className="flex w-full flex-wrap items-center justify-center gap-3 sm:w-auto sm:gap-4">
 
                 <a
@@ -296,7 +362,6 @@ function TheApp() {
                     <span className="text-[10px] font-medium uppercase tracking-wider text-white/70">
                       Download on the
                     </span>
-
                     <span className="text-lg font-bold leading-tight">
                       App Store
                     </span>
@@ -316,7 +381,6 @@ function TheApp() {
                     <span className="text-[10px] font-medium uppercase tracking-wider text-white/70">
                       Get it on
                     </span>
-
                     <span className="text-lg font-bold leading-tight">
                       Google Play
                     </span>

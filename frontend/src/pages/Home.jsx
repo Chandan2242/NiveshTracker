@@ -456,13 +456,12 @@ function Home() {
     background: #FFFFFF !important;
   }
 
-  /* SHOW ONLY HERO AND COMPLETE TRUST STATS SECTION */
-  .nt-home > section:not(.hero-section):not(.trust-stats-section) {
+  /* SHOW ONLY HERO SECTION */
+  .nt-home > section:not(.hero-section) {
     display: none !important;
   }
 
-  .nt-home > section.hero-section,
-  .nt-home > section.trust-stats-section {
+  .nt-home > section.hero-section {
     display: block !important;
   }
 
@@ -862,9 +861,9 @@ function Home() {
                 Start your SIP <ArrowRight size={18} />
               </Link>
 
-              <Link to="/#other-services">
+              {/* <Link to="/#other-services">
                 See other services
-              </Link>
+              </Link> */}
             </div>
 
             <div className="hero-new-investor">
@@ -884,7 +883,7 @@ function Home() {
         </div>
       </section>
 
-      {/* TRUST STATS — ALL FOUR CARDS VISIBLE */}
+      {/* TRUST STATS — HIDDEN */}
       <section className="trust-stats-section bg-white px-5 py-12 sm:px-8 lg:px-10">
         <div className="mx-auto grid max-w-7xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[

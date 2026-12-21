@@ -14,7 +14,7 @@ const translations = {
   EN: {
     otherServices: "Services",
     calculators: "Financial Calculator",
-    riskProfile: "A 2-minute self-assessment",
+    riskProfile: "Risk Profile",
     contact: "Contact Us",
     logout: "Logout",
     dashboard: "Dashboard",
@@ -39,7 +39,7 @@ const translations = {
   HI: {
     otherServices: "सेवाएँ",
     calculators: "फाइनेंशियल कैलकुलेटर",
-    riskProfile: "A 2-minute self-assessment",
+    riskProfile: "Risk Profile",
     contact: "Contact Us",
     logout: "लॉग आउट",
     dashboard: "Dashboard",
@@ -71,8 +71,6 @@ const services = [
   { name: "Estate Planning", path: "/estate-planning" },
   { name: "GIFT City Investing", path: "/gift-city-investing" },
 ];
-
-const FOOTER_APP_TARGET = "niveshtrack-footer-app-target";
 
 function getAuthUser() {
   const token =
@@ -123,19 +121,10 @@ export default function Navbar({ onMenuOpenChange }) {
     setLanguage(lang);
   };
 
-  const openFooterAppSection = () => {
+  // GET THE APP: Navigate directly to the dedicated page.
+  const openAppPage = () => {
     closeMenu();
-
-    const footerTarget = document.getElementById(
-      FOOTER_APP_TARGET
-    );
-
-    if (footerTarget) {
-      footerTarget.scrollIntoView({
-        behavior: "smooth",
-        block: "center",
-      });
-    }
+    navigate("/the-app");
   };
 
   const handleLogout = () => {
@@ -367,7 +356,7 @@ export default function Navbar({ onMenuOpenChange }) {
           {/* GET THE APP */}
           <button
             type="button"
-            onClick={openFooterAppSection}
+            onClick={openAppPage}
             className="flex h-[42px] min-w-[150px] shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#3D7A89] px-5 text-[15px] font-bold text-white transition hover:bg-[#315F6A]"
           >
             {t.getApp}
@@ -527,7 +516,7 @@ export default function Navbar({ onMenuOpenChange }) {
             {/* GET THE APP */}
             <button
               type="button"
-              onClick={openFooterAppSection}
+              onClick={openAppPage}
               className="mt-3 w-full whitespace-nowrap rounded-full bg-[#3D7A89] px-5 py-3 text-center text-[15px] font-bold text-white transition hover:bg-[#315F6A]"
             >
               {t.getApp}
