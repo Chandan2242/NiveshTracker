@@ -54,12 +54,12 @@ export default function AwarenessSession() {
                 <ArrowRight size={18} />
               </a>
 
-              <Link
+              {/* <Link
                 to="/"
                 className="inline-flex items-center rounded-xl border border-white/30 px-6 py-4 text-sm font-bold text-white transition hover:bg-white/10"
               >
                 Visit NiveshTrack
-              </Link>
+              </Link> */}
             </div>
           </div>
 
